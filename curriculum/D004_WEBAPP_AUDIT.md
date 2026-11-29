@@ -1,2 +1,5 @@
 # D004 Web R1 source map
 DAY-004.md: eight CORE IDs, guided HTTP lab and Q1–3. Found a server.py example with different routes; authored new loopback-only educational fixture matching canonical routes, not claiming original bytes. Embedded code and source file identical by construction; CI tests compare exact text and exercise real HTTP/Fetch/DOM/404/500/network failure. No external legal data, TLS demonstration, or OCS/Deka access. Full-day LDQS assessment not located; prior standard says D004.01 starter is not full-day assessment. Use original Q1–3 and mandatory evidence §8 with local label, not a fabricated score/answer key. Browser, HTTP and Windows regression pending new Actions. Actual learner DevTools, Windows Python and official reference link checks remain open. G01 NOT VERIFIED.
+
+## Iteration 008
+Run 46311930689: Chromium job 141500043316 BROWSER_SMOKE_PASS=20; D004_HTTP_SMOKE_PASS=3; Windows job 141500043163 WINDOWS_LAB_SMOKE_PASS=2. Pages 46311930515 success. Actual logs inspected; local checked-out source and fixture, not learner evidence.

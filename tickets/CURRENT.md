@@ -1,2 +1,2 @@
-# BTD-84-G01-007 — D004 Web R1 verification
-OPEN. Verify current HEAD, Chromium (including actual loopback HTTP), Windows regression, Pages deployment. Baseline 18 browser + 2 Windows groups passed. D004 full-day LDQS assessment not located; canonical Q1–3 and §8 only, no automatic score. Verify fixture server and preserve real/fixture distinction. After CI pass proceed D005 from original DAY-005.md; G01 before D008. No routine PDF or paid services.
+# BTD-84-G01-008 — D005 Web R1 verification
+OPEN. Read current HEAD and CI/Pages. Baseline browser 20, Windows 2, HTTP 3 passed. New D005 browser and local Git CI pending. Do not claim actual GitHub cross-device from local fixtures; owner must do real private learning repo handoff with SHA. Review PowerShell snippets and permission checks; no unauthorized repo writes. After CI pass implement D006 from canonical DAY-006; D007/G01 before D008. No routine PDF/paid services.

@@ -1,0 +1,31 @@
+import {execFileSync,spawnSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const root=mkdtempSync(join(tmpdir(),'btd-git-fixture-'));
+const remote=join(root,'remote.git'),mobile=join(root,'mobile-fixture'),pc=join(root,'computer-fixture');
+const env={...process.env,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:join(root,'no-global-config'),GIT_TERMINAL_PROMPT:'0'};
+const git=(cwd,...args)=>execFileSync('git',args,{cwd,env,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const identity=cwd=>{git(cwd,'config','user.name','BTD CI fixture');git(cwd,'config','user.email','btd-fixture@example.invalid');};
+try{
+  git(root,'init','--bare','--initial-branch=main',remote);
+  git(root,'clone','--',remote,mobile);identity(mobile);
+  writeFileSync(join(mobile,'mobile-note.md'),'fixture mobile note\n');git(mobile,'add','--','mobile-note.md');git(mobile,'commit','-m','fixture mobile note');git(mobile,'push','origin','main');
+  const m1=git(mobile,'rev-parse','HEAD');
+  git(root,'clone','--',remote,pc);identity(pc);
+  assert.equal(git(pc,'rev-parse','HEAD'),m1);
+  assert.equal(readFileSync(join(pc,'mobile-note.md'),'utf8'),'fixture mobile note\n');
+  console.log('PASS D005 local fixture clone and SHA readback');
+  git(pc,'switch','-c','learning/week01');writeFileSync(join(pc,'computer-note.md'),'fixture computer note\n');git(pc,'add','--','computer-note.md');assert.equal(git(pc,'diff','--cached','--name-only'),'computer-note.md');
+  git(pc,'commit','-m','fixture computer note');git(pc,'push','-u','origin','learning/week01');
+  const c1=git(pc,'rev-parse','HEAD');git(mobile,'fetch','origin');git(mobile,'switch','-c','learning/week01','--track','origin/learning/week01');assert.equal(git(mobile,'rev-parse','HEAD'),c1);
+  writeFileSync(join(mobile,'computer-note.md'),'fixture edited on mobile\n');git(mobile,'add','--','computer-note.md');git(mobile,'commit','-m','fixture return');git(mobile,'push','origin','learning/week01');
+  git(pc,'fetch','origin');git(pc,'pull','--ff-only','origin','learning/week01');assert.equal(git(pc,'rev-parse','HEAD'),git(mobile,'rev-parse','HEAD'));assert.equal(readFileSync(join(pc,'computer-note.md'),'utf8'),'fixture edited on mobile\n');
+  console.log('PASS D005 local fixture branch push fetch pull and round-trip');
+  writeFileSync(join(pc,'computer-note.md'),'uncommitted local work\n');assert.notEqual(git(pc,'status','--porcelain'),'');git(pc,'add','--','computer-note.md');git(pc,'commit','-m','fixture diverging local');
+  writeFileSync(join(mobile,'computer-note.md'),'diverging remote work\n');git(mobile,'add','--','computer-note.md');git(mobile,'commit','-m','fixture diverging remote');git(mobile,'push','origin','learning/week01');
+  const before=git(pc,'rev-parse','HEAD');const fail=spawnSync('git',['pull','--ff-only','origin','learning/week01'],{cwd:pc,env,encoding:'utf8'});assert.notEqual(fail.status,0);assert.equal(git(pc,'rev-parse','HEAD'),before);assert.equal(readFileSync(join(pc,'computer-note.md'),'utf8'),'uncommitted local work\n');
+  console.log('PASS D005 actual Git divergence refusal and unchanged local commit');
+  console.log('D005_GIT_SMOKE_PASS=3; local bare remote and two fixture clones; NOT GitHub or actual cross-device evidence; learner NOT ASSESSED');
+}finally{rmSync(root,{recursive:true,force:true})}

@@ -7,6 +7,8 @@ on:
       - 'd002.html'
       - 'd003.html'
       - 'd004.html'
+      - 'd005.html'
+      - 'tests/git-lab-smoke.mjs'
       - 'labs/day-004/**'
       - 'tests/http-lab-smoke.mjs'
       - 'tests/windows-lab-smoke.ps1'
@@ -31,6 +33,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
       - run: node tests/http-lab-smoke.mjs
+      - run: node tests/git-lab-smoke.mjs
   windows-labs:
     runs-on: windows-2025
     timeout-minutes: 6

@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
   try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
@@ -156,6 +156,27 @@ try{
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D003-Web-R1')).day),'D003');
     assert.deepEqual(errors,[]);
     ok('D004 navigation, external lab, persistence and canonical assessment boundary '+viewport.width);
+    await page.goto(url+'roadmap.html');
+    await page.locator('#D005 summary').click();
+    await page.locator('#D005 a[href="./d005.html"]').click();
+    assert.equal(await page.locator('[data-go^="D005."]').count(),8);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await page.locator('[data-go="D005.07"]').click();
+    assert.match(await page.locator('#content small').textContent(),/LAB/);
+    await page.locator('[data-go="lab"]').click();
+    assert.equal(await page.locator('#L5 pre').count(),1);
+    assert(await page.locator('#copy-L4').isDisabled());
+    await page.locator('[id="f-L4.prediction"]').fill('synthetic Git prediction');
+    assert(await page.locator('#copy-L4').isEnabled());
+    await page.reload();
+    assert.equal(await page.locator('[id="f-L4.prediction"]').inputValue(),'synthetic Git prediction');
+    await page.locator('[data-go="assessment"]').click();
+    assert(await page.locator('#submit').isDisabled());
+    assert.match(await page.locator('#content').textContent(),/ไม่พบแบบประเมิน LDQS เต็มวัน/);
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D005-Web-R1')).day),'D005');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D004-Web-R1')).day),'D004');
+    assert.deepEqual(errors,[]);
+    ok('D005 navigation, Git safety guidance, persistence and assessment boundary '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');
