@@ -1,0 +1,96 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+const server=createServer(async(req,res)=>{
+  const path=new URL(req.url,'http://localhost').pathname;
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html'})[path];
+  if(!file){res.writeHead(404);res.end();return;}
+  try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(body);}
+  catch{res.writeHead(500);res.end();}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const url='http://127.0.0.1:'+server.address().port+'/';
+const browser=await chromium.launch({headless:true});
+let checks=0;
+const ok=(name)=>{checks++;console.log('PASS '+name);};
+const key='BTD-D001-Live-Web-R2';
+try{
+  for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
+    const context=await browser.newContext({viewport,acceptDownloads:true});
+    const page=await context.newPage();
+    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+    await page.goto(url);
+    assert.equal(await page.locator('[data-go^="D001."]').count(),8);
+    assert(await page.locator('a[href="roadmap.html"]').isVisible());
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    ok('D001 navigation and layout '+viewport.width);
+    await page.locator('a[href="roadmap.html"]').click();
+    assert.equal(await page.locator('details[id^="D0"]').count(),84);
+    assert.equal(await page.locator('li > strong').count(),571);
+    const ids=await page.locator('li > strong').allTextContents();
+    assert.equal(new Set(ids).size,571);
+    await page.locator('header a[href="./index.html"]').click();
+    ok('roadmap 84 days / 571 unique sublessons '+viewport.width);
+    await page.locator('[data-go="D001.01"]').click();
+    assert(await page.locator('[data-step="1"]').isDisabled());
+    await page.locator('#pred').fill('synthetic prediction');
+    assert(await page.locator('[data-step="1"]').isEnabled());
+    await page.locator('[data-step="1"]').click();
+    await page.locator('#calcRun').click();
+    assert.equal(await page.locator('#calcOutput').textContent(),'Output: 15');
+    await page.locator('#calcA').fill('-2.5');
+    await page.locator('#calcB').fill('1.5');
+    await page.locator('#calcRun').click();
+    assert.equal(await page.locator('#calcOutput').textContent(),'Output: -1');
+    await page.locator('#calcA').fill('');
+    await page.locator('#calcRun').click();
+    assert.match(await page.locator('#calcOutput').textContent(),/กรอกตัวเลข/);
+    ok('prediction gate and real calculator '+viewport.width);
+    await page.locator('[data-step="0"]').click();
+    await page.locator('#pred').fill('');
+    assert(await page.locator('[data-step="1"]').isDisabled());
+    await page.locator('#pred').fill('synthetic preserved prediction');
+    await page.reload();
+    assert.equal(await page.locator('#pred').inputValue(),'synthetic preserved prediction');
+    ok('state persistence and prediction reset '+viewport.width);
+    await page.locator('[data-go="D001.06"]').click();
+    await page.locator('#pred').fill('synthetic fixture');
+    await page.locator('#nextStep').click();
+    await page.locator('#demoQuery').fill('DEMO-01');
+    await page.locator('#demoRun').click();
+    assert.match(await page.locator('#demoResult').textContent(),/พบ DEMO-01/);
+    await page.locator('#demoQuery').fill('unknown');
+    await page.locator('#demoRun').click();
+    assert.match(await page.locator('#demoResult').textContent(),/ไม่พบ/);
+    await page.locator('#demoMode').selectOption('error');
+    await page.locator('#demoRun').click();
+    assert.match(await page.locator('#demoResult').textContent(),/จำลอง Error/);
+    ok('labeled fixture success/not found/error '+viewport.width);
+    const downloadPromise=page.waitForEvent('download');
+    await page.locator('#export').click();
+    const download=await downloadPromise;
+    const payload=JSON.parse(await readFile(await download.path(),'utf8'));
+    assert.equal(payload.schema,1);
+    assert.equal(payload.records['D001.01'].pred,'synthetic preserved prediction');
+    payload.lesson='D001.01';payload.records['D001.01'].stage=3;payload.records['D001.01'].pred='';
+    page.once('dialog',d=>d.accept());
+    await page.locator('#importFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});
+    await page.locator('#pred').waitFor();
+    assert.equal(await page.locator('#pred').inputValue(),'');
+    assert(await page.locator('[data-step="1"]').isDisabled());
+    await page.reload();
+    assert.equal(await page.locator('#pred').inputValue(),'');
+    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).records['D001.01'].stage,key),0);
+    ok('JSON export/import legacy schema and invalid stage normalization '+viewport.width);
+    await page.locator('[data-go="assessment"]').click();
+    assert.equal(await page.locator('#q0').count(),1);
+    assert.equal(await page.locator('#q1').count(),1);
+    assert.equal(await page.locator('#q2').count(),1);
+    assert.deepEqual(errors,[]);
+    ok('assessment and no browser JS errors '+viewport.width);
+    await context.close();
+  }
+  console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');
+}finally{await browser.close();await new Promise(r=>server.close(r));}
