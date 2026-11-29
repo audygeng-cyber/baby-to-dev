@@ -1,17 +1,2 @@
-# Session state — 2026-11-29 (Asia/Bangkok)
-## Scope
-Baby to Dev V1.2 Revision 2, 84 days / 12 weeks. Public learning edition. D001–D007 / G01 first; 28-day scope superseded by owner.
-## Verified baseline
-- Branch: main (only branch returned in pre-handoff branch listing).
-- Pre-handoff HEAD: b22cba95c887e9c38232edf77ae9e3c205d007a5
-- index.html blob: 6820a60cc6ff2797eab4dc954c66630466e56346 (78,898 bytes per GitHub contents).
-- Source inspected: embedded JSON parses; D001.01–D001.08 present. Topics: computer/data cycle; CPU/RAM/storage/GPU; OS/WSL; program/process/application; website/webapp/app; frontend/backend/API/database; AI/software; product vision.
-- D001 UI includes local evidence storage, import/export, independent challenge, assessment and submitted-for-review state; not proof of learning.
-- Pages workflow 46266930296: completed success for baseline SHA; build, report-build-status and deploy jobs succeeded. https://github.com/audygeng-cyber/baby-to-dev/actions/runs/46266930296
-- Expected Pages URL: https://audygeng-cyber.github.io/baby-to-dev/ ; direct retrieval in current chat failed, so live browser/mobile verification remains pending.
-- Pre-handoff main contained only README.md and index.html. The three handoff files were absent (404).
-## Current status
-This documentation-only handoff preserves the index.html blob. Its own commit SHA must be resolved from main, not guessed or embedded self-referentially.
-D001 deployment: workflow success on baseline. D001 learner assessment: NOT ASSESSED. G01: NOT VERIFIED. D002–D084: no public implementation confirmed; prior materials may exist outside this repo. Original V1.2 R2 sublesson index and approved lesson source packs are not present on baseline main; recover them rather than recreate.
-## Next action
-Read tickets/CURRENT.md. Confirm new HEAD and Pages deployment; test actual D001 interaction, then recover the authoritative existing curriculum sources and map D002–D007 to G01. Do not overwrite D001 or assume learner completion. No new paid service.
+# Session state — 2026-11-29
+Scope: V1.2 R2 / 84 days / 571 sublessons. Owner approved WebApp-first and no routine PDF. Prior HEAD 29493998168fef0bced570c88a18f7e7ba8ed796; old D001 blob 6820a60cc6ff2797eab4dc954c66630466e56346. Source read from existing Detailed Curriculum and Sublesson Index, LDQS V1.1 and LLES V1.0. Verified plan parsing: 84 ordered days, 571 unique IDs, CORE 459 LAB 91 EXTENSION 21; all days include task, artifact, challenge, evidence and acceptance. D001 existing eight lessons retained; embedded data identical, key unchanged; only text/navigation adjusted. Added public roadmap (plan, not finished lessons), standard, day plan and audit. Read current HEAD for actual commit. New deployment/browser regression pending; no learner assessment, G01 NOT VERIFIED. Original private packs not uploaded. No Vercel changes. Next: verify Pages and D001/roadmap real browser, close D001 gaps as necessary, recover exact day packs, build D002–D007 JIT; G01 evidence before D008. See tickets/CURRENT.md.
