@@ -8,6 +8,7 @@ on:
       - 'd003.html'
       - 'd004.html'
       - 'd005.html'
+      - 'd006.html'
       - 'tests/git-lab-smoke.mjs'
       - 'labs/day-004/**'
       - 'tests/http-lab-smoke.mjs'

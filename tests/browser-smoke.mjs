@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
   try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
@@ -177,6 +177,39 @@ try{
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D004-Web-R1')).day),'D004');
     assert.deepEqual(errors,[]);
     ok('D005 navigation, Git safety guidance, persistence and assessment boundary '+viewport.width);
+    await page.goto(url+'roadmap.html');
+    await page.locator('#D006 summary').click();
+    await page.locator('#D006 a[href="./d006.html"]').click();
+    assert.equal(await page.locator('[data-go^="D006."]').count(),7);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await page.locator('[data-go="studio"]').click();
+    await page.locator('#workspace-validate').click();
+    assert.match(await page.locator('#workspace-check').textContent(),/ต้องมี backlog 4–6 งาน/);
+    const wkeys=["vision","user","problem","story","fr1","fr2","nfr1","nfr2","scope","nonGoals","ac1","ac2","ac3","defer","aiReview","handoff"];
+    for(const k of wkeys)await page.locator('[id="f-w.'+k+'"]').fill('synthetic '+k);
+    for(const id of ['A','B','C','D'])for(const k of ['task','outcome','blocker','priority'])await page.locator('[id="f-w.'+id+'.'+k+'"]').fill('synthetic '+id+' '+k);
+    await page.locator('[id="f-w.B.deps"]').fill('A');
+    await page.locator('[id="f-w.C.deps"]').fill('B');
+    await page.locator('[id="f-w.D.deps"]').fill('C');
+    await page.locator('[id="f-w.A.deps"]').fill('D');
+    await page.locator('#workspace-validate').click();
+    assert.match(await page.locator('#workspace-check').textContent(),/วงจร/);
+    await page.locator('[id="f-w.A.deps"]').fill('Z');
+    await page.locator('#workspace-validate').click();
+    assert.match(await page.locator('#workspace-check').textContent(),/ไม่พบ dependency Z/);
+    await page.locator('[id="f-w.A.deps"]').fill('');
+    await page.locator('#workspace-validate').click();
+    assert.match(await page.locator('#workspace-check').textContent(),/A → B → C → D/);
+    await page.reload();
+    assert.equal(await page.locator('[id="f-w.story"]').inputValue(),'synthetic story');
+    const product=page.waitForEvent('download');await page.locator('#workspace-export').click();
+    const pd=await product;assert.equal(pd.suggestedFilename(),'product-slice.md');
+    const md=await readFile(await pd.path(),'utf8');assert.match(md,/synthetic story/);assert.match(md,/A → B → C → D/);
+    await page.locator('[data-go="assessment"]').click();assert(await page.locator('#submit').isDisabled());
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D006-Web-R1')).day),'D006');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D005-Web-R1')).day),'D005');
+    assert.deepEqual(errors,[]);
+    ok('D006 product workspace, missing/cyclic dependency, Markdown export and persistence '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');
