@@ -4,6 +4,9 @@ on:
     paths:
       - 'index.html'
       - 'roadmap.html'
+      - 'd002.html'
+      - 'assets/**'
+      - 'days/**'
       - 'tests/browser-smoke.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:

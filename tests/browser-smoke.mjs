@@ -5,9 +5,9 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
-  try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(body);}
+  try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -90,6 +90,30 @@ try{
     assert.equal(await page.locator('#q2').count(),1);
     assert.deepEqual(errors,[]);
     ok('assessment and no browser JS errors '+viewport.width);
+    await page.goto(url+'roadmap.html');
+    await page.locator('#D002 summary').click();
+    await page.locator('#D002 a[href="./d002.html"]').click();
+    assert.equal(await page.locator('[data-go^="D002."]').count(),7);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await page.locator('[data-go="lab"]').click();
+    assert.equal(await page.locator('#L1 pre').count(),1);
+    assert(await page.locator('#copy-L1').isDisabled());
+    await page.locator('[id="f-L1.prediction"]').fill('synthetic D002 prediction');
+    assert(await page.locator('#copy-L1').isEnabled());
+    await page.reload();
+    assert.equal(await page.locator('[id="f-L1.prediction"]').inputValue(),'synthetic D002 prediction');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D002-Web-R1')).day),'D002');
+    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).schema,key),1);
+    await page.locator('[data-go="assessment"]').click();
+    assert(await page.locator('#submit').isDisabled());
+    assert.equal(await page.locator('[id="f-q0"]').count(),1);
+    const d2download=page.waitForEvent('download');await page.locator('#export').click();
+    const d2=JSON.parse(await readFile(await (await d2download).path(),'utf8'));
+    assert.equal(d2.day,'D002');assert.equal(d2.fields['L1.prediction'],'synthetic D002 prediction');
+    await page.locator('#importFile').setInputFiles({name:'wrong-day.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...d2,day:'D001'}))});
+    await page.waitForFunction(()=>document.getElementById('message').textContent.includes('คนละวัน'));
+    assert.deepEqual(errors,[]);
+    ok('D002 navigation, safety gate, persistence, assessment and cross-day import rejection '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');
