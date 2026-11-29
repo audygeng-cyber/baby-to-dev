@@ -1,2 +1,2 @@
-# BTD-84-G01-006 — D003 Web R1 verification
-OPEN. Verify current HEAD, browser and Windows-labs jobs, Pages deployment. D001/D002 baseline 16/16 passed. D003 six CORE/one EXTENSION. Windows CI tests D002 sandbox/readback/repeat guard and D003 Node Hello before/after/wrong workspace; it does not verify learner or Python/VS Code GUI. Review D003 source, assessment/key and official references. After CI pass continue D004 from original DAY-004.md. G01 before D008; no routine PDF, no paid services.
+# BTD-84-G01-007 — D004 Web R1 verification
+OPEN. Verify current HEAD, Chromium (including actual loopback HTTP), Windows regression, Pages deployment. Baseline 18 browser + 2 Windows groups passed. D004 full-day LDQS assessment not located; canonical Q1–3 and §8 only, no automatic score. Verify fixture server and preserve real/fixture distinction. After CI pass proceed D005 from original DAY-005.md; G01 before D008. No routine PDF or paid services.

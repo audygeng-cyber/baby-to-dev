@@ -1,0 +1,41 @@
+import {chromium} from 'playwright';
+import {spawn} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {once} from 'node:events';
+const data=JSON.parse((await readFile('days/d004.js','utf8')).replace(/^window\.BTD_DAY = /,'').replace(/;\s*$/,''));
+assert.equal(data.lab[0].examples[0].code,await readFile('labs/day-004/server.py','utf8'));
+const child=spawn('python3',['-u','labs/day-004/server.py'],{stdio:['ignore','pipe','pipe']});
+let browser;
+try {
+  await new Promise((resolve,reject)=>{
+    let output='';
+    const timer=setTimeout(()=>reject(Error('server start timeout')),10000);
+    child.on('error',e=>{clearTimeout(timer);reject(e)});
+    child.once('exit',code=>{clearTimeout(timer);reject(Error('server exited '+code))});
+    child.stdout.on('data',b=>{output+=b;if(output.includes('Open http://127.0.0.1:8765/')){clearTimeout(timer);resolve()}});
+    child.stderr.on('data',b=>process.stderr.write(b));
+  });
+  browser=await chromium.launch();
+  const page=await browser.newPage();
+  const origin='http://127.0.0.1:8765';
+  const first=await page.goto(origin+'/');
+  assert.equal(first.status(),200);assert.match(first.headers()['content-type'],/^text\/html/);
+  assert(!((await first.text()).includes('ข้อความสมมติสำหรับฝึกเท่านั้น')));
+  const pending=page.waitForResponse(r=>r.url()===origin+'/api/document');
+  await page.locator('#load').click();
+  const res=await pending;
+  assert.equal(res.request().method(),'GET');assert.equal(res.status(),200);
+  assert.match(res.headers()['content-type'],/^application\/json/);
+  const json=await res.json();assert.equal(json.id,'DEMO-1');assert.equal(json.fixture,true);
+  await page.waitForFunction(()=>document.getElementById('result').textContent.includes('fixture=true'));
+  assert.equal(await page.locator('#result').textContent(),json.text+'\nfixture=true');
+  console.log('PASS D004 actual HTTP HTML and Fetch/JSON/DOM');
+  assert.equal((await page.goto(origin+'/missing')).status(),404);
+  const bad=await page.goto(origin+'/api/error');assert.equal(bad.status(),500);assert.equal((await bad.json()).fixture,true);
+  console.log('PASS D004 actual HTTP 404 and intentional 500');
+  const exited=once(child,'exit');child.kill('SIGTERM');await exited;
+  await assert.rejects(()=>page.goto(origin+'/',{timeout:5000}));
+  console.log('PASS D004 connection failure after owned lab stops');
+  console.log('D004_HTTP_SMOKE_PASS=3; actual loopback HTTP with fixture data; not learner DevTools evidence');
+} finally { if(browser)await browser.close();if(child.exitCode===null&&child.signalCode===null)child.kill('SIGTERM'); }

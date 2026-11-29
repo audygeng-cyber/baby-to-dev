@@ -6,6 +6,9 @@ on:
       - 'roadmap.html'
       - 'd002.html'
       - 'd003.html'
+      - 'd004.html'
+      - 'labs/day-004/**'
+      - 'tests/http-lab-smoke.mjs'
       - 'tests/windows-lab-smoke.ps1'
       - 'assets/**'
       - 'days/**'
@@ -27,6 +30,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
+      - run: node tests/http-lab-smoke.mjs
   windows-labs:
     runs-on: windows-2025
     timeout-minutes: 6
