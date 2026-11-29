@@ -5,6 +5,8 @@ on:
       - 'index.html'
       - 'roadmap.html'
       - 'd002.html'
+      - 'd003.html'
+      - 'tests/windows-lab-smoke.ps1'
       - 'assets/**'
       - 'days/**'
       - 'tests/browser-smoke.mjs'
@@ -25,3 +27,13 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
+  windows-labs:
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: pwsh
+        run: ./tests/windows-lab-smoke.ps1

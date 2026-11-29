@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
   try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
@@ -114,6 +114,29 @@ try{
     await page.waitForFunction(()=>document.getElementById('message').textContent.includes('คนละวัน'));
     assert.deepEqual(errors,[]);
     ok('D002 navigation, safety gate, persistence, assessment and cross-day import rejection '+viewport.width);
+    await page.goto(url+'roadmap.html');
+    await page.locator('#D003 summary').click();
+    await page.locator('#D003 a[href="./d003.html"]').click();
+    assert.equal(await page.locator('[data-go^="D003."]').count(),7);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await page.locator('[data-go="D003.07"]').click();
+    assert.match(await page.locator('#content small').textContent(),/EXTENSION/);
+    await page.locator('[data-go="lab"]').click();
+    assert(await page.locator('#copy-L3').isDisabled());
+    await page.locator('[id="f-L3.prediction"]').fill('synthetic prediction');
+    assert(await page.locator('#copy-L3').isEnabled());
+    assert.equal(await page.locator('#L3 pre').count(),3);
+    await page.reload();
+    assert.equal(await page.locator('[id="f-L3.prediction"]').inputValue(),'synthetic prediction');
+    await page.locator('[data-go="assessment"]').click();
+    assert(await page.locator('#submit').isDisabled());
+    const d3download=page.waitForEvent('download');await page.locator('#export').click();
+    const d3=JSON.parse(await readFile(await (await d3download).path(),'utf8'));
+    assert.equal(d3.day,'D003');
+    assert.equal(d3.fields['L3.prediction'],'synthetic prediction');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D002-Web-R1')).day),'D002');
+    assert.deepEqual(errors,[]);
+    ok('D003 navigation, extension label, runtime lab, separate evidence '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');
