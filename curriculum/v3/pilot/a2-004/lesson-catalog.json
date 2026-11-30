@@ -1,0 +1,208 @@
+{
+  "schema": "BTD-A2-PILOT-1",
+  "status": "AUTHORED_DRAFT_NOT_RELEASED",
+  "revision": 1,
+  "baseline": "6697d63a2bdc88ffdd22bc6539a9aa370fb5bd50",
+  "lessons": [
+    {
+      "id": "F03.06",
+      "pre": [
+        "F03.04",
+        "F04.03"
+      ],
+      "title": "Browser และ HTTP Server ติดต่อกันอย่างไร",
+      "mode": "EXTERNAL REAL — Python 3 ที่ตรวจแล้ว + Browser/HTTP client; fixture synthetic",
+      "goal": "เปิด HTTP Server บนเครื่องตนเอง ตรวจ method/status/body ของ 200/404/500 และพิสูจน์ว่าหยุด Server แล้วติดต่อไม่ได้",
+      "terms": "Client = ผู้ขอข้อมูล เช่น Browser; Server = โปรแกรมรับคำขอ; HTTP = กติกาการสื่อสาร; URL/path = ตำแหน่งทรัพยากร; Port = ช่องทางติดต่อโปรแกรม; GET = ขอทรัพยากร; Status = ผลตอบกลับ; JSON = รูปแบบข้อมูล; loopback 127.0.0.1 = ติดต่อเครื่องเดียวกัน; connection failure = ติดต่อไม่ได้ จึงอาจไม่มี HTTP status",
+      "example": "ใช้ fixture D004 เดิมที่ตรวจ SHA แล้ว ไม่ใช่ฐานข้อมูลจริง: / ส่งหน้า HTML, /api/document ส่ง JSON สมมติ, /api/error จงใจส่ง 500. นำสิ่งที่เห็นไปวาด data flow ของ Quote Lab; ยังไม่ใช่ Quote Lab backend หรือ OCS/Deka จริง",
+      "predict": "ก่อนเปิด Server ให้ทำนายว่า /, /api/document, /not-found-a2 และ /api/error จะได้ผลอะไร และเมื่อหยุด Server จะยังได้ 404 หรือไม่",
+      "guided": [
+        "ตรวจ F03.03 ว่ามี Python 3 ที่ได้รับอนุญาต (Node-only learner ให้ BLOCKED จนมี Python หรือ reviewed equivalent); ตรวจ version และ CWD. ไม่ติดตั้งเพิ่ม ไม่เปิด firewall ไม่ bind 0.0.0.0",
+        "อ่าน fixtures/server.py ทั้งไฟล์ (สำเนา byte-identical ของ labs/day-004/server.py) ดู HOST, PORT, do_GET และ FIXTURE; ไม่ต้องเข้าใจ syntax ทุกบรรทัด. สร้างโฟลเดอร์ย่อย http-lab ใหม่ใน workspace ฝึกและคัดลอกไฟล์ชื่อ server.py ที่ตรวจแล้วเท่านั้น; ไม่ทับไฟล์เดิม",
+        "เปิด Terminal ใน http-lab ที่ตรวจ CWD แล้ว รัน python ./server.py (หรือ python3 ./server.py / py -3 ./server.py ตาม runtime ที่ยืนยันจริงใน F03.03) คาดบรรทัด Open http://127.0.0.1:8765/ (Ctrl+C to stop). คำสั่งเริ่ม process รับคำขอเฉพาะ loopback. หาก bind ไม่ได้ ให้หยุด ไม่ฆ่า process อื่น ไม่เปลี่ยน port โดยพลการ",
+        "บนเครื่องเดียวกับ Server เปิด http://127.0.0.1:8765/ ใน Browser ที่อนุญาต; เปิด Developer Tools > Network แล้ว reload; กดโหลดข้อมูลตัวอย่าง ดู GET, status, Content-Type, response. เปิด /api/document, /not-found-a2 และ /api/error โดยเติมท้าย URL เดิม; ตรวจผลจริง 200/404/500 ตามลำดับ. หาก Browser policy ปิดกั้น ห้ามเลี่ยง ให้ระบุ BLOCKED สำหรับ Browser; ใช้ HTTP client ที่อนุญาต เช่น curl -i บน Bash หรือ curl.exe -i บน Windows หากมีและตรวจ executable แล้ว กับ URL loopback ทั้งสี่ เพื่อพิสูจน์ HTTP เฉพาะส่วน",
+        "กลับ Terminal ที่เริ่ม process ของตน กด Ctrl+C รอจน prompt กลับมา แล้วลอง request ใหม่ใน client เดิม (ไม่อ่านผล cache; ใช้ curl หากพร้อม). คาด connection error ไม่มี HTTP response; หากยังได้ response ให้หยุดและระบุว่าไม่ได้พิสูจน์ server stopped ไม่ปิด process อื่น",
+        "เพิ่มตาราง path/method/expected/observed/content type ใน brief เดิม และวาด Browser→HTTP→Server→HTML/JSON พร้อมข้อความ ยังไม่มี DB. บันทึก mode ว่า Browser จริงหรือ HTTP client เท่านั้น"
+      ],
+      "negative": "500 เป็น handler ที่จงใจส่งจาก fixture ไม่ใช่ผลของ static server ทุกตัว; 404 หมายถึง server ตอบแล้วแต่ไม่พบ resource; connection failure ไม่เท่ากับ 404. ห้ามแก้ firewall หรือเปิด port ภายนอกเพื่อให้ผ่าน",
+      "ai": "ให้ AI อธิบายผลที่ตัดข้อมูลส่วนตัวแล้วและหากกล่าวว่า 404 คือ Server ปิด ให้ผู้เรียนตรวจด้วยผลจริงและเอกสาร MDN",
+      "independent": "ก่อนขอเฉลย เลือก path ใหม่ที่ไม่มีใน handler และทำนายผล; เรียกขณะ Server ทำงาน แล้วหยุด process ของตนและทดสอบ path เดิมอีกครั้ง อธิบายความต่าง; ไม่จำเป็นต้องเปลี่ยน source",
+      "artifact": "http-lab/server.py ที่ตรวจแล้ว + HTTP trace ใน brief เดิม + data flow; ส่งเฉพาะหลักฐานที่ตัดข้อมูลส่วนตัว",
+      "accept": [
+        "มี actual 200 HTML/JSON, 404, deliberate 500 และ connection failure หลังหยุด; แยก browser blocked จาก HTTP client",
+        "ยืนยัน loopback และ process ของตน; ไม่เผย network/secret",
+        "อธิบาย method/status/content type/ไม่มี DB และทำนาย path ใหม่ได้"
+      ],
+      "source": [
+        "https://docs.python.org/3.13/library/http.server.html",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official documentation/search excerpts; actual browser, Windows, AI external response and remote learner proof not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F05.01",
+      "pre": [
+        "F01.03",
+        "F02.04"
+      ],
+      "title": "สั่ง AI ให้เข้าใจโจทย์ ไม่ใช่สร้างโค้ดแทนทันที",
+      "mode": "CONCEPTUAL + actual authorized AI browser conversation",
+      "goal": "เปลี่ยน Product Brief เป็น prompt ที่อธิบายผู้ใช้ งาน ขอบเขต และสิ่งที่ยังไม่รู้ โดยให้ AI อธิบายก่อนลงมือ",
+      "terms": "Prompt = คำสั่ง/บริบทให้ AI; Context = ข้อมูลที่เกี่ยวข้อง; Assumption = ข้อสมมติ; Constraint = ข้อจำกัด; Non-goal = สิ่งที่ไม่ทำ",
+      "example": "ต้องการแอปคำนวณจำนวน×ราคาในสตางค์ ไม่ได้ขอระบบชำระเงินหรือ login. Prompt สั้น ๆ: อธิบาย input→process→output สำหรับโจทย์นี้ แยกสิ่งที่ทราบกับสมมติฐาน ให้ถามเมื่อไม่รู้ ยังไม่เขียนโค้ด",
+      "predict": "ถ้าให้ AI เพียงคำว่า 'ทำเว็บขายของ' AI จะรู้ขอบเขตจำนวน/ราคา/ภาษีหรือไม่?",
+      "guided": [
+        "เปิด brief จาก F01.01–03 และตัดข้อมูลส่วนตัว/secret; คัดเฉพาะผู้ใช้ ปัญหา expected behavior และ non-goal ที่อนุญาตให้ส่ง",
+        "เขียน prompt ของตนในหัวข้อ AI task: ให้ AI อธิบายเป็นภาษาไทยง่าย ๆ, ไม่เขียนโค้ด, แยก facts/assumptions/unknowns, ระบุคำถามหนึ่งข้อ, อ้างเฉพาะข้อมูลที่ให้",
+        "ส่ง prompt ไปยัง AI browser ที่มีสิทธิ์ใช้และไม่มีค่าใช้จ่ายเพิ่มเติม ถ้าไม่พร้อมให้ BLOCKED สำหรับการทดลอง AI ไม่แต่งคำตอบ",
+        "อ่านคำตอบแล้วขีดหรือคัดเฉพาะข้อความสั้นที่เกี่ยวข้องลง brief ส่วน decision; ระบุว่าเป็น AI output ไม่ใช่ข้อเท็จจริง; ตรวจคำกล่าวเรื่อง DB หรือ API จากสิ่งที่มีจริง",
+        "ปรับ prompt หนึ่งจุดที่คลุมเครือ เช่น จำนวนเต็ม 1–10 และราคา 0–100000 สตางค์ (ขอบเขตฝึก) แล้วเปรียบเทียบคำตอบก่อน/หลังโดยไม่ส่งข้อมูลลูกค้าจริง"
+      ],
+      "negative": "prompt ที่ขอให้ AI ทำทุกอย่างโดยไม่ระบุขอบเขตอาจได้สมมติฐานหรือข้อเสนอเกินโจทย์; ไม่ถือว่าคำตอบละเอียดคือคำตอบถูก",
+      "ai": "AI ทำหน้าที่อธิบาย/เสนอคำถาม ไม่อนุญาตให้รันคำสั่งหรือสร้างไฟล์แทนในบทนี้",
+      "independent": "เขียน prompt สำหรับเปลี่ยน requirement หนึ่งข้อจากโจทย์เดิม โดยไม่ขอ AI ร่าง prompt ก่อน; ตรวจว่าระบุผลที่ต้องการและสิ่งที่ไม่ทำชัดเจน",
+      "artifact": "prompt รุ่นแรก/รุ่นปรับ และข้อสมมติที่ผู้เรียนจำแนกใน brief เดิม; redacted excerpts เท่าที่จำเป็น",
+      "accept": [
+        "prompt ผูกกับผู้ใช้และ acceptance จริง",
+        "แยกสิ่งที่ AI อ้างจากสิ่งที่ตรวจได้; actual AI interaction หรือ BLOCKED",
+        "ผู้เรียนปรับ prompt และอธิบายเหตุผลได้เอง"
+      ],
+      "source": [
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+        "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official documentation/search excerpts; actual browser, Windows, AI external response and remote learner proof not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F05.02",
+      "pre": [
+        "F05.01"
+      ],
+      "title": "ตรวจคำตอบ AI ด้วยหลักฐานจากการทำงานจริง",
+      "mode": "CONCEPTUAL + actual evidence comparison and safe retest",
+      "goal": "ใช้ผลที่สังเกตจริงตรวจข้อกล่าวอ้างของ AI แยกถูก ผิด ยังไม่ทราบ และแก้คำสั่งงาน",
+      "terms": "Claim = ข้อกล่าวอ้าง; Evidence = หลักฐานที่ตรวจสอบได้; Expected/Observed = ผลคาด/ผลที่เห็น; Contradiction = ข้อขัดแย้ง; Unknown = หลักฐานไม่เพียงพอ",
+      "example": "ข้อความตัวอย่างเพื่อฝึก ไม่ใช่คำตอบจาก AI จริง: 'ถ้า Server ปิด Browser จะได้รับ HTTP 404' ขัดกับผล connection failure หลังหยุด server ใน F03.06. หาก HTTP lab ยัง blocked ให้ใช้ actual path error/ผลรัน Hello ของตนแทน",
+      "predict": "AI อ้างว่า /api/document อ่านฐานข้อมูลจริง เราต้องตรวจไฟล์/ผลรันอะไรจึงตัดสินได้?",
+      "guided": [
+        "เลือกข้อกล่าวอ้างจริงจากคำตอบ F05.01 ที่อนุญาตให้เก็บไว้; เขียน claim และหลักฐานที่ต้องใช้. ห้ามเอาคำตอบตัวอย่างสมมติไปบันทึกว่า AI ตอบจริง",
+        "ใช้ผลที่ผู้เรียนทำเองจาก F02.04, F03.04 หรือ F03.06 ที่พร้อมตรวจ; เปิดไฟล์และเทียบ output. ถ้าต้องทดสอบซ้ำให้ใช้คำสั่งอ่าน/รันที่อนุญาตเดิมและตรวจ CWD",
+        "ทำตาราง Claim | Evidence | Verdict | Reason ใน brief เดิม; verdict = SUPPORTED/CONTRADICTED/UNKNOWN. หากคำตอบจริงไม่มีข้อผิดพลาด ให้ใช้ counterexample ที่ระบุว่า synthetic เพื่อฝึก CONTRADICTED แยกจากผล AI จริง",
+        "อ่านเอกสารทางการที่เกี่ยวข้อง เช่น MDN HTTP status; เปรียบเทียบคำอธิบายกับสิ่งที่เห็น ไม่ใช้คำตอบ AI ตัวที่สองเป็นหลักฐานแทน output",
+        "เขียน prompt ใหม่ขอให้ AI อธิบายหรือแก้ข้อสรุปโดยอิงหลักฐาน; ถ้าใช้ AI ไม่ได้ให้บันทึก NOT_RUN สำหรับคำตอบใหม่ แต่ยังเก็บการตรวจจากชิ้นงานจริงได้"
+      ],
+      "negative": "ห้ามสรุปว่า AI ถูกทุกข้อเมื่อเห็นผลตรงเพียงหนึ่งครั้ง; synthetic counterexample ไม่ใช่หลักฐานว่า provider นั้นผิดจริง; ไม่มี output ให้ UNKNOWN",
+      "ai": "ขอ AI ชี้ข้อจำกัดของหลักฐานที่ส่งแบบ redacted และตรวจคำตอบกับ source/ผลรันเดิม",
+      "independent": "เลือก claim ใหม่จากเรื่อง runtime/path/HTTP ทำนายผล ตรวจด้วยคำสั่งปลอดภัยหรือเอกสาร แล้วตัดสินด้วยตนเองก่อนถาม AI",
+      "artifact": "decision matrix ใน brief เดิมและ prompt ที่แก้ พร้อม reference หลักฐานจริง",
+      "accept": [
+        "มีข้อกล่าวอ้างเทียบหลักฐานจริงและเหตุผลที่ตรวจย้อนกลับได้",
+        "แสดงข้อขัดแย้งจริงหรือ counterexample ที่ label ชัด และแก้ prompt",
+        "ไม่อ้างว่าคำตอบ AI หรือ fixture เท่ากับการตรวจจริง; ทำ claim ใหม่เองได้"
+      ],
+      "source": [
+        "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official documentation/search excerpts; actual browser, Windows, AI external response and remote learner proof not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F05.03",
+      "pre": [
+        "F05.02",
+        "F04.03"
+      ],
+      "title": "เขียน Task Specification ให้ AI ทำงานไม่เกินขอบเขต",
+      "mode": "CONCEPTUAL — actual specification and review, no code execution by AI",
+      "goal": "สร้างข้อกำหนดงานที่พร้อมส่งให้ AI ในอนาคตโดยระบุขอบเขตไฟล์ ผลที่ต้องการ การตรวจรับ และเงื่อนไขหยุด",
+      "terms": "Task specification = ข้อกำหนดงานหนึ่งชิ้น; Allowlist = รายการไฟล์/การกระทำที่อนุญาต; Acceptance = เงื่อนไขรับงาน; Baseline = สถานะก่อนแก้; Rollback = กลับสู่สถานะที่ตรวจได้; Non-goal = งานนอกขอบเขต",
+      "example": "ให้แก้เฉพาะ notes.txt ใน Quote Lab โดยเพิ่มคำอธิบายการตรวจข้อมูลหนึ่งบรรทัด; ห้ามแก้ brief.txt/.env; ไม่ติดตั้ง package; ผลที่ต้องได้คือข้อความเดิมอยู่ครบและบรรทัดใหม่ตรงตามโจทย์. ในบทนี้จัดทำ spec และตรวจเท่านั้น ยังไม่ให้ AI แก้ไฟล์",
+      "predict": "คำสั่ง 'ปรับทั้งระบบให้ดีขึ้น' จะตรวจรับอย่างไร และเสี่ยงแก้ไฟล์ใดบ้าง?",
+      "guided": [
+        "เปิด brief, decision matrix และ Safe commands จาก F04.03. เลือกงานย่อยหนึ่งอย่างที่ทำให้ WebApp ดีขึ้นจริง เช่น เพิ่มข้อกำหนดการตรวจค่าผิดใน notes.txt",
+        "เพิ่มหัวข้อ Task specification ระบุ baseline ที่ตรวจได้ในปัจจุบัน (ชื่อไฟล์/เนื้อหาส่วนที่เกี่ยวข้อง; ยังไม่อ้าง SHA จน F06.01), goal, allowed files, forbidden files, non-goals, permission, actual shell/CWD หากต้องรันภายหลัง",
+        "กำหนด expected change, positive/negative test และ stop เมื่อชื่อไฟล์ไม่ตรงหรือมีงานเดิมที่ยังไม่ตรวจ; ระบุ recovery แบบไม่ทำลาย: เก็บสำเนาเฉพาะไฟล์ฝึกที่ได้รับอนุญาตและตรวจผลก่อนแก้",
+        "ส่งเฉพาะ spec ที่ตัดข้อมูลแล้วให้ AI ทวนแผนแบบ read-only: ขอ list ไฟล์ที่จะแก้, test และคำถาม; ห้ามลงมือทำ. หากไม่มี AI ให้ตรวจด้วยผู้เรียนเองและ label AI review NOT_RUN",
+        "เปรียบเทียบแผนกับ allowlist และแก้ spec ถ้า AI เสนอ install, write นอก scope, deploy หรือใช้ secret. บันทึก final decision ที่ผู้เรียนยืนยันเอง"
+      ],
+      "negative": "ถ้า spec อนุญาตเพียง notes.txt แต่แผนเสนอแก้ .env หรือ install ให้ reject ไม่ขยาย permission โดยอัตโนมัติ. ไม่มี commit ให้ระบุ baseline เป็น file reference ไม่สร้าง SHA สมมติ",
+      "ai": "ให้ AI ทวนข้อกำหนดและหา ambiguity หนึ่งข้อเท่านั้น ไม่ให้เขียนหรือรันคำสั่ง",
+      "independent": "กำหนด spec ใหม่สำหรับเปลี่ยนข้อความใน hello.py/hello.js ที่ตนใช้ โดยระบุ baseline, allowed file, expected output, negative test และ stop condition ด้วยตนเอง",
+      "artifact": "task specification ที่ใช้ส่งงานได้จริงใน brief เดิม",
+      "accept": [
+        "ขอบเขตไฟล์/ผลลัพธ์/permission/non-goal/stop ชัด",
+        "positive และ negative acceptance ที่ตรวจได้และ recovery ที่ปลอดภัย",
+        "ปฏิเสธแผนเกินขอบเขตและสร้าง spec ใหม่เอง"
+      ],
+      "source": [
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+        "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official documentation/search excerpts; actual browser, Windows, AI external response and remote learner proof not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F06.01",
+      "pre": [
+        "F02.04",
+        "F04.03"
+      ],
+      "title": "สร้าง Git Repository และ Commit แรกของ Quote Lab",
+      "mode": "EXTERNAL REAL — Git local; authorized private GitHub clone separately if available",
+      "goal": "บันทึก snapshot ของไฟล์ที่อนุญาตใน repository ฝึก ตรวจ staging, commit SHA และ clone/readback จริง แยก local Git จาก remote GitHub",
+      "terms": "Repository = โฟลเดอร์ที่ Git เก็บประวัติ; working tree = ไฟล์ที่กำลังแก้; staging area = รายการที่จะ commit; commit = snapshot พร้อม metadata; SHA/commit ID = ตัวระบุ commit; remote = repository ปลายทาง; clone = สร้างสำเนา repository; GitHub = บริการโฮสต์ Git ไม่ใช่คำสั่ง Git",
+      "example": "เก็บ brief.txt, .gitignore, .env.example ที่ตรวจแล้วเป็น commit แรก ส่วนข้อมูล private/secret ไม่ถูก stage; Git local ใช้ได้โดยไม่ต้องมี GitHub; repo สาธารณะไม่ใช่ที่เก็บหลักฐานส่วนตัว",
+      "predict": "หลัง git add แต่ก่อน git commit ไฟล์อยู่ในประวัติแล้วหรือยัง? ถ้า git commit สำเร็จโดยไม่มี remote ไฟล์ขึ้น GitHub แล้วหรือไม่?",
+      "guided": [
+        "ตรวจ Git ที่มีจริงด้วย git --version; หากไม่มีให้ BLOCKED ไม่ติดตั้ง. ใช้ workspace ฝึกเดิมที่ตรวจแล้วว่าเป็นของตนและไม่อยู่ใน repo อื่น; ตรวจ CWD, git rev-parse --show-toplevel ก่อน init. หากเจอ repo เดิมหรือ parent repo ให้หยุดไม่สร้างซ้อน; ทำสำเนาฝึกใหม่ที่ได้รับอนุญาตแทน. ตรวจว่าไม่มี symlink/reparse point ออกนอก sandbox",
+        "ตรวจไฟล์ .gitignore/.env.example จาก F04.02; หากยังไม่ได้ Git proof ให้ทำใน fixture แยกก่อน. ตรวจเนื้อหาไฟล์ที่จะ commit และข้อมูล identity ที่จะใช้; ไม่มี secret/ข้อมูลลูกค้าจริง. หาก Git user.name/email ไม่มีหรือไม่เหมาะสมให้กำหนดเฉพาะ repo ตามนโยบายผู้เรียน (ไม่แก้ global; email เป็นส่วนหนึ่งของ commit metadata)",
+        "ใน workspace ฝึกใหม่ที่ยืนยันแล้ว รันทีละคำสั่ง: git init, git rev-parse --show-toplevel, git status --short. ต้องเห็น root ตรงกับ workspace. ตรวจ git check-ignore -q -- .env.example และ exit status 1; ถ้ามี .env synthetic ที่อนุญาตใน fixture ให้ตรวจ ignore status 0; ไม่สร้าง secret จริง",
+        "เลือกเฉพาะไฟล์ที่ตรวจแล้ว: git add -- brief.txt .gitignore .env.example (ถ้าขาดไฟล์ให้หยุดแก้ก่อน); git diff --cached --name-only แล้ว git diff --cached. ถ้ามีไฟล์หรือเนื้อหาที่ไม่ได้อนุญาตให้หยุดก่อน commit; ไม่ใช้ git add . หรือ -f",
+        "รัน git commit -m \"Initial Quote Lab\" เมื่อ identity/เนื้อหา/สิทธิ์ถูกต้อง; หาก hook/signing/identity ทำให้ fail ให้บันทึกและหยุด ไม่ bypass security; ตรวจ git status --short, git rev-parse HEAD, git show HEAD:brief.txt, git ls-tree --name-only HEAD และ git remote (ไม่แสดง credential). บันทึก SHA ที่เห็นจริงและตรวจว่าไฟล์ที่ commit ตรงกับที่ stage; local commit ไม่ได้ upload",
+        "ทดสอบ clone ในโฟลเดอร์พี่น้องชื่อใหม่ที่ไม่มีอยู่จริง (ไม่ clone ทับ): เมื่อ CWD เป็น parent ที่ตรวจแล้วและชื่อ repo ฝึกจริงคือ quote-lab ใช้ git clone -- ./quote-lab ./quote-lab-copy; หากชื่ออื่นปรับตามจริง. เข้า repo สำเนาด้วย cd ที่ตรวจแล้วและใช้ git rev-parse HEAD กับ git show HEAD:brief.txt; SHA/เนื้อหาต้องตรงกัน และไม่มี .env ที่ไม่ถูก track; local clone ไม่ใช่หลักฐานสองอุปกรณ์",
+        "สำหรับ GitHub: เฉพาะเมื่อเจ้าของอนุญาตให้สร้าง/ใช้ private repository ฝึก และตรวจ quota/สิทธิ์แล้ว ให้ clone private repo ที่มีอยู่ลงโฟลเดอร์ใหม่โดยคัด HTTPS URL จาก GitHub UI (ไม่มี token ใน URL/คำสั่ง), ใช้ credential flow ที่ระบบรองรับและไม่ส่ง credential ให้ AI; ตรวจ remote identity ในเครื่องและ HEAD ตาม GitHub UI. ถ้า repo ยังว่างให้ระบุ HEAD not yet created; ไม่ push หรือเชื่อม repo จริงโดยพลการ. หากยังไม่มี private remote ที่อนุญาตให้ระบุ remote clone BLOCKED; ส่วนการ push/fetch จะเรียน F06.05"
+      ],
+      "negative": "commit ไม่เท่ากับ push และ .gitignore ไม่ป้องกัน tracked secret; ไม่ commit ถ้าตรวจ staged diff ไม่ได้. หาก clone ไป path มีอยู่แล้วหรือ Git root ผิด ให้หยุด ไม่ลบโฟลเดอร์/force",
+      "ai": "ให้ AI ทวนรายการคำสั่งแบบอ่านอย่างเดียวและบอกว่าคำสั่งใดแก้สถานะ; ตรวจด้วย Git documentation และผล status จริง ไม่เปิดเผย identity/token",
+      "independent": "ใน repo ฝึกอีกสำเนาที่ผู้เรียนสร้างเอง ให้เลือกไฟล์ปลอดภัยชื่อใหม่หนึ่งไฟล์ ทำ stage/readback/commit หลังตรวจ diff แล้วระบุ SHA และความต่างกับ commit แรก โดยไม่ขอ AI เขียนคำสั่งก่อน; ไม่แก้ repo หลัก",
+      "artifact": "local Git commit/SHA, staged diff ที่ตัดข้อมูลส่วนตัว, actual clone SHA/readback; private remote proof แยกหากอนุญาต",
+      "accept": [
+        "Git root ถูกต้อง, staged files ตรง allowlist, commit ID และ readback จริง",
+        "local clone มี SHA/เนื้อหาตรง; remote GitHub แยก status และไม่อ้างผ่านหากไม่ได้ clone จริง",
+        "ไม่มี secret/force/push โดยพลการ; อธิบาย stage/commit/remote และทำงานใหม่เองได้"
+      ],
+      "source": [
+        "https://git-scm.com/docs/git-init",
+        "https://git-scm.com/docs/git-add",
+        "https://git-scm.com/docs/git-commit",
+        "https://git-scm.com/docs/git-status",
+        "https://git-scm.com/docs/git-rev-parse",
+        "https://git-scm.com/docs/git-check-ignore",
+        "https://git-scm.com/docs/git-clone",
+        "https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official documentation/search excerpts; actual browser, Windows, AI external response and remote learner proof not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    }
+  ]
+}
