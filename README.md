@@ -10,3 +10,5 @@ WebApp-first learning and real execution, Curriculum V1.2 R2. [Learn D001](https
 [Database security baseline V2-002](curriculum/BTD_V2_DATABASE_SECURITY.md) — migration and disposable PostgreSQL tests, not connected to production.
 
 [Learn-by-Doing V2.1](curriculum/LEARN_BY_DOING_V2_1.md) — source-informed teaching and communication refinement, 52 brief panels and D004.08 fixed-case exercise.
+
+[Account pilot V2-003](curriculum/BTD_V2_AUTH_PILOT.md) — same WebApp, cloud disabled pending real API pilot and dedicated project approval.

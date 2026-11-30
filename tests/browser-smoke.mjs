@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/practice.js':'assets/practice.js','/assets/practice.css':'assets/practice.css','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js','/d007.html':'d007.html','/days/d007.js':'days/d007.js','/week01-uat.html':'week01-uat.html','/assets/week01-uat.js':'assets/week01-uat.js'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/practice.js':'assets/practice.js','/assets/practice.css':'assets/practice.css','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js','/d007.html':'d007.html','/days/d007.js':'days/d007.js','/week01-uat.html':'week01-uat.html','/assets/week01-uat.js':'assets/week01-uat.js','/account.html':'account.html','/assets/account.js':'assets/account.js','/assets/account.css':'assets/account.css','/assets/cloud-config.js':'assets/cloud-config.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
   try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
@@ -295,6 +295,8 @@ try{
     assert.match(await page.locator('#btd-eval').textContent(),/FIXTURE/);
     assert.deepEqual(errors,[]);
     ok('Learn-by-doing brief and fixed-case before/after evaluation '+viewport.width);
+    let cloudRequests=0;const cloudWatcher=req=>{if(/supabase\.co|127\.0\.0\.1:54321/.test(req.url()))cloudRequests++};page.on('request',cloudWatcher);
+    await page.goto(url+'account.html');assert.match(await page.locator('#account-status').textContent(),/Cloud ยังไม่เปิดใช้งาน/);assert(await page.locator('#account-form').isHidden());assert.equal(cloudRequests,0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));page.off('request',cloudWatcher);assert.deepEqual(errors,[]);ok('Account disabled by default, no credential form or cloud requests '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');

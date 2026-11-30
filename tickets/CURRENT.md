@@ -1,2 +1,2 @@
-# BTD-V2-002-LBD — teaching refinement verification then login
-OPEN. V2-002 DB baseline verified 38 assertions on stock PostgreSQL (synthetic auth shim). Read LEARN_BY_DOING_V2_1.md. Verify current CI/Pages, 52 panels and D004.08 fixture evaluation. Then V2-003 login/role and real Auth/PostgREST security; no hosted project or learner evidence yet. Preserve G01, original assessments, D001–007 records and 84/571 plan. No D008, paid services, or Thai Legal edits.
+# BTD-V2-003 — same-WebApp login and role pilot
+OPEN. Verify current HEAD, browser/live Pages and V2 local Supabase Auth API workflow logs. Expected real local Auth/PostgREST with synthetic users 19 designed tests; do not claim PASS until run success. Committed config disabled, no hosted Supabase project or real account. Next real API security/concurrency verification and secure project approval, V2-004 autosave + consent migration. Preserve D001–007 and G01; no paid service or D008.

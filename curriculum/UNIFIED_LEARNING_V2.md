@@ -14,3 +14,6 @@ Migration and fixture isolation workflow added under supabase/. Six public btd_ 
 
 ## Teaching refinement
 See LEARN_BY_DOING_V2_1.md. V2-002 stock PostgreSQL 38/38 passed, hosted Auth/Data API still pending; next login and secure pilot. No automatic G01 certification.
+
+## V2-003 account pilot
+See BTD_V2_AUTH_PILOT.md. Real Auth/Data API workflow designed, cloud disabled by default; no persistent browser token or cloud sync yet.
