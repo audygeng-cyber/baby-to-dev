@@ -1,3 +1,9 @@
+# BTD-R4-03C — IP01 ready; actual learner/media evidence pending (2026-11-30)
+
+Independent formative practice and evidence rubric authored, saved and read back: [R4_03C_INDEPENDENT_ACCEPTANCE.md](../r4-pilot/R4_03C_INDEPENDENT_ACCEPTANCE.md), commit 94da50f3d3424747555d304366c39935430ef6f2, blob d89020d5303506298e67aee68717dc1a417a4a71. New documentation only, no new curriculum ID. Practice asks learner to independently create a fresh synthetic 4-row CSV (2/2), predict counts, import, reject duplicate and blank-name attempts, add unique inactive member, filter, export and compare CSV/summary. Expected initial 4/2/2, final 5/2/3; seven reviewer checks including actual provenance and own explanation. Use existing artifacts and private chat; no extra mandatory routine report or public evidence. Original G01 unchanged.
+IP01 status NOT_SUBMITTED; real guided AI evidence and owner feedback absent. Media acceptance remains blocked by missing genuine task-specific numbered/arrow screenshots and unreviewed Thai videos; previous three official references and video candidates retained below. No new media inspected in this session, no WebApp changes, no repeated technical tests. Next: collect real learner artifacts and review; obtain/verify required media separately, then owner acceptance. Do not advance R4-04 or expand lessons before acceptance. No paid services, Thai Legal changes or G01 pass.
+
+## Prior audit and evidence
 # BTD-R4-03C — instructional audit recorded; acceptance pending (2026-11-30)
 
 ## Source-based instructional audit (not learner testing)
