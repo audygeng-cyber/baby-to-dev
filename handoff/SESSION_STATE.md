@@ -1,3 +1,8 @@
+# Active handoff — R4-03C dual-format video fix (2026-11-30)
+
+Current authority tickets/CURRENT.md. Source d6fd8d2 failed actual video playback in both browser jobs despite Pages and live byte checks passing. Added WebM VP9 with original MP4 retained; isolated local playback passed, new source CI pending. Verify actual new push and deployment jobs/logs, do not rerun older passed checks unless relevant to regression. Owner/learner acceptance, actual external tasks and IP01 still pending. No expansion or G01 pass. Free Tier; no Thai Legal changes.
+
+## Prior handoff
 # Active handoff — BTD-R4-03C (2026-11-30)
 
 Use tickets/CURRENT.md as current work authority; earlier V2/V3 entries below are retained history, not the next task. Current tested source 87882635bd11bd4528eb1f00412b1f0841832d71. R4 integrated media technical verification complete: push browser/live run 46456995856 and Pages deployment 46456994314 SUCCESS, actual logs include R4_LIVE_BYTES_MATCH=1 and R4_MEDIA_INTEGRATION_PASS / R4_LEARNER_FLOW_PASS at 390/1280. Seven lessons, five images (two explicitly simulated, three actual R4 browser captures). No further identical technical retesting on unchanged source. Owner/learner acceptance pending, Thai videos unreviewed, external AI/PC evidence and IP01 not submitted; no R4-04, expansion or G01 pass. Continue according to current ticket. Free Tier; no Thai Legal changes.
