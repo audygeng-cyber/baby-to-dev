@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'v3-practice-archive.html'
       - 'r4-pilot/**'
       - 'tests/r4-pilot.mjs'
       - 'v3-preview/**'

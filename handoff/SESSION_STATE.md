@@ -1,3 +1,8 @@
+# Active handoff — R4-03C main entry publication (2026-11-30)
+
+Owner authorized GitHub Pages publication. Approved R4 seven-unit UI promoted to default root entry via relative redirect; previous 30-unit catalog retained byte-identically at v3-practice-archive.html and explicit lesson links retained. Actual R4 source and media unchanged. New local/live root routing and archive regression pending; verify actual CI and deployment before claiming main URL verified. R4-04.01 design audit complete; next R4-04.02 transition design; no new lessons, no G01 pass, no paid services/Thai Legal edits. See tickets/CURRENT.md.
+
+## Earlier handoff
 # Active handoff — R4-03C owner design approved (2026-11-30)
 
 Owner explicitly approved lesson format and media, no suggestions, expressly not automatic G01. See tickets/CURRENT.md for exact decision, limits and next work. Frozen technical baseline cf076500c81dc0fb5abc9b5aa300b0762389ec9a; browser/live 46461955546 and Pages 46461954969 SUCCESS. Format approval is not novice/learner acceptance; IP01/guided AI/PC evidence remains NOT_SUBMITTED. Next bounded R4-04 design/mapping for existing 30 units per R4 architecture, preserve IDs and prerequisites; no publication/expansion before remaining gates and scope authorization. No duplicate CI on unchanged source, G01 pass, paid services or Thai Legal changes.
