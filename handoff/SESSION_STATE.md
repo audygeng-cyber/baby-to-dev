@@ -14,3 +14,9 @@ V2.2 daily products: baseline d5987fafbde42763a6786bf1d3232568632ceb95 Pages 463
 
 ## Daily Product verified and V2-005
 Baseline ac20c914a9cc520d663b43e290231e7370feb4dd run 46362175896: 52 groups passed; 25 exact live files; Pages 46362175130 success; 84 daily targets/571 IDs. Added private immutable versioned assessment, actor-bound catalog/get/grade RPCs, RLS attempt table, same account UI and synthetic fixture, 42 designed real Auth/API cases. No official bank or real scores, no hosted Cloud, G01 NOT VERIFIED. Next check CI actual logs, fix defects, then V2-006 reviewer dashboard and independent private bank approval. No D008/paid service/Thai Legal edits.
+
+## Verified V2-005 result — frozen baseline
+Commit 557f462348a87e986884612806cd87cd7178030c: run 46362783567 job 141661493097 BTD_AUTH_API_PASS=42; run 46362783635 job 141661493093 BTD_DATABASE_SECURITY_PASS=38; run 46362783639 52 browser/lab/live groups, 26 live files exact; Pages run 46362783318 SUCCESS. Synthetic test exam, actual local services, not production or G01. V2-006 paused by owner pending consolidated knowledge analysis and design approval.
+
+## CURRENT PHASE — Knowledge Collection & Deep Analysis
+Owner requests source collection/analysis before system-wide redesign; explicitly requested GitHub backup. Frozen V2.2 baseline 557f462348a87e986884612806cd87cd7178030c; see handoff/V2_2_BASELINE_20261130.md and curriculum/KNOWLEDGE_COLLECTION_V3_PROTOCOL.md. No V3.0 approved, no source code changes, no new implementation until approval. V2-006 paused. Next incoming sources: verify, analyze and classify only; later synthesize and propose master plan. Preserve prior sources and constraints.
