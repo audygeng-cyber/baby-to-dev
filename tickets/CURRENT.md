@@ -1,3 +1,27 @@
+# BTD-R4-03C — instructional audit recorded; acceptance pending (2026-11-30)
+
+## Source-based instructional audit (not learner testing)
+Reviewed all seven catalog entries and the show/import/export/quiz/checkpoint handlers in pinned R4 HTML blob 12afdf37a78d95a8ed7b6f624642280678cbe60e. Prior browser/live evidence remains valid for that source; no duplicate test run.
+- ON00.01: clear first action and count change; demonstration, not learner-authored software. Returning with different data means expected counts depend on baseline.
+- ON00.02: relevant filter and input/process/output explanation; ask learner to predict and verify row count versus total.
+- ON00.03: actual external AI task and explicit privacy warning, but external response and learner reasoning not evidenced; fallback is not actual AI use.
+- ON00.04: concrete folder/download task, actual Windows folder creation not evidenced.
+- ONB01.01: concrete CSV creation/import with VS Code/Notepad; sample is a guided reproduction, not independent transfer. Parser implements a restricted CSV dialect (exact header, three unquoted fields, restricted names; no general quoted CSV), not general CSV support. Explain scope in future authorized revision.
+- ONB01.02: valid/duplicate/blank cases and v2 artifact; expected 3 to 4 is conditional on sample dataset. Learner still operates instructor-built logic.
+- ONB01.03: compare counts, filter and export v3/summary; expected 5/3/2 with sample chain. Learner does not build dashboard logic.
+- Each unit has goal, story, tool, example, task, explanation, expected result and one 3-choice quiz. Quiz answer/feedback and next are independent; no quiz or self-report proves mastery. No explicit separate unaided transfer task per unit or automatic assessment of real PC/AI evidence. Recommend independent task: create fresh synthetic CSV with 4 distinct members (2 ACTIVE/2 INACTIVE), predict counts, import, reject duplicate, add one unique INACTIVE, verify 5/2/3 and export; do not label completed without learner evidence. Store privately; no real member names.
+- Original approved real numbered/arrow screenshots and Thai videos are not fulfilled by current UI; official links are references, not integrated annotated media. No full R4 acceptance.
+
+## Media audit (2026-11-30; source links, not copied assets)
+Official docs opened and read; three actual source screenshots visually inspected:
+1. Windows 11 File Explorer Home: Documents/Downloads visible (example screenshot shows OneDrive context, not user's PC). https://support.microsoft.com/th-th/windows/media/file-explorer-known-folders-png.png ; guide https://support.microsoft.com/th-th/windows/experience/fileexplorer/file-explorer-in-windows
+2. VS Code Explorer opened workspace screenshot, example vscode101 not MemberLab. https://code.visualstudio.com/assets/docs/editing/getting-started/vscode-folder-opened.png
+3. VS Code Explorer New File icon screenshot, already highlighted in red, not numbered. https://code.visualstudio.com/assets/docs/editing/getting-started/explorer-new-file.png ; guide https://code.visualstudio.com/docs/editing/getting-started/editor-tutorial
+Official saving/encoding reference located: https://code.visualstudio.com/docs/editing/codebasics ; https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/vscode/understanding-file-encoding
+Thai video candidates from searchable descriptions only, not watched/approved: Windows file/folder management https://www.youtube.com/watch?v=9zjROSwglfg ; VS Code basics https://www.youtube.com/watch?v=XSLMI4NucLE (direct page retrieval failed). Do not assign as required or claim timestamps verified. Exclude Windows video xpYszmPljuw from recommendations because description includes disabling security/update features unrelated to the task. No images copied or embedded; no claim of reuse permission or exact version match.
+Next: obtain owner/learner actual review, independently created synthetic CSV and result, plus genuine task-specific numbered/arrow screenshots and reviewed Thai videos. If media cannot be reviewed, record blocker; do not bypass. No R4-04, no expansion, no app edit, no learner data mutation, no paid service, no Thai Legal changes. G01 remains unverified.
+
+## Earlier evidence (retained)
 # BTD-R4-03C — browser/live verified; learner acceptance pending (2026-11-30)
 
 ## Latest verified result — supersedes earlier access blockers below
