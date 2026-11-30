@@ -17,3 +17,6 @@ See LEARN_BY_DOING_V2_1.md. V2-002 stock PostgreSQL 38/38 passed, hosted Auth/Da
 
 ## V2-003 account pilot
 See BTD_V2_AUTH_PILOT.md. Real Auth/Data API workflow designed, cloud disabled by default; no persistent browser token or cloud sync yet.
+
+## V2-004 autosave pilot
+See BTD_V2_AUTOSAVE_PILOT.md. Account-scoped formative answers and revision-checked autosave + explicit local choice import + submission snapshot implemented; default disabled, new CI pending. No official grading or hosted deployment.

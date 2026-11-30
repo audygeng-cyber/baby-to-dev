@@ -38,7 +38,7 @@ const reviewed=await rpc(tr,'btd_review',{p_submission_id:sub.data,p_request_id:
 const escalation=await call('/rest/v1/btd_profiles?id=eq.'+A,{token:ta,method:'PATCH',body:{role:'reviewer'}});assert(!escalation.ok);ok('13 direct role escalation denied');
 const keys=await call('/rest/v1/question_keys?select=*',{token:ta});assert(!keys.ok);ok('14 private key table not exposed through public API');
 // Use the actual account page; only substitute runtime config for this isolated server.
-const allowed={'/account.html':'account.html','/assets/account.js':'assets/account.js','/assets/account.css':'assets/account.css','/assets/day.css':'assets/day.css'};
+const allowed={'/account.html':'account.html','/assets/account.js':'assets/account.js','/assets/practice.js':'assets/practice.js','/assets/cloud-learning.js':'assets/cloud-learning.js','/assets/account.css':'assets/account.css','/assets/day.css':'assets/day.css'};
 const server=createServer(async(req,res)=>{const path=new URL(req.url,'http://localhost').pathname;try{
  if(path==='/assets/cloud-config.js'){res.writeHead(200,{'Content-Type':'application/javascript; charset=utf-8'});res.end('window.BTD_CLOUD=Object.freeze('+JSON.stringify({enabled:true,url,publishableKey:anon})+');');return}
  const f=allowed[path];if(!f){res.writeHead(404);res.end();return}
@@ -56,6 +56,36 @@ const browser=await chromium.launch();try{
  db("update public.btd_profiles set active=false where id='"+R+"';");
  await page.locator('#account-recheck').click();await page.waitForFunction(()=>document.getElementById('account-status').textContent.includes('ยืนยันสิทธิ์ล่าสุดไม่ได้'));assert(await page.locator('#account-profile').isHidden());ok('18 revoked profile fails closed');
  await signIn(3);await page.waitForFunction(()=>document.getElementById('account-status').textContent.includes('เข้าสู่ระบบไม่ได้'));assert(await page.locator('#account-profile').isHidden());assert.deepEqual(errors,[]);ok('19 unprovisioned signed user blocked in browser');
+ // Cloud workspace uses existing signed Auth session and real PostgreSQL RPC.
+ await signIn(0);await page.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('ไม่เขียนทับ'));
+ assert(await page.locator('#cloud-note').isDisabled());ok('20 incompatible prior draft protected');
+ await page.locator('#cloud-day').selectOption('2');await page.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('ยังไม่มีคำตอบบน Cloud'));
+ const question=page.locator('[data-question="D002.01-P01-R1"]');await question.locator('input[value="o01"]').check();
+ await page.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('บันทึกแล้ว · revision 1'));
+ const cloudRead=await read(ta,'btd_lesson_progress','select=revision,payload&day=eq.2');assert.equal(cloudRead.data[0].revision,1);assert.deepEqual(cloudRead.data[0].payload.answers['D002.01-P01-R1'],['o01']);ok('21 automatic save and real API readback');
+ // Second browser has its own memory-only session.
+ const ctx2=await browser.newContext({viewport:{width:1280,height:900}}),page2=await ctx2.newPage();
+ await page2.goto(pageUrl);await page2.locator('#account-email').fill(emails[0]);await page2.locator('#account-password').fill(pass);await page2.locator('#account-login').click();await page2.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('ไม่เขียนทับ'));await page2.locator('#cloud-day').selectOption('2');await page2.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('revision 1'));
+ assert(await page2.locator('[data-question="D002.01-P01-R1"] input[value="o01"]').isChecked());ok('22 second browser reads saved answers after signed login');
+ await page2.locator('#cloud-note').fill('ผลทดลองเครื่องที่สอง');await page2.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('revision 2'));
+ await page.locator('#cloud-note').fill('ข้อมูลค้างเครื่องแรก');await page.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('ข้อมูล Cloud เปลี่ยน'));
+ assert.equal(await page.locator('#cloud-note').inputValue(),'ข้อมูลค้างเครื่องแรก');assert.equal((await read(ta,'btd_lesson_progress','select=payload&day=eq.2')).data[0].payload.note,'ผลทดลองเครื่องที่สอง');ok('23 concurrent stale browser cannot overwrite newer data');
+ page.once('dialog',d=>d.accept());await page.locator('#cloud-reload').click();await page.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('อ่านจาก Cloud แล้ว · revision 2'));assert.equal(await page.locator('#cloud-note').inputValue(),'ผลทดลองเครื่องที่สอง');ok('24 explicit conflict recovery');
+ const legacy=JSON.stringify({'D002.01-P01-R1':{version:'W01-R1',selected:['o02']},'D002.02-P01-R1':{version:'W01-R1',selected:['o01']}});
+ await page.evaluate(v=>localStorage.setItem('BTD-Practice-W01-R1',v),legacy);
+ await page.locator('#cloud-learning details summary').click();await page.locator('#cloud-preview').click();assert(await page.locator('#cloud-import').isDisabled());assert.match(await page.locator('#cloud-import-preview').textContent(),/D002\.02/);assert(!((await page.locator('#cloud-import-preview').textContent()).includes('D002.01')));
+ assert.equal((await read(ta,'btd_lesson_progress','select=revision&day=eq.2')).data[0].revision,2);
+ await page.locator('#cloud-consent').check();await page.locator('#cloud-import').click();await page.waitForFunction(()=>document.getElementById('cloud-save-status').textContent.includes('revision 3'));
+ const imported=(await read(ta,'btd_lesson_progress','select=payload&day=eq.2')).data[0].payload;assert.deepEqual(imported.answers['D002.01-P01-R1'],['o01']);assert.deepEqual(imported.answers['D002.02-P01-R1'],['o01']);assert.equal(await page.evaluate(()=>localStorage.getItem('BTD-Practice-W01-R1')),legacy);ok('25 consent-only import fills blanks and preserves original local records');
+ assert(await page.locator('#cloud-submit').isDisabled());
+ // Fill remaining questions; one debounced write then submit immutable snapshot.
+ for(const fs of await page.locator('.cloud-question').all()){if(await fs.locator('input:checked').count()===0)await fs.locator('input').first().check()}
+ await page.waitForFunction(()=>!document.getElementById('cloud-submit').disabled);
+ await page.locator('#cloud-submit').click();await page.waitForFunction(()=>document.getElementById('cloud-submit-status').textContent.includes('รอตรวจ'));
+ const sent=await read(ta,'btd_submissions','select=payload,draft_revision&day=eq.2');assert.equal(sent.data.length,1);assert.equal(Object.keys(sent.data[0].payload.answers).length,7);assert(await page.locator('#cloud-submit').isDisabled());ok('26 submit complete formative snapshot, no official grade');
+ assert.deepEqual((await read(tb,'btd_lesson_progress','select=day&day=eq.2')).data,[]);assert.deepEqual((await read(tb,'btd_submissions','select=id&day=eq.2')).data,[]);ok('27 another learner cannot read saved answers or submission');
+ await page.locator('#account-logout').click();await page.waitForFunction(()=>document.getElementById('account-status').textContent.includes('ออกจากระบบ'));assert(await page.locator('#cloud-learning').isHidden());assert.equal(await page.locator('#cloud-questions').count(),1);assert.equal(await page.locator('.cloud-question').count(),0);assert.equal(await page.locator('#cloud-note').inputValue(),'');ok('28 logout clears private cloud workspace');
+ await ctx2.close();assert.deepEqual(errors,[]);
  await context.close();
 }finally{await browser.close();await new Promise(r=>server.close(r))}
 console.log('BTD_AUTH_API_PASS='+checks+'; actual disposable local Supabase Auth/PostgREST/RLS, synthetic users, NOT hosted production');

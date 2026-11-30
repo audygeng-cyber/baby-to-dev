@@ -4,6 +4,8 @@ on:
     paths:
       - 'account.html'
       - 'assets/account.js'
+      - 'assets/cloud-learning.js'
+      - 'assets/practice.js'
       - 'assets/cloud-config.js'
       - 'supabase/migrations/**'
       - 'tests/supabase-auth-api.mjs'

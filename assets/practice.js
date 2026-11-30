@@ -1327,5 +1327,5 @@ function mountEval(box){
  a.onclick=()=>run('baseline');b.onclick=()=>run('improved');
  make('p','ลอง A แล้ว B โดยใช้ชุดเดียวกัน สังเกตกรณีที่เปลี่ยนจากผิดเป็นถูก จากนั้นกลับไปทำ DevTools Lab จริงของวัน ไม่ต้องจัดทำไฟล์รายงานเพิ่ม',s);
 }
-window.BTDPractice=Object.freeze({mount});
+window.BTDPractice=Object.freeze({mount,questionsForDay(day){return JSON.parse(JSON.stringify(bank.filter(q=>Number(q.lesson.slice(1,4))===day)))}});
 })();

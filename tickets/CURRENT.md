@@ -1,2 +1,2 @@
-# BTD-V2-003 — same-WebApp login and role pilot
-OPEN. Verify current HEAD, browser/live Pages and V2 local Supabase Auth API workflow logs. Expected real local Auth/PostgREST with synthetic users 19 designed tests; do not claim PASS until run success. Committed config disabled, no hosted Supabase project or real account. Next real API security/concurrency verification and secure project approval, V2-004 autosave + consent migration. Preserve D001–007 and G01; no paid service or D008.
+# BTD-V2-004 — autosave pilot verification
+OPEN. Verify current HEAD and real local Auth/API workflow (28 designed cases), browser/live deployment. Preserve data and fix actual failures. Account workspace is signed-in formative pilot; legacy lesson page answers are local until explicit import; official exam and reviewer queue not live. No production connection; no G01 certification or D008. Next V2-005 secure formal assessment then V2-006 reviewer view after verification.
