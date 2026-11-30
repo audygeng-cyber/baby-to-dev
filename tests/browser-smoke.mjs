@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js','/d007.html':'d007.html','/days/d007.js':'days/d007.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
   try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
@@ -210,6 +210,26 @@ try{
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D005-Web-R1')).day),'D005');
     assert.deepEqual(errors,[]);
     ok('D006 product workspace, missing/cyclic dependency, Markdown export and persistence '+viewport.width);
+    await page.goto(url+'roadmap.html');
+    await page.locator('#D007 summary').click();
+    await page.locator('#D007 a[href="./d007.html"]').click();
+    assert.equal(await page.locator('[data-go^="D007."]').count(),7);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    await page.locator('[data-go="handoff"]').click();
+    await page.locator('#handoff-validate').click();assert.match(await page.locator('#handoff-check').textContent(),/ยังขาด/);
+    for(const k of ["repo","branch","sha","environment","objective","completed","changed","evidence","unverified","blocker","next","acceptance","constraints","architecture","target","f01","ai1","ai2","comparison"])await page.locator('[id="f-h.'+k+'"]').fill('synthetic '+k);
+    const hd=page.waitForEvent('download');await page.locator('#handoff-session').click();const hfile=await hd;assert.equal(hfile.suggestedFilename(),'SESSION_STATE.md');assert.match(await readFile(await hfile.path(),'utf8'),/synthetic sha/);
+    await page.locator('[data-go="assessment"]').click();assert.equal(await page.locator('[id^="f-q"]').count(),7);assert(await page.locator('#submit').isDisabled());
+    await page.locator('[data-go="gate"]').click();assert.match(await page.locator('#gate-result').textContent(),/คะแนนยังไม่ครบ/);
+    for(const [i,max] of [[0,15],[1,20],[2,10],[3,15],[4,10],[5,15],[6,10],[7,5]])await page.locator('#score-'+i).fill(String(max));
+    assert.match(await page.locator('#gate-result').textContent(),/100\/100/);assert.match(await page.locator('#gate-result').textContent(),/Mandatory ยังไม่ครบ/);
+    for(const k of ["architecture","repo","devices","ai","safety"])await page.locator('#mandatory-'+k).selectOption('VERIFIED');
+    assert.match(await page.locator('#gate-result').textContent(),/NOT VERIFIED/);
+    await page.reload();assert.match(await page.locator('#gate-result').textContent(),/100\/100/);
+    await page.locator('#score-0').fill('16');assert.match(await page.locator('#gate-result').textContent(),/คะแนนยังไม่ครบหรือไม่ถูกต้อง/);
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D006-Web-R1')).day),'D006');
+    assert.deepEqual(errors,[]);
+    ok('D007 handoff export, seven questions, rubric range and mandatory non-certification '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');
