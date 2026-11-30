@@ -1,0 +1,855 @@
+{
+  "schema": "BTD-R4-MEDIA-PLAN-1",
+  "status": "DESIGN_ONLY_NOT_PRODUCED",
+  "baseline": "ee9aff0646f7fdee0996bd553ac7e3b1bcde052b",
+  "catalog_blob": "d8db359fb5e9497cfbf639df5fd87c7d87ab81c3",
+  "practice_matrix_blob": "093cd84928b122562a2654360c01d92d205a92fd",
+  "approved_r4_blob": "4fee3d9eaf6d7993e19687022dd734bff71fcfdb",
+  "lesson_count": 30,
+  "bundle_count": 13,
+  "approved_reuse": {
+    "source_commit": "cf076500c81dc0fb5abc9b5aa300b0762389ec9a",
+    "actual_capture_ids": [
+      "mediaImport",
+      "mediaExport"
+    ],
+    "simulation_ids": [
+      "mediaFolder",
+      "mediaEditor"
+    ],
+    "video": "84-second R4 recap only; reuse as orientation where directly relevant, not a Git/HTTP/HTML tutorial",
+    "guard": "actual R4 browser capture uses instructor synthetic fixture; simulation never relabeled actual; no new media produced here"
+  },
+  "policy": {
+    "capture": [
+      "Record tool/version/OS/device/language/date and capture origin; crop/redact credentials, names, paths, account IDs and private repositories before publishing.",
+      "Use numbered callouts with readable Thai labels and alt text; don't obscure controls or rely on color alone.",
+      "If actual UI unavailable, provide text/diagram, label illustration, and keep capture requirement pending; never fabricate terminal output or real-device proof."
+    ],
+    "video": [
+      "13 shared modules proposed, 60–150 seconds each as flexible target, not requirement or new lesson IDs; segment labels only after actual creation/review.",
+      "Use Thai captions and transcript/text equivalent, original low-volume instrumental (no third-party music without clearance), native mute/controls, no autoplay, pause on hide/navigation.",
+      "MP4/WebM with exact source/hash, full decode, actual playback regression, independent physical-device audio review pending; no claim all codecs supported.",
+      "No full external video viewing or licensing verification this workset; no third-party video approved from title/description alone."
+    ],
+    "delivery": [
+      "Prefer shared relative static media assets, lazy/on-demand loading and preload none for video; no repeated embedded binaries across lessons.",
+      "Proposed engineering budget per bundle: WebM <=3 MB, MP4 <=5 MB, pictures <=1 MB total; 13 bundles theoretical <=117 MB excluding existing files and text, not measured or guaranteed. Optimize or split after production if needed; no mandatory download of all bundles.",
+      "Test actual visible 390/1280, keyboard, alt/captions, no overflow, media load/pause, file byte match and low-bandwidth fallbacks; verify current platform quotas before deployment.",
+      "Do not create accounts/install or upload learner evidence, use existing approved free tools only; no new paid service."
+    ],
+    "assessment": [
+      "Media illustrates guided path, not independent-task solution or learner verification.",
+      "Keep original 30 IDs/39 prerequisite edges, artifact outcomes and G01/IP01; no new lesson or live change."
+    ]
+  },
+  "bundles": [
+    {
+      "id": "M01",
+      "title": "โจทย์และการตรวจรับ",
+      "lessons": [
+        "F01.01",
+        "F01.02",
+        "F01.03"
+      ],
+      "visual_plan": "ภาพแผนผัง user→problem→outcome; journey; ตาราง expected/observed; อ้างอิงภาพ R4 ของจริงเฉพาะพฤติกรรมเพิ่ม/กรอง",
+      "provenance_requirement": "ภาพจริง R4 ที่เกี่ยวข้องและแผนภาพใหม่",
+      "video_objective": "ทำ brief จากการสังเกต demo ไม่ใช่สร้างระบบ; อธิบายสมมติฐานและผลที่วัดได้",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M02",
+      "title": "ไฟล์และ Workspace",
+      "lessons": [
+        "F02.01",
+        "F02.02"
+      ],
+      "visual_plan": "File Explorer แสดงโฟลเดอร์แยก/นามสกุล; editor เปิดไฟล์ต้นฉบับและสำเนา; readback UTF-8",
+      "provenance_requirement": "จับ Windows/editor จริงเมื่อมีเครื่อง; ภาพ R4 จำลองใช้เป็น orientation เท่านั้น",
+      "video_objective": "สร้างพื้นที่ใหม่ คัดลอกไฟล์ เปลี่ยนนามสกุลสำเนา ไม่ทับต้นฉบับ",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M03",
+      "title": "Terminal และแก้ Path",
+      "lessons": [
+        "F02.03",
+        "F02.04"
+      ],
+      "visual_plan": "ภาพจริง PowerShell/Bash แยก shell; CWD→คำสั่งอ่าน→status→สร้างไฟล์ไม่ทับ→path error→recovery",
+      "provenance_requirement": "จับ terminal ของจริงแยก OS/shell; ห้ามสร้างภาพ output แล้วอ้างว่ารัน",
+      "video_objective": "คำสั่งทีละบรรทัด แสดงผลจริงและแยก $?/$LASTEXITCODE",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M04",
+      "title": "ข้อมูลลับและขอบเขต AI",
+      "lessons": [
+        "F04.01",
+        "F04.02",
+        "F04.03"
+      ],
+      "visual_plan": "แผนภาพ public/private/secret; จับ dummy .gitignore/.env.example และ check-ignore/status; decision flow ก่อนรัน",
+      "provenance_requirement": "Git fixture synthetic จริง; ไม่มี token/ข้อมูลส่วนตัว",
+      "video_objective": "dummy secret ถูก ignore แต่ tracked file ไม่ได้ถูกปกป้อง; ไม่รันคำสั่งอันตราย",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M05",
+      "title": "OS และ Process",
+      "lessons": [
+        "F03.01",
+        "F03.02"
+      ],
+      "visual_plan": "ภาพ Windows Settings/Task Manager จริงที่ redact แล้ว; diagram RAM/storage/CPU/process; สังเกตก่อน/หลังเปิดแอป",
+      "provenance_requirement": "Windows จริง pending; แผนภาพไม่แทนค่าเครื่องจริง",
+      "video_objective": "อ่านค่าที่สังเกตได้และแยกไฟล์กับ process; ไม่ kill process อื่น",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M06",
+      "title": "Runtime และ Dependency",
+      "lessons": [
+        "F03.03",
+        "F03.04",
+        "F03.05"
+      ],
+      "visual_plan": "ภาพ executable/version จริง; editor hello และ terminal output ก่อน/หลัง; manifest กับ runtime/library; missing-file error",
+      "provenance_requirement": "จับ runtime ที่มีจริง; แยก Node/Python; ไม่แอบ install",
+      "video_objective": "ตรวจ version และรัน hello แก้ข้อความ ทดลอง error และอ่าน manifest",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M07",
+      "title": "HTTP Server",
+      "lessons": [
+        "F03.06"
+      ],
+      "visual_plan": "แผนภาพ client/request/server/response; ภาพจริง loopback server, DevTools 200/404/500, stop และ connection failure",
+      "provenance_requirement": "ใช้ fixture Python ที่ได้รับอนุญาตจริง; ไม่มี DB; Node-only BLOCKED",
+      "video_objective": "ไม่ bind public; ตรวจ method/status/body และหยุด server ของตน",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M08",
+      "title": "AI Browser และหลักฐาน",
+      "lessons": [
+        "F05.01",
+        "F05.02",
+        "F05.03"
+      ],
+      "visual_plan": "แผนภาพ prompt→claim→evidence→verdict; ภาพ actual conversation ที่ sanitize; spec/allowed files/stop",
+      "provenance_requirement": "capture AI provider จริงเมื่อได้รับอนุญาต; provider-neutral; ห้ามแต่งคำตอบหรือ contradiction",
+      "video_objective": "เทียบ claim จริง; UNKNOWN หากหลักฐานไม่พอ; spec ก่อนแก้ไฟล์",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M09",
+      "title": "Git Commit และ Diff",
+      "lessons": [
+        "F06.01",
+        "F06.02"
+      ],
+      "visual_plan": "แผนภาพ working tree/index/commit; ภาพจริง git status/staged diff/SHA/clone/readback",
+      "provenance_requirement": "local sandbox Git จริง; redact identity/paths",
+      "video_objective": "stage เฉพาะไฟล์ปลอดภัย commit และตรวจ diff/clone",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M10",
+      "title": "Branch Restore Revert",
+      "lessons": [
+        "F06.03"
+      ],
+      "visual_plan": "แผนภาพ commit graph; ภาพจริง branch และ tracked dummy ก่อน/หลัง restore/revert พร้อม SHA",
+      "provenance_requirement": "local sandbox Git จริง; no reset/force",
+      "video_objective": "ตรวจ branch/upstream/remote และไฟล์ที่ติดตาม; revert เป็น commit ใหม่",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M11",
+      "title": "Git Sync และส่งต่องาน",
+      "lessons": [
+        "F06.05",
+        "F06.04"
+      ],
+      "visual_plan": "แผนภาพ A/bare/B และมือถือ↔GitHub↔PC; local sync trace จริง; actual authorized private GitHub สองอุปกรณ์",
+      "provenance_requirement": "local fixture ไม่ใช่ cross-device; physical device capture pending",
+      "video_objective": "fetch/read diff/pull ff-only; ตรวจ SHA สองฝั่งและหยุดเมื่อ diverged",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M12",
+      "title": "ออกแบบ MVP",
+      "lessons": [
+        "P06.01",
+        "P06.02",
+        "P06.03",
+        "P06.04"
+      ],
+      "visual_plan": "แผนภาพ requirements→MVP/backlog→wireframe→spec; annotated ตัวอย่าง MemberLab input/validation/output",
+      "provenance_requirement": "แผนภาพ authored; ภาพ R4 เดิมเฉพาะ reference; AI real review pending",
+      "video_objective": "เลือก scope เล็กสุด ตรวจ measurable FR/NFR และเชื่อม data flow โดยไม่อ้าง backend",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    },
+    {
+      "id": "M13",
+      "title": "HTML ที่สร้างเอง",
+      "lessons": [
+        "P01.01",
+        "P01.02"
+      ],
+      "visual_plan": "จับ editor/browser จริง title/h1/anchor/DOM/keyboard/alt; broken image และ recovery; แสดง code กับผล",
+      "provenance_requirement": "author fixture ที่รันจริงแยกจาก learner file; ภาพ VS Code จำลอง orientation เท่านั้น",
+      "video_objective": "สร้างไฟล์ HTML จริง ตรวจ link/alt/DOM; ไม่อ้าง CSS/JS ทำงาน",
+      "video_status": "PROPOSED_NOT_PRODUCED",
+      "target_seconds": [
+        60,
+        150
+      ],
+      "audio": "original quiet instrumental, optional mute, no autoplay; Thai captions; no narration unless separately produced/verified"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "F01.01",
+      "title": "สร้างโจทย์ WebApp ของคุณ",
+      "prerequisites": [],
+      "visual": "ภาพ R4 ผลก่อน/หลัง + brief card diagram",
+      "callout_focus": "เปรียบเทียบผู้ใช้ ปัญหา ผล และข้อสมมติ",
+      "bundle": "M01",
+      "planned_provenance": "CONCEPT_PLUS_APPROVED_REFERENCE",
+      "artifact": "brief.txt draft: user/problem/outcome/assumptions",
+      "original_reference_urls": [
+        "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+        "https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F01.02",
+      "title": "วางขั้นตอนการใช้งาน",
+      "prerequisites": [
+        "F01.01"
+      ],
+      "visual": "แผนภาพ before/after journey และ branch",
+      "callout_focus": "ชี้จุดเริ่ม จบ และทางกลับแก้ข้อมูล",
+      "bundle": "M01",
+      "planned_provenance": "CONCEPT",
+      "artifact": "brief: user journey และข้อจำกัด",
+      "original_reference_urls": [
+        "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+        "https://www.gov.uk/service-manual/user-research/user-research-in-live"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F01.03",
+      "title": "กำหนดผลที่ระบบต้องทำได้",
+      "prerequisites": [
+        "F01.02"
+      ],
+      "visual": "ตาราง expected/observed/status; R4 duplicate reference",
+      "callout_focus": "สาธิตเฉพาะ guided example; ไม่เปิดคำตอบ independent",
+      "bundle": "M01",
+      "planned_provenance": "CONCEPT_PLUS_APPROVED_REFERENCE",
+      "artifact": "brief: acceptance table expected/observed/status",
+      "original_reference_urls": [
+        "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F02.01",
+      "title": "สร้าง Workspace จริง",
+      "prerequisites": [
+        "F01.03"
+      ],
+      "visual": "File Explorer โฟลเดอร์ใหม่ + editor readback",
+      "callout_focus": "ชี้ชื่อไฟล์/ตำแหน่งจริง; ภาพ folder R4 จำลองเป็นทางเลือก orientation",
+      "bundle": "M02",
+      "planned_provenance": "ACTUAL_GUI_PENDING",
+      "artifact": "workspace + brief.txt + samples/note.txt + baseline copy เมื่อมี",
+      "original_reference_urls": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files",
+        "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F02.02",
+      "title": "ทดลองชื่อและตำแหน่งไฟล์",
+      "prerequisites": [
+        "F02.01"
+      ],
+      "visual": "หน้าจอนามสกุลจริง และไฟล์ต้นฉบับ/สำเนา",
+      "callout_focus": "ชี้ absolute/relative path และตรวจเนื้อหา",
+      "bundle": "M02",
+      "planned_provenance": "ACTUAL_GUI_PENDING",
+      "artifact": "samples/brief-copy.html + สำเนา .md + path comparison ใน brief",
+      "original_reference_urls": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files",
+        "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F02.03",
+      "title": "ใช้ Terminal อ่านและสร้างไฟล์",
+      "prerequisites": [
+        "F02.02"
+      ],
+      "visual": "editor/terminal/shell diagram + terminal จริง",
+      "callout_focus": "CWD, read, create, exit status; แยก Bash/PowerShell",
+      "bundle": "M03",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "notes.txt + actual read/create trace + shell/extension decision",
+      "original_reference_urls": [
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-5.1",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1",
+        "https://www.gnu.org/software/bash/manual/bash.html",
+        "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F02.04",
+      "title": "แก้ Path ที่ผิด",
+      "prerequisites": [
+        "F02.03"
+      ],
+      "visual": "terminal actual error/recovery pair",
+      "callout_focus": "ยืนยัน path ไม่อยู่จริง ก่อนอ่านผิด แล้วอ่านถูก",
+      "bundle": "M03",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "brief: error/recovery trace + reference notes",
+      "original_reference_urls": [
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-5.1",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1",
+        "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F04.01",
+      "title": "ตรวจข้อมูลก่อนส่งให้ AI",
+      "prerequisites": [
+        "F02.04"
+      ],
+      "visual": "แผนภาพการจำแนกข้อมูล + dummy redaction",
+      "callout_focus": "แสดงเฉพาะ synthetic data; ห้ามใช้ secret จริง",
+      "bundle": "M04",
+      "planned_provenance": "CONCEPT",
+      "artifact": "brief: sharing matrix + sanitized copy",
+      "original_reference_urls": [
+        "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+        "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F04.02",
+      "title": "สร้าง .gitignore ที่ตรวจได้",
+      "prerequisites": [
+        "F04.01"
+      ],
+      "visual": "editor ignore patterns + git check-ignore จริง",
+      "callout_focus": "dummy ignore และ .env.example ไม่ ignore; tracked exception",
+      "bundle": "M04",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "project .gitignore/.env.example + actual check-ignore/status (fixture)",
+      "original_reference_urls": [
+        "https://git-scm.com/docs/gitignore",
+        "https://git-scm.com/docs/git-check-ignore",
+        "https://git-scm.com/docs/git-status",
+        "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F04.03",
+      "title": "ตรวจคำสั่ง AI ก่อนกด Run",
+      "prerequisites": [
+        "F04.02"
+      ],
+      "visual": "decision tree approve/deny/needs approval + read-only trace",
+      "callout_focus": "ชี้คำสั่ง/ขอบเขต/stop; ตัวอย่างอันตรายไม่รัน",
+      "bundle": "M04",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "brief: safe-command policy + redacted read-only trace",
+      "original_reference_urls": [
+        "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+        "https://www.gnu.org/software/bash/manual/bash.html",
+        "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F03.01",
+      "title": "สำรวจทรัพยากรเครื่องจริง",
+      "prerequisites": [
+        "F02.04"
+      ],
+      "visual": "Settings/Task Manager จริง + resource diagram",
+      "callout_focus": "ค่าจริงของเครื่องผู้สอน ไม่ใช่ค่าผู้เรียน",
+      "bundle": "M05",
+      "planned_provenance": "ACTUAL_GUI_PENDING",
+      "artifact": "brief: environment inventory + data flow",
+      "original_reference_urls": [
+        "https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-7.4",
+        "https://learn.microsoft.com/en-us/windows/wsl/about"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F03.02",
+      "title": "สังเกต Process จริง",
+      "prerequisites": [
+        "F03.01"
+      ],
+      "visual": "Task Manager ก่อน/หลังเปิด/ปิดหน้าต่าง",
+      "callout_focus": "จับ process ที่สังเกตได้จริงและ readback ไฟล์",
+      "bundle": "M05",
+      "planned_provenance": "ACTUAL_GUI_PENDING",
+      "artifact": "brief: process trace ก่อน/หลัง",
+      "original_reference_urls": [
+        "https://learn.microsoft.com/en-us/powershell/scripting/samples/getting-wmi-objects--get-ciminstance-",
+        "https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-7.4"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F03.03",
+      "title": "ตรวจ Runtime ที่เครื่องมี",
+      "prerequisites": [
+        "F03.02"
+      ],
+      "visual": "terminal resolution/version + PATH diagram",
+      "callout_focus": "alias/NOT_RESOLVED; ไม่ติดตั้ง",
+      "bundle": "M06",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "brief: runtime inventory + resolution/version status",
+      "original_reference_urls": [
+        "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+        "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command",
+        "https://www.gnu.org/software/bash/manual/bash.html"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F03.04",
+      "title": "รันโปรแกรมแรกจริง",
+      "prerequisites": [
+        "F03.03"
+      ],
+      "visual": "hello source/output และ missing-file error",
+      "callout_focus": "แก้ข้อความ รันซ้ำ ตรวจ output",
+      "bundle": "M06",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "hello.py หรือ hello.js + actual before/after/error trace",
+      "original_reference_urls": [
+        "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+        "https://docs.python.org/3/tutorial/interpreter.html"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F03.05",
+      "title": "ตรวจ Dependencies โดยไม่ติดตั้ง",
+      "prerequisites": [
+        "F03.04"
+      ],
+      "visual": "manifest/runtime/library diagram + actual readback",
+      "callout_focus": "แยก npm/pip/venv; ไม่ติดตั้ง package",
+      "bundle": "M06",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "package.json หรือ requirements.txt + brief dependency inventory",
+      "original_reference_urls": [
+        "https://docs.npmjs.com/cli/configuring-npm/package-json/",
+        "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/",
+        "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F03.06",
+      "title": "เปิด HTTP Server จริง",
+      "prerequisites": [
+        "F03.04",
+        "F04.03"
+      ],
+      "visual": "loopback + browser Network + terminal trace จริง",
+      "callout_focus": "200/404/500/connection failure; หยุด server",
+      "bundle": "M07",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "http-lab/server.py + actual HTTP trace + data flow",
+      "original_reference_urls": [
+        "https://docs.python.org/3.13/library/http.server.html",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F05.01",
+      "title": "สั่ง AI จากโจทย์จริง",
+      "prerequisites": [
+        "F01.03",
+        "F02.04"
+      ],
+      "visual": "provider-neutral prompt layout + actual AI excerpts",
+      "callout_focus": "คำตอบ v1/v2 ที่เกิดจริง; redact",
+      "bundle": "M08",
+      "planned_provenance": "ACTUAL_AI_PENDING",
+      "artifact": "brief: prompt v1/v2 + redacted response/assumptions",
+      "original_reference_urls": [
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+        "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F05.02",
+      "title": "พิสูจน์คำตอบ AI ด้วยผลจริง",
+      "prerequisites": [
+        "F05.01"
+      ],
+      "visual": "claim/evidence/verdict diagram + actual evidence",
+      "callout_focus": "ไม่สร้างคำตอบผิดสมมติแล้วอ้างจริง; UNKNOWN ได้",
+      "bundle": "M08",
+      "planned_provenance": "ACTUAL_AI_PENDING",
+      "artifact": "brief: claim/evidence/verdict + corrected prompt",
+      "original_reference_urls": [
+        "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F05.03",
+      "title": "เขียนคำสั่งงาน AI ที่ตรวจรับได้",
+      "prerequisites": [
+        "F05.02",
+        "F04.03"
+      ],
+      "visual": "spec anatomy + approval boundary",
+      "callout_focus": "allowed/forbidden/test/stop/recovery; ไม่สั่ง AI ลงมือ",
+      "bundle": "M08",
+      "planned_provenance": "CONCEPT",
+      "artifact": "brief: task specification พร้อมขอบเขต",
+      "original_reference_urls": [
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+        "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F06.01",
+      "title": "สร้าง Git Commit แรก",
+      "prerequisites": [
+        "F02.04",
+        "F04.03"
+      ],
+      "visual": "Git working tree/index/commit diagram + actual CLI",
+      "callout_focus": "status/stage/SHA/clone; แยก local กับ remote",
+      "bundle": "M09",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "local repo + commit SHA + staged diff + clone proof; inventory tracked/untracked",
+      "original_reference_urls": [
+        "https://git-scm.com/docs/git-init",
+        "https://git-scm.com/docs/git-add",
+        "https://git-scm.com/docs/git-commit",
+        "https://git-scm.com/docs/git-status",
+        "https://git-scm.com/docs/git-rev-parse",
+        "https://git-scm.com/docs/git-check-ignore",
+        "https://git-scm.com/docs/git-clone",
+        "https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F06.02",
+      "title": "แก้ Requirement แล้วตรวจ Diff",
+      "prerequisites": [
+        "F06.01"
+      ],
+      "visual": "actual before/after diff + commit",
+      "callout_focus": "ชี้ added/removed และ expected vs runtime",
+      "bundle": "M09",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "brief revision + before/after SHA + diff",
+      "original_reference_urls": [
+        "https://git-scm.com/docs/git-diff",
+        "https://git-scm.com/docs/git-status",
+        "https://git-scm.com/docs/git-commit",
+        "https://git-scm.com/docs/git"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F06.03",
+      "title": "ทดลอง Branch และกู้คืนไฟล์",
+      "prerequisites": [
+        "F06.02"
+      ],
+      "visual": "branch graph + actual restore/revert trace",
+      "callout_focus": "tracked dummy; original SHA; ห้าม reset/force",
+      "bundle": "M10",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "branch trace + restored file readback + revert SHA + original branch SHA",
+      "original_reference_urls": [
+        "https://git-scm.com/docs/git",
+        "https://git-scm.com/docs/git-restore",
+        "https://git-scm.com/docs/git-revert",
+        "https://git-scm.com/docs/git-switch",
+        "https://git-scm.com/docs/git-reset"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F06.05",
+      "title": "Sync Git โดยไม่ทำประวัติหาย",
+      "prerequisites": [
+        "F06.03"
+      ],
+      "visual": "A/bare/B diagram + actual sync output",
+      "callout_focus": "incoming diff/dirty/diverged stop; ไม่ใช่ GitHub",
+      "bundle": "M11",
+      "planned_provenance": "ACTUAL_EXECUTION_PENDING",
+      "artifact": "A/B/remote SHA + sync trace + stop decision",
+      "original_reference_urls": [
+        "https://git-scm.com/docs/git",
+        "https://git-scm.com/docs/git-pull",
+        "https://git-scm.com/docs/git-fetch",
+        "https://git-scm.com/docs/git-push",
+        "https://git-scm.com/docs/git-rev-list"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "F06.04",
+      "title": "ส่งงานจากมือถือไปคอมจริง",
+      "prerequisites": [
+        "F06.03",
+        "F06.05"
+      ],
+      "visual": "two-device flow + actual authorized GitHub screens",
+      "callout_focus": "มือถือต่อ PC จริงทั้งสองทิศทาง; ไม่มีเครื่อง BLOCKED",
+      "bundle": "M11",
+      "planned_provenance": "ACTUAL_TWO_DEVICE_PENDING",
+      "artifact": "two-device handoff proof + SHA/content + next note",
+      "original_reference_urls": [
+        "https://docs.github.com/en/get-started/using-github/connecting-to-github",
+        "https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files",
+        "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor",
+        "https://git-scm.com/docs/git-pull"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "P06.01",
+      "title": "เขียน User Story และ Requirement",
+      "prerequisites": [
+        "F01.03",
+        "F05.03"
+      ],
+      "visual": "requirement traceability diagram/table",
+      "callout_focus": "FR/NFR measurable; ตัวอย่างคนละโจทย์กับ independent",
+      "bundle": "M12",
+      "planned_provenance": "CONCEPT",
+      "artifact": "brief/README: requirement traceability",
+      "original_reference_urls": [
+        "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+        "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+        "https://www.gov.uk/service-manual/agile-delivery/core-principles-agile"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "P06.02",
+      "title": "เลือก MVP ที่สร้างได้จริง",
+      "prerequisites": [
+        "P06.01"
+      ],
+      "visual": "MVP backlog diagram",
+      "callout_focus": "Must/Later/Out, dependency, critical path",
+      "bundle": "M12",
+      "planned_provenance": "CONCEPT",
+      "artifact": "brief: backlog + MVP scope",
+      "original_reference_urls": [
+        "https://www.gov.uk/service-manual/agile-delivery/core-principles-agile",
+        "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "P06.03",
+      "title": "วาดหน้าจอและ Data Flow",
+      "prerequisites": [
+        "P06.02",
+        "F03.06"
+      ],
+      "visual": "own wireframe reference + data flow diagram",
+      "callout_focus": "browser-only vs API/DB; ไม่อ้าง backend ที่ยังไม่มี",
+      "bundle": "M12",
+      "planned_provenance": "CONCEPT_PLUS_APPROVED_REFERENCE",
+      "artifact": "brief: own wireframe/data flow + optional SVG",
+      "original_reference_urls": [
+        "https://www.gov.uk/service-manual/design/making-prototypes",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "P06.04",
+      "title": "ทวน Spec กับ AI ก่อน Build",
+      "prerequisites": [
+        "P06.03"
+      ],
+      "visual": "spec checklist + actual AI review if permitted",
+      "callout_focus": "expected cases/file scope; missing AI = BLOCKED",
+      "bundle": "M12",
+      "planned_provenance": "ACTUAL_AI_PENDING",
+      "artifact": "approved learner spec + expected tests + allowed file",
+      "original_reference_urls": [
+        "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "P01.01",
+      "title": "สร้างหน้า WebApp แรกใน VS Code",
+      "prerequisites": [
+        "F01.03",
+        "F02.04",
+        "F05.03",
+        "P06.04"
+      ],
+      "visual": "actual editor/browser split-screen",
+      "callout_focus": "title/h1 change and reload; HTML only",
+      "bundle": "M13",
+      "planned_provenance": "ACTUAL_GUI_PENDING",
+      "artifact": "index.html + actual browser before/after",
+      "original_reference_urls": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    },
+    {
+      "id": "P01.02",
+      "title": "เพิ่มลิงก์และองค์ประกอบ HTML",
+      "prerequisites": [
+        "P01.01"
+      ],
+      "visual": "actual DOM/anchor/keyboard/alt and broken-image recovery",
+      "callout_focus": "ชี้ id/href/alt; ห้ามใช้ภาพไม่มีสิทธิ์",
+      "bundle": "M13",
+      "planned_provenance": "ACTUAL_GUI_PENDING",
+      "artifact": "index.html revision + approved asset + actual check/diff",
+      "original_reference_urls": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+      ],
+      "reference_status": "RETAINED_NOT_REVALIDATED_IN_THIS_WORKSET",
+      "status": "DESIGN_ONLY_NOT_PRODUCED"
+    }
+  ]
+}
