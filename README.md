@@ -18,3 +18,5 @@ WebApp-first learning and real execution, Curriculum V1.2 R2. [Learn D001](https
 [ECC optional Agent Harness extension](curriculum/ECC_AGENT_HARNESS_EXTENSION.md) — pinned upstream reference and planned practical labs; no installation or paid service.
 
 [AI Agent & Skills Reference Library — Reuse First](curriculum/AI_AGENT_SKILLS_REFERENCE_LIBRARY.md) — ten upstream repositories and safe selection protocol.
+
+[Daily Product-Based Learning V2.2](curriculum/DAILY_PRODUCT_LEARNING_V2_2.md) — 84 daily artifacts and verification targets, Week 1 intro and source register.

@@ -26,3 +26,6 @@ Apply optional [ECC Agent Harness extension](ECC_AGENT_HARNESS_EXTENSION.md) ins
 
 ## Reuse First
 Use the [AI Agent & Skills Reference Library](AI_AGENT_SKILLS_REFERENCE_LIBRARY.md) as a source discovery register, not installed skills. Read-only first, selective reviewed reuse, sandbox verification, permissions and cost. No new mandatory learner deliverables.
+
+## Daily Product V2.2
+Follow [daily deliverables and verification targets](DAILY_PRODUCT_LEARNING_V2_2.md). SCAN/CUT/BUILD/TEST/FIX is a practical workflow adapted from owner description; one useful output daily; no routine extra evidence report. Original requirements and gates unchanged.

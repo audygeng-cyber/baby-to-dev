@@ -22,3 +22,6 @@ Owner request 2026-11-30: record nine upstream repositories before building new 
 D007 already has ECC concept reference. D081 roadmap lists all ten upstream references for self-study/selection. Future optional skill discovery exercises map to existing topics in table; no new ID, lesson count, mandatory lab, grading change, new hosting, installation, or account. D008–084 remain planned until real G01 acceptance. 
 ## Practical D081 extension (planned)
 Choose one concrete task, e.g. accessibility audit or a Git handoff, find one appropriate upstream skill, compare read-only guidance with baseline, identify a permission to deny, verify one result, and explain reuse/adapt/build decision. CAO is optional advanced local orchestration, not a requirement. No installation performed.
+
+## Supplemental learning references (not additional installed tool repositories)
+See DAILY_PRODUCT_LEARNING_V2_2.md for Microsoft AI Agents for Beginners, AI Foundations for Software Engineers, Cloudflare source recheck and community prompt-source literacy. The community leak repository is not a trusted tool source. Keep 10-tool registry distinct.

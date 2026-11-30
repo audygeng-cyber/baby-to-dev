@@ -42,3 +42,6 @@ See [ECC Agent Harness reference](ECC_AGENT_HARNESS_EXTENSION.md). D007 optional
 
 ## Reuse First reference
 [Ten upstream sources](AI_AGENT_SKILLS_REFERENCE_LIBRARY.md) support optional practical selection and verification within existing lesson IDs. Read pinned sources and use baseline comparison when relevant.
+
+## Daily Product V2.2
+See DAILY_PRODUCT_LEARNING_V2_2.md: 84 artifact/verification targets and four reviewed source references, five-command workflow adapted from owner description. D001–007 intro and roadmap updated; future content remains planned.
