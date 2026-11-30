@@ -1,3 +1,8 @@
+# Active handoff — R4-04.04 media plan complete (2026-11-30)
+
+Current ticket is authority. Design commit d22cceba3b81143f14ba4a0b6c40a8ea813a8239, blob 9ad2a398b81c1f3c3f06cb9eb267ca00f34a5606, 30 existing lesson media plans and 13 proposed shared bundles, all DESIGN_ONLY_NOT_PRODUCED. Actual captures/recording and source validation pending; no expansion/learner/G01 approval. Next R4-04.05 semantic/source review, then .06 consolidated owner review. Current verified GitHub Pages R4 unchanged. Free Tier, no Thai Legal changes.
+
+## Earlier handoff
 # Active handoff — R4-04.03 artifact/practice design complete (2026-11-30)
 
 Current ticket is authority. 30-ID artifact/practice matrix at design commit bb3b18d68edf7f32db24a04ac6387df2bba56fb7, blob 093cd84928b122562a2654360c01d92d205a92fd; exact 39 prerequisites and retained original outcomes verified, 52 proposed reuse references not graph changes. All design only; next R4-04.04 media plan, then .05/.06. Approved R4-03C root Pages remains unchanged, previous verified 2210e466. No learner evidence/G01 credit or expansion before remaining gates and approval. Free Tier; no Thai Legal edits.
