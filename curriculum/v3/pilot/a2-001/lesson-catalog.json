@@ -1,0 +1,187 @@
+{
+  "schema": "BTD-A2-PILOT-1",
+  "status": "AUTHORED_DRAFT_NOT_RELEASED",
+  "revision": 1,
+  "baseline": "43bec5c8a7fcb3eacf3a70c910f8e50e46954730",
+  "lessons": [
+    {
+      "id": "F01.01",
+      "title": "เริ่มจากปัญหาและคนที่จะใช้ WebApp",
+      "pre": [],
+      "mode": "CONCEPTUAL + orientation WEB RUN if available",
+      "goal": "ระบุผู้ใช้หนึ่งกลุ่ม ปัญหาที่พบ และผลที่ต้องการ โดยไม่เดาว่าผู้ใช้ต้องการเทคโนโลยีใด",
+      "terms": "User = คนที่ใช้ระบบ; Problem = สิ่งที่ติดขัดในงานเดิม; Product Brief = คำอธิบายงานสั้น ๆ ที่ใช้กำหนดว่าจะสร้างอะไร; Assumption = สิ่งที่ยังไม่ได้ตรวจจริง",
+      "example": "เจ้าหน้าที่ขายต้องตรวจยอดก่อนออกใบเสนอราคา ตัวอย่างสมมติ: คิดจำนวน × ราคาด้วยมือแล้วต้องตรวจซ้ำ ผลที่ต้องการคือทราบยอดได้ก่อนออกเอกสาร ยังไม่รู้ว่าต้องเก็บประวัติหรือไม่ ไม่ใช่ข้อสรุปจากการสัมภาษณ์จริง",
+      "predict": "ก่อนทดลองต้นแบบ คาดว่ากรอก 2 ชิ้น ราคาชิ้นละ 125 สตางค์แล้วเห็นอะไร; ถ้าไม่กรอกจำนวนจะเกิดอะไร",
+      "guided": [
+        "เปิด orientation.html ที่ดาวน์โหลดจาก branch นี้ด้วยเบราว์เซอร์ในเครื่องถ้าระบบอนุญาต; ทดลองค่าที่คาดไว้และอีกหนึ่งกรณีผิด จดผลที่เห็นจริง ไม่ต้องอ่านโค้ด หากเปิดไม่ได้ให้ระบุ BLOCKED ของการทดลอง ไม่แต่งผลและยังเขียน brief จากโจทย์ได้",
+        "ใช้ Notes หรือ text editor ที่มีอยู่ พิมพ์ 5 บรรทัด: ผู้ใช้ / งานเดิม / ปัญหา / ผลที่ต้องการ / ข้อสมมติที่ยังไม่รู้ โดยเลือกงานจริงของตนหรือระบุว่าเป็นกรณีฝึกสมมติ",
+        "อ่านซ้ำและตัดประโยคที่ระบุเครื่องมือแทนปัญหา เช่น 'ต้องมี React' หากยังไม่มีเหตุผลจากงานผู้ใช้"
+      ],
+      "negative": "ทดสอบประโยค 'ต้องสร้าง AI ให้ทันสมัย' ว่าบอกคน ปัญหา และผลลัพธ์หรือไม่; แก้เฉพาะส่วนที่ขาดใน brief ของตน",
+      "ai": "ถาม AI ให้ชี้ข้อสมมติที่ยังไม่รู้หนึ่งข้อ ไม่ให้เขียน brief แทน แล้วผู้เรียนตรวจว่ามีหลักฐานรองรับหรือไม่",
+      "independent": "หลังทำตัวอย่าง เลือกผู้ใช้อีกประเภทหนึ่ง เช่น ผู้จัดซื้อ หรือผู้ดูแลสต็อก เปลี่ยนปัญหาและผลที่ต้องการด้วยตนเอง ไม่ขอคำตอบ AI ก่อนส่ง",
+      "artifact": "Product Brief ใน note/brief.txt; ใช้ต่อ F01.02",
+      "accept": [
+        "ระบุผู้ใช้ ปัญหา และผลที่ต้องการที่สัมพันธ์กัน",
+        "แยกข้อสังเกตจริงจากสมมติฐานได้",
+        "อธิบายว่าเหตุใดเครื่องมือยังไม่ใช่คำตอบ และปรับโจทย์ตามผู้ใช้อีกประเภทได้"
+      ],
+      "source": [
+        "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+        "https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F01.02",
+      "title": "วางเส้นทางการทำงานของผู้ใช้",
+      "pre": [
+        "F01.01"
+      ],
+      "mode": "CONCEPTUAL; orientation optional",
+      "goal": "แปลง brief เป็นขั้นตอนที่ผู้ใช้ทำก่อนและหลังมี WebApp รวมกรณีที่ทำไม่สำเร็จ",
+      "terms": "User Journey = ลำดับงานของคนตั้งแต่เริ่มจนจบ; Input = ข้อมูลเข้า; Output = ผลลัพธ์; Exception = เหตุการณ์ที่เส้นทางปกติทำต่อไม่ได้",
+      "example": "ก่อน: อ่านจำนวนและราคา → คำนวณมือ → ตรวจยอด → แจ้งยอด; หลัง: กรอกจำนวนและราคา → ตรวจข้อมูล → เห็นยอดหรือข้อความให้แก้ → ตรวจยอดก่อนออกเอกสาร; ไม่มีการบันทึกหรือออกใบเสนอราคาจริงในต้นแบบ",
+      "predict": "ถ้าข้อมูลราคาไม่ครบ ขั้นตอนไหนต้องหยุด และระบบควรแสดงอะไร",
+      "guided": [
+        "เปิด brief บทก่อนและต่อท้ายหัวข้อ Journey เดิม ไม่สร้างรายงานใหม่",
+        "เขียนขั้นตอนปัจจุบัน 3–5 ขั้นจากงานที่เลือก ระบุจุดเริ่ม จบ และข้อจำกัด",
+        "เขียนเส้นทางที่เสนอ 3–5 ขั้น แล้วเพิ่มทางแยกกรณีข้อมูลไม่ครบ; ถ้าเปิดต้นแบบได้ให้ลองค่าว่างและกรณีปกติ แล้วเปรียบเทียบกับขั้นตอนที่เขียน"
+      ],
+      "negative": "หากขั้นตอนกระโดดจากกรอกข้อมูลไปออกเอกสารทันที ทั้งที่ยอดยังไม่ตรวจ ให้เพิ่มจุดตรวจหรือระบุ non-goal; ไม่อ้างว่าต้นแบบออกเอกสารได้",
+      "ai": "ขอ AI เสนอข้อยกเว้นหนึ่งแบบ แล้วตรวจว่าขัดกับ brief หรือไม่; ผู้เรียนเลือกและเขียนทางแยกเอง",
+      "independent": "เลือกเงื่อนไขใหม่ว่าผู้ใช้กรอกจำนวนเกินขอบเขต ให้เขียนเส้นทางกลับไปแก้ข้อมูลเองและอธิบายจุดจบ",
+      "artifact": "เพิ่มส่วน Journey ก่อน–หลังและทางแยกใน brief เดิม",
+      "accept": [
+        "ขั้นตอนต่อเนื่องและสัมพันธ์กับผู้ใช้จาก F01.01",
+        "มีจุดเริ่ม สิ้นสุด ข้อมูลเข้าและผลลัพธ์",
+        "อธิบายกรณีผิดและปรับทางแยกใหม่เอง"
+      ],
+      "source": [
+        "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+        "https://www.gov.uk/service-manual/user-research/user-research-in-live"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F01.03",
+      "title": "กำหนดเกณฑ์ตรวจรับที่ทดสอบได้",
+      "pre": [
+        "F01.02"
+      ],
+      "mode": "CONCEPTUAL + orientation WEB RUN if available",
+      "goal": "ระบุ expected result ที่วัดได้ ก่อนพัฒนา และแยก expected จาก observed",
+      "terms": "Acceptance Criteria = เงื่อนไขที่งานต้องทำได้; Test Case = ข้อมูลเข้าและผลที่คาด; Expected = ผลที่ต้องการ; Observed = ผลที่เห็นจากการทดลองจริง",
+      "example": "ขอบเขตฝึก: จำนวนเต็ม 1–10, ราคาจำนวนเต็ม 0–100000 สตางค์; 2 × 125 = 250 สตางค์ หรือ 2.50 บาท; จำนวน 0 ต้องปฏิเสธ; ค่าว่างไม่ใช่เลขศูนย์; ไม่มี VAT/ส่วนลด/การชำระเงินจริง",
+      "predict": "คำนวณผลด้วยมือก่อนกดปุ่มสำหรับค่าปกติหนึ่งค่าและกรณีขอบเขตหนึ่งค่า",
+      "guided": [
+        "เปิด brief และ Journey แล้วเพิ่มหัวข้อ Acceptance Criteria",
+        "เขียนอย่างน้อย 3 กรณี ได้แก่ normal, boundary, invalid โดยระบุ Input และ Expected แยกคอลัมน์",
+        "ถ้าต้นแบบเปิดได้ ให้รันกรณีเหล่านั้นและเติม Observed; หากยังรันไม่ได้เขียน NOT_RUN ไม่ใช้คำว่า PASS",
+        "ตรวจว่าเกณฑ์ไม่ได้สัญญาฟังก์ชันที่ต้นแบบไม่มี เช่น จัดเก็บข้อมูล หรือออกใบเสนอราคา"
+      ],
+      "negative": "เกณฑ์ 'ใช้งานง่าย' โดยไม่มีพฤติกรรมที่ตรวจได้ยังไม่เพียงพอ ให้ระบุว่าผู้ใช้ทำงานใดและได้ผลใด; หาก expected ผิดให้แก้จากเหตุผล ไม่แก้ตาม output อัตโนมัติ",
+      "ai": "ขอ AI ชี้กรณีขอบเขตที่ตกหล่น แต่ผู้เรียนคำนวณ expected เองก่อนทดลอง",
+      "independent": "กำหนดกติกาใหม่ เช่น จำนวนสูงสุดเป็น 8 แล้วเลือก input ใหม่สามกรณีด้วยตนเอง รวมกรณีเดิมที่เคยผ่านแต่ต้องปฏิเสธใหม่ เป็นเกณฑ์สำหรับรุ่นอนาคต ไม่อ้างว่าต้นแบบปัจจุบันทำตามแล้ว",
+      "artifact": "เพิ่มตาราง Input / Expected / Observed / Status ใน brief เดิม",
+      "accept": [
+        "มีผลคาดหมายชัดอย่างน้อย normal/boundary/invalid",
+        "ผลคำนวณและขอบเขตสอดคล้อง requirement",
+        "ไม่บันทึก observed หรือ PASS เมื่อไม่ได้รัน; ออกแบบกรณีใหม่เองได้"
+      ],
+      "source": [
+        "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F02.01",
+      "title": "สร้างโฟลเดอร์โครงการและไฟล์งานจริง",
+      "pre": [
+        "F01.03"
+      ],
+      "mode": "EXTERNAL REAL; actual file manager/editor",
+      "goal": "สร้างพื้นที่แยกสำหรับโปรเจกต์และนำ brief สามบทก่อนหน้ามาบันทึกเป็นไฟล์ที่เปิดอ่านกลับได้",
+      "terms": "Folder = ที่จัดกลุ่มไฟล์; File = ข้อมูลที่บันทึกเป็นชื่อหนึ่ง; Workspace = โฟลเดอร์ที่ใช้พัฒนางาน; UTF-8 = รูปแบบเข้ารหัสข้อความที่รองรับภาษาไทย",
+      "example": "โฟลเดอร์ quote-lab/ มี brief.txt ซึ่งเก็บ problem, journey และ acceptance ที่ทำมาแล้ว ไม่ใช่ไฟล์ตัวอย่างที่ AI เขียนแทน",
+      "predict": "หากบันทึกไฟล์ไว้ผิดโฟลเดอร์ จะพบจากที่ไหน และจะรู้ได้อย่างไรว่าไฟล์ที่เปิดคือไฟล์ที่เพิ่งสร้าง",
+      "guided": [
+        "ใช้ file manager บนมือถือถ้าสร้างโฟลเดอร์และบันทึกไฟล์ข้อความจริงได้ หรือ Windows File Explorer และ Notepad ที่มีอยู่; ไม่ติดตั้งเครื่องมือ",
+        "เลือกตำแหน่งฝึกที่ตนควบคุม เช่น Documents สร้างโฟลเดอร์ใหม่ quote-lab หากมีชื่อนี้แล้วให้หยุดและเลือกชื่อใหม่ เช่น quote-lab-02 ห้ามทับหรือลบของเดิม",
+        "นำเนื้อหา brief ของตนจากสามบทก่อนหน้ามาบันทึกเป็น brief.txt ในโฟลเดอร์ใหม่ ใช้ UTF-8 หาก editor มีให้เลือก; ห้ามใส่ชื่อ/ข้อมูลลูกค้าจริงหรือ secret",
+        "ปิด editor แล้วเปิด brief.txt จากโฟลเดอร์ที่สร้าง ตรวจข้อความไทยและเนื้อหาครบ; ระบุชื่อโฟลเดอร์/ไฟล์โดยไม่เผย absolute path ส่วนตัว"
+      ],
+      "negative": "ถ้าพบโฟลเดอร์ชื่อซ้ำหรือไฟล์ที่มีอยู่แล้ว ให้เลือกชื่อใหม่ ไม่กด overwrite; ตรวจว่าข้อมูลเดิมยังอยู่ ไม่สร้างสถานการณ์ด้วยการลบไฟล์",
+      "ai": "ขอ AI ช่วยตรวจว่าโครงสร้างที่เสนอมีไฟล์ใดเกินจำเป็นและเสี่ยงทับงานเดิม อย่าส่ง path ส่วนตัวหรือข้อมูลลูกค้า",
+      "independent": "สร้างโฟลเดอร์ย่อย samples ใน workspace ของตน แล้วบันทึก note.txt ที่มีข้อความไทยคนละข้อความกับ brief; ปิดและเปิดกลับด้วยตนเอง",
+      "artifact": "workspace จริง, brief.txt และ samples/note.txt; ส่งไฟล์หรือ artifact reference แบบส่วนตัว",
+      "accept": [
+        "โฟลเดอร์แยกไม่ทับของเดิม",
+        "brief.txt มีเนื้อหาจากบทก่อน เปิดอ่านไทยได้จริง",
+        "สร้างและเปิดไฟล์อิสระในโฟลเดอร์ย่อยได้; อุปกรณ์ที่ทำไม่ได้ให้ BLOCKED"
+      ],
+      "source": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files",
+        "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F02.02",
+      "title": "เข้าใจนามสกุลและตำแหน่งไฟล์",
+      "pre": [
+        "F02.01"
+      ],
+      "mode": "EXTERNAL REAL; actual file manager/editor",
+      "goal": "แยกชื่อไฟล์ นามสกุล absolute/relative path และพิสูจน์ว่าการเปลี่ยนนามสกุลไม่แปลงเนื้อหา",
+      "terms": "Extension = ส่วนท้ายชื่อไฟล์ เช่น .txt; Absolute path = ตำแหน่งเต็มจากรากของระบบไฟล์; Relative path = ตำแหน่งอ้างจากโฟลเดอร์ที่กำหนด; Rename = เปลี่ยนชื่อ ไม่ได้แปลงข้อมูลข้างใน",
+      "example": "จากโฟลเดอร์ quote-lab ตำแหน่ง relative ของไฟล์สำเนาคือ samples/brief-copy.html; .html เป็นชื่อใหม่ แต่ถ้าข้อมูลเดิมเป็นข้อความก็ยังไม่ได้สร้าง HTML ที่มีโครงสร้างถูกต้อง",
+      "predict": "ถ้าคัดลอก brief.txt แล้วเปลี่ยนชื่อสำเนาเป็น brief-copy.html เนื้อหาเดิมจะเปลี่ยนหรือไม่ และไฟล์ต้นฉบับจะยังอยู่หรือไม่",
+      "guided": [
+        "เปิด workspace จาก F02.01 และ samples; ใน Windows เปิดการแสดงนามสกุลใน File Explorer (Windows 11: View > Show > File name extensions; เมนูอาจต่างตามรุ่น) ถ้าไม่เห็นนามสกุลให้หยุดก่อนเปลี่ยนชื่อ",
+        "คัดลอก brief.txt เป็น samples/brief-copy.txt ตรวจว่าเป็นสำเนาและอ่านกลับได้",
+        "เปลี่ยนชื่อเฉพาะสำเนาเป็น brief-copy.html; หากระบบเตือนนามสกุล ให้ตรวจว่าเลือกสำเนาและเข้าใจการเปลี่ยนชื่อก่อนยืนยัน ห้ามเปิด/รันไฟล์ HTML ที่ไม่รู้ที่มา",
+        "เปิดสำเนาด้วย text editor ที่ไว้ใจได้และเทียบข้อความกับ brief.txt ไม่ต้องเปิดเป็นหน้าเว็บ; ระบุ relative path จาก quote-lab และดู absolute path ในเครื่องโดยไม่ส่งค่าจริงออกไป",
+        "ลองหา brief-copy.html ที่ระดับ quote-lab โดยไม่เข้า samples แล้วแก้ตำแหน่งให้ถูก; สังเกตผลที่ไม่พบและพบจริง"
+      ],
+      "negative": "ไฟล์ผิดตำแหน่งหรือ brief-copy.html.txt ไม่ใช่ไฟล์ที่ตั้งใจ ให้ตรวจชื่อเต็มและตำแหน่ง ไม่เปลี่ยนไฟล์ต้นฉบับ; หากเครื่องมือซ่อนนามสกุลและตรวจไม่ได้ให้ BLOCKED",
+      "ai": "ให้ AI อธิบายความแตกต่าง rename กับ conversion แล้วผู้เรียนใช้ผลเปิดไฟล์ของตนตรวจคำอธิบาย",
+      "independent": "คัดลอก samples/note.txt ไปเป็นอีกชื่อที่ไม่ซ้ำใน samples แล้วเปลี่ยนนามสกุลสำเนาเป็น .md; เปิดด้วย text editor ตรวจข้อความ และอธิบายตำแหน่ง relative ที่ถูกต้องเอง",
+      "artifact": "brief.txt ต้นฉบับ + samples/brief-copy.html + สำเนา .md ที่ทำเอง; แนบผลเทียบข้อความ/ชื่อและตำแหน่ง relative ใน submission เดิม",
+      "accept": [
+        "ต้นฉบับไม่เปลี่ยนและสำเนามีเนื้อหาเดิม",
+        "อธิบายว่า rename ไม่ใช่ conversion และระบุ relative/absolute ต่างกัน",
+        "หาไฟล์ผิดตำแหน่งแล้วแก้ได้จริง; ทำสำเนาอีกชนิดเองได้"
+      ],
+      "source": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files",
+        "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    }
+  ]
+}

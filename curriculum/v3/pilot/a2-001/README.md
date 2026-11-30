@@ -1,0 +1,12 @@
+# A2-001 — first five consecutive novice lessons (owner authorized bounded pilot)
+Owner explicitly approved A2 on 2026-11-30. Scope: five consecutive F01.01→F01.02→F01.03→F02.01→F02.02, rather than five widely separated format probes requiring 6–33 prerequisite lessons. This is an author decision; preserve all 285 R3-A1 IDs and gates. Public GitHub repository: only public instructional content/synthetic examples, no private assessment keys or learner evidence. No new site routes, no main merge/deployment, no data migration, paid services, installations or Thai Legal edits.
+## Learn by doing
+First open [orientation.html](orientation.html) if local browser allows (download raw to a local practice folder; do not run untrusted HTML). It is a teaching fixture to observe a target, not learner work and not a financial/production app. Inputs integer quantity 1–10 and unit price 0–100000 satang. In lesson 1–3 write and improve one brief, then save it in a real workspace and inspect copies in lesson 4–5. Read the actual lessons in order:
+- [F01.01 เริ่มจากปัญหาและคนที่จะใช้ WebApp](F01.01.md)
+- [F01.02 วางเส้นทางการทำงานของผู้ใช้](F01.02.md)
+- [F01.03 กำหนดเกณฑ์ตรวจรับที่ทดสอบได้](F01.03.md)
+- [F02.01 สร้างโฟลเดอร์โครงการและไฟล์งานจริง](F02.01.md)
+- [F02.02 เข้าใจนามสกุลและตำแหน่งไฟล์](F02.02.md)
+Each has plain Thai concepts, predict, guided task, safe negative/counterexample, AI critique, independent practice and mandatory digital submission. Use actual files/notes and existing private submission workflow when authorized; this draft has no submission server or mastery automation. Structured lesson-catalog.json is an integration-ready candidate, not integrated yet. Existing 84/571 curriculum and G01 remain authority. D008 legacy blocked.
+## Author technical checks
+[Verification report](VERIFICATION.md) and [reproduction script](verify_pilot.py). Browser policy prevented both file URL and loopback URL navigation; actual Chromium DOM/script tested via set_content on identical local HTML bytes, not URL navigation. Test script uses existing Linux Python/Playwright/Chromium only; not a learner exercise, not a prescription to disable browser sandbox or install tools. Windows/Android GUI/real learner not tested. Before release obtain independent reviewer feedback and novice artifacts; no score or final acceptance. Other format probes still pending, including F02.04/F03.06/F06.05/P01.02/P04.03.
