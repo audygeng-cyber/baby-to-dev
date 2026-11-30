@@ -88,7 +88,7 @@ function renderGate(c){
 }
 function render(){if(validSection(st.section))history.replaceState(null,'','#'+st.section);const nav=$('nav');nav.replaceChildren();for(const [id,title] of navItems){let b=button(title,nav,()=>go(id));b.dataset.go=id;b.className=id===st.section?'active':'';if(id===st.section)b.setAttribute('aria-current','page')}
 const c=$('content');c.replaceChildren();const l=D.lessons.find(l=>l.id===st.section);
-if(l){el('small',l.id+' · '+(l.type||'CORE'),c,'muted');el('h2',l.title,c);el('p',l.core,c);field(c,l.id+'.prediction','ทำนาย / อธิบายก่อนทำ');const card=el('section',null,c,'card');el('h3',l.type==='EXTENSION'?'ความรู้เสริม (ไม่บังคับ)':'ลงมือจริง',card);for(const t of l.task)el('p',t,card);button('เปิด Live Lab',card,()=>go('lab'));field(c,l.id+'.evidence','ผลจริงและคำอธิบายของคุณ (ระบุ NOT EXECUTED หากยังไม่ได้ทำ)');window.BTDPractice?.mount(c,l.id);const i=D.lessons.indexOf(l);button(i===D.lessons.length-1?'ไป Live Lab':'บทถัดไป',c,()=>go(D.lessons[i+1]?.id||'lab'))}
+if(l){el('small',l.id+' · '+(l.type||'CORE'),c,'muted');el('h2',l.title,c);const concept=el('p',l.core,c);window.BTDPractice?.mount(c,l.id,concept);field(c,l.id+'.prediction','ทำนาย / อธิบายก่อนทำ');const card=el('section',null,c,'card');el('h3',l.type==='EXTENSION'?'ความรู้เสริม (ไม่บังคับ)':'ลงมือจริง',card);for(const t of l.task)el('p',t,card);button('เปิด Live Lab',card,()=>go('lab'));field(c,l.id+'.evidence','ผลจริงและคำอธิบายของคุณ (ระบุ NOT EXECUTED หากยังไม่ได้ทำ)');const i=D.lessons.indexOf(l);button(i===D.lessons.length-1?'ไป Live Lab':'บทถัดไป',c,()=>go(D.lessons[i+1]?.id||'lab'))}
 else if(st.section==='studio'&&W){renderWorkspace(c)}
 else if(st.section==='handoff'&&H){renderHandoff(c)}
 else if(st.section==='gate'&&H){renderGate(c)}

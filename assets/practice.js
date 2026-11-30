@@ -1271,6 +1271,8 @@ const bank=[
     "why": "เกณฑ์คะแนนและ mandatory ต้องครบแยกกัน"
   }
 ];
+const briefs={"D001.01":["ทดลองเครื่องคิดเลขในบทนี้","แยกตัวเลขที่ป้อน การคำนวณ และผลลัพธ์"],"D001.02":["เปิด Task Manager บน Windows วัดสามช่วงตาม Lab","เทียบ CPU/RAM/Disk พร้อมหน่วยและเวลา ไม่เดาสาเหตุจากค่าเดียว"],"D001.03":["ตรวจ shell ที่เปิดอยู่และตำแหน่งก่อนใช้คำสั่ง","แยก Windows/PowerShell กับ Linux/WSL"],"D001.04":["เปิดและปิดเฉพาะหน้าต่างทดลองของตน","เปรียบเทียบ process ที่เห็น โดยไม่สั่งหยุดงานอื่น"],"D001.05":["ใช้เครื่องมือสาธิตและสังเกตเว็บที่โต้ตอบได้","อธิบายว่าทำไม WebApp ไม่ต้องมีฐานข้อมูลทุกกรณี"],"D001.06":["ลองสาธิตการค้นแบบพบ ไม่พบ และ error ในบทนี้","แยกหน้าเว็บที่เปิดได้ออกจากผล API; ตัวอย่างเป็น fixture"],"D001.07":["ตรวจคำกล่าวอ้างจาก AI เทียบกับผลที่สังเกตได้","ถ้าไม่มีผลรัน ให้ระบุยังไม่ตรวจสอบ"],"D001.08":["สร้าง Product Vision จากปัญหาจริงหนึ่งเรื่อง","ผู้ใช้ ปัญหา วิธีช่วย ผลที่สังเกตได้ และข้อจำกัด"],"D002.01":["สำรวจชื่อไฟล์และนามสกุลใน sandbox ของบท","ไม่เปิดไฟล์ที่ไม่รู้ที่มา; ชื่อไม่รับรองเนื้อหา"],"D002.02":["สร้างและอ่าน docs/note.txt จากสองตำแหน่งตาม Lab","ข้อความตรงกัน แต่ relative path ต่างกัน"],"D002.03":["เปิด PowerShell ปกติและตรวจ working directory","รู้ว่า Terminal เป็นส่วนติดต่อ และ shell ตีความคำสั่ง"],"D002.04":["อ่านไฟล์ด้วย Get-Content -LiteralPath ใน sandbox","ข้อความตรงกับไฟล์ที่ตั้งใจอ่าน"],"D002.05":["ตรวจ CWD และไฟล์ปลายทางก่อนเขียน","เมื่อชื่อชนให้หยุด ไม่เขียนทับ"],"D002.06":["ตรวจผลคำสั่งทันทีเมื่อรัน native program ตามบท","อย่านำ LASTEXITCODE ค้างมาสรุปผล"],"D002.07":["จำแนกคำสั่งอ่าน/เขียน/ลบจากตัวอย่างในบท","ไม่รันคำสั่ง recursive delete ที่ไม่เข้าใจ"],"D003.01":["เปิด workspace และ Integrated Terminal","Get-Location ตรงตำแหน่งงานที่ตั้งใจ"],"D003.02":["ตรวจ Python interpreter แยกจาก extension","บันทึกรุ่นจริงหรือ MISSING"],"D003.03":["ตรวจ Node.js และรัน Hello ตาม Lab","เห็นข้อความและ exit status จาก runtime จริง"],"D003.04":["อ่านตัวอย่าง venv และแยก package environment","ไม่เข้าใจผิดว่า venv คือ security sandbox; ไม่ติดตั้งเพิ่มโดยไม่จำเป็น"],"D003.05":["ตรวจการค้นหาคำสั่ง Python/Node ตาม Lab","เมื่อไม่พบ บันทึก MISSING ก่อนเลือกทางแก้"],"D003.06":["เปลี่ยน Hello แล้วรันซ้ำ","เทียบ output ก่อน/หลัง ไม่ตัดสินจาก exit 0 อย่างเดียว"],"D003.07":["อ่านสถานะ Docker/Supabase ตามบท","แยก Running จาก connection/query; บทนี้ไม่บังคับติดตั้ง"],"D004.01":["เปิด local HTTP Lab ที่ได้รับอนุญาต","แยก Browser client กับ Python server"],"D004.02":["ดู URL ของ Lab","ชี้ host, port และ path ได้"],"D004.03":["ตรวจ scheme ของ URL และขอบเขต loopback","แยก HTTP ฝึกจาก HTTPS production ไม่ส่งข้อมูลลับ"],"D004.04":["เปิด Network ดู GET และ response","ระบุ method, status และ Content-Type"],"D004.05":["เปรียบเทียบ HTML กับ JSON ของ local Lab","เห็นข้อมูลที่ Browser ใช้สร้าง DOM"],"D004.06":["ตรวจ DOM และ Console โดยไม่รันโค้ดแปลกปลอม","แยกการเปลี่ยนใน Browser จากการเปลี่ยน source/server"],"D004.07":["เปิด Network และดู Fetch/XHR ตาม Lab","ดู Headers/Response; ไม่คัดลอก Cookie หรือ HAR ดิบ"],"D004.08":["รันตัววัดผลฝึกในเว็บด้านล่าง แล้วทำ HTTP Lab จริงตามบท","แยก 200 ที่ว่าง, 404, 500 และ connection failure; คะแนนฝึกไม่ใช่ผลรัน HTTP จริง"],"D005.01":["ตรวจ local commit และ remote ใน learning repo","แยก commit ออกจาก push"],"D005.02":["Clone learning repo ตามสิทธิ์และ guard ในบท","ตรวจ origin และ working directory ก่อนแก้ไฟล์"],"D005.03":["แก้ไฟล์เดียว แล้ว stage เฉพาะไฟล์นั้นตาม Lab","ตรวจ staged diff ก่อน commit"],"D005.04":["รัน git status/diff/log/rev-parse ตามบท","ใช้ SHA ระบุ revision ไม่ใช่หลักฐานว่า test ผ่าน"],"D005.05":["ตรวจ branch และ origin ก่อน push","ปลายทางเป็น learning repo ที่ได้รับอนุญาต"],"D005.06":["ทำ fetch/pull --ff-only ใน learning repo ตาม Lab","เมื่อประวัติแยกกัน ให้หยุด ไม่ force/reset"],"D005.07":["ทำ round-trip มือถือและคอมตาม Lab","เทียบ branch, SHA และไฟล์จริงทั้งสองอุปกรณ์"],"D005.08":["ตรวจรายการไฟล์ก่อน commit","ไม่ส่ง secret; credential ที่หลุดต้อง revoke/rotate ตามสิทธิ์"],"D006.01":["เลือกผู้ใช้หนึ่งกลุ่มและปัญหาหนึ่งข้อ","แยกปัญหาจริงออกจากความชอบเครื่องมือ"],"D006.02":["เขียน user story ใน Product Slice Studio","ผู้ใช้ ความต้องการ และประโยชน์ครบ"],"D006.03":["ระบุ FR และ NFR ใน Studio","FR คือสิ่งที่ทำ; NFR คือคุณลักษณะหรือข้อจำกัด"],"D006.04":["เลือก scope และ non-goals รอบแรก","ตัดงานที่ไม่จำเป็น ไม่ตัด safety และ source integrity"],"D006.05":["เขียน acceptance case พบ/ไม่พบและข้อมูลตรงต้นทาง","ผลตรวจได้และไม่สัญญาเกินหลักฐาน"],"D006.06":["เลือก vertical slice จากข้อมูลหนึ่งรายการไปถึงหน้าผลค้น","เห็นประโยชน์ผู้ใช้ครบเส้นทาง ไม่สร้างทุก feature ก่อน"],"D006.07":["จัด dependency ใน Studio แล้วตรวจกรณีวงจร","ลำดับงานทำได้; ไม่อ้าง critical path เชิงเวลาเมื่อไม่มี duration"],"D007.01":["วาดภาพระบบที่ตรวจจริงและภาพเป้าหมายแยกกัน","แต่ละส่วนมีหน้าที่ ขอบเขต และความสัมพันธ์"],"D007.02":["ตามเส้นทางข้อมูลจาก source ไปถึง reader","ระบุจุดผิดพลาดและสิ่งที่ยังไม่ยืนยัน"],"D007.03":["อ่าน README/CURRENT/SESSION_STATE ตามสิทธิ์และตรวจ HEAD","ไฟล์ส่งต่อและ commit ตรงกับงานจริง"],"D007.04":["แยกคำกล่าวอ้าง ไฟล์งาน และผลทดสอบ","ไม่ให้ fixture หรือ SHA แทนหลักฐานระบบจริง"],"D007.05":["สร้าง Handoff ใน Studio และส่งต่อ AI ตามข้อกำหนดเดิม","AI ตัวใหม่ได้ objective, SHA, evidence, blocker และ next action"],"D007.06":["วิเคราะห์ F01 ด้วยหลักฐานที่มี","เสนอการตรวจถัดไปที่เล็กที่สุด ไม่เดาหรือรับรอง"],"D007.07":["ทำข้อสอบอิสระและตรวจ mandatory ตาม G01 เดิม","คะแนนอย่างน้อย 80 และเงื่อนไขจริงครบ; แบบฝึกไม่แทน Gate"]};
+const speech=["เป้าหมายของเราคือแก้ปัญหาอะไร; สิ่งที่เห็นจริงคืออะไร; อะไรยังไม่ทราบ","ผมตรวจตำแหน่งก่อนใช้คำสั่ง เพราะไม่ต้องการเขียนทับงานอื่น","ผมตรวจ runtime แยกจาก editor; ผลที่รันได้คือ…; สิ่งที่ยังขาดคือ…","หน้าเว็บเปิดได้ แต่ API อาจผิดพลาด; ผมจะดู request, status และ response ก่อนสรุป","ผมตรวจ branch และ SHA ก่อนส่งงาน; ข้อจำกัดคือการ commit ไม่เท่ากับ push","ผมเลือกขอบเขตนี้เพราะตอบโจทย์ผู้ใช้; งานที่พักไว้คือ…; เกณฑ์รับงานคือ…","ข้อเสนอของผมคือ… เพราะ…; ข้อแลกเปลี่ยนคือ…; หลักฐานและการตรวจถัดไปคือ…"];
 const version='W01-R1',key='BTD-Practice-'+version;
 const valid=(q,arr)=>Array.isArray(arr)&&arr.every(x=>q.options.some(o=>o.id===x))&&new Set(arr).size===arr.length&&(q.type==='multiple'||arr.length<=1);
 function read(){try{const x=JSON.parse(localStorage.getItem(key)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch{return {}}}
@@ -1278,11 +1280,13 @@ function write(state){try{localStorage.setItem(key,JSON.stringify(state));return
 function make(tag,text,p){const e=document.createElement(tag);if(text!==null)e.textContent=text;if(p)p.append(e);return e}
 function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function isCorrect(q,sel){return sel.length===q.correct.length&&q.correct.every(x=>sel.includes(x))}
-function mount(parent,lesson){const q=bank.find(x=>x.lesson===lesson);if(!q||parent.querySelector('#btd-practice'))return;
+function mount(parent,lesson,anchor){const q=bank.find(x=>x.lesson===lesson);if(!q||parent.querySelector('#btd-practice'))return;
  const state=read(),saved=state[q.id];let selected=valid(q,saved?.selected)?saved.selected.slice():[],checked=saved?.checked===true&&selected.length>0;
  let order=Array.isArray(saved?.order)&&saved.order.length===q.options.length&&new Set(saved.order).size===q.options.length&&saved.order.every(id=>q.options.some(o=>o.id===id))?saved.order.slice():shuffle(q.options.map(o=>o.id));
- const box=make('section',null,null);box.id='btd-practice';box.className='btd-practice';parent.prepend(box);
- make('h3','ลองตอบก่อนลงมือจริง',box);make('p','แบบฝึกเลือกตอบ '+q.lesson+' · ไม่ใช่ข้อสอบ G01 · บันทึกเฉพาะ Browser นี้',box).className='btd-practice-note';
+ const box=make('section',null,null);box.id='btd-practice';box.className='btd-practice';if(anchor&&parent.contains(anchor))anchor.after(box);else parent.append(box);
+ make('h3','ลองตอบก่อนลงมือจริง',box);
+ const brief=briefs[lesson];if(brief){const intro=make('div',null,box);intro.className='btd-brief';const task=make('p','ลงมือ: '+brief[0],intro);task.className='btd-action';make('p','ดูผล: '+brief[1],intro)}
+ const deep=make('details',null,box);make('summary','ฝึกสื่อสารกับทีม (ไม่ต้องส่งรายงานเพิ่ม)',deep);make('p',speech[Number(lesson.slice(1,4))-1],deep);make('p','แบบฝึกเลือกตอบ '+q.lesson+' · ไม่ใช่ข้อสอบ G01 · บันทึกเฉพาะ Browser นี้',box).className='btd-practice-note';
  const fs=make('fieldset',null,box);make('legend',q.prompt,fs);if(q.type==='multiple')make('p','เลือกได้หลายข้อ (ต้องครบและไม่เลือกข้อผิด)',fs);
  const inputs=[];
  for(const id of order){const opt=q.options.find(o=>o.id===id);const l=make('label',null,fs);const input=make('input',null,l);input.type=q.type==='multiple'?'checkbox':'radio';input.name='practice-'+q.id;input.value=id;input.checked=selected.includes(id);make('span',opt.text,l);inputs.push(input)}
@@ -1294,6 +1298,34 @@ function mount(parent,lesson){const q=bank.find(x=>x.lesson===lesson);if(!q||par
  for(const input of inputs)input.onchange=()=>{selected=inputs.filter(x=>x.checked).map(x=>x.value);checked=false;persist();show()};
  button.onclick=()=>{if(!selected.length)return;checked=true;persist();show()};
  show();if(saved)notice.textContent='อ่านแบบฝึกที่บันทึกใน Browser นี้';
+ if(lesson==='D004.08')mountEval(box);
+}
+// Small deterministic classifier exercise; synthetic records, no HTTP/network call.
+function mountEval(box){
+ const s=make('section',null,box);s.className='btd-eval';s.id='btd-eval';
+ make('h3','ทดลองวัดผลก่อน–หลัง',s);make('p','WEB RUN + FIXTURE · ประมวลผล JavaScript จริงบนข้อมูลสมมติ 5 กรณี ไม่ได้ส่ง HTTP และไม่ใช่ผล G01',s);
+ make('p','โจทย์: ระบบต้องแยกผลค้นพบ ไม่พบ และข้อผิดพลาด เพื่อให้ผู้ใช้ได้รับข้อความที่ถูกต้อง',s);
+ const cases=[
+  {label:'200 มีข้อมูล',status:200,count:1,expected:'พบ'},
+  {label:'200 ไม่มีข้อมูล',status:200,count:0,expected:'ไม่พบ'},
+  {label:'404',status:404,count:0,expected:'ไม่พบทรัพยากร'},
+  {label:'500',status:500,count:0,expected:'ข้อผิดพลาด server'},
+  {label:'Connection failure',status:null,count:null,expected:'เชื่อมต่อไม่ได้'}
+ ];
+ const methods={baseline:x=>x.status===200?'พบ':'ไม่พบ',improved:x=>x.status===null?'เชื่อมต่อไม่ได้':x.status===500?'ข้อผิดพลาด server':x.status===404?'ไม่พบทรัพยากร':x.status===200?(x.count>0?'พบ':'ไม่พบ'):'ไม่ทราบ'};
+ const controls=make('div',null,s);
+ const a=make('button','รัน A: ดูเพียง 200 / ไม่ใช่ 200',controls);a.type='button';a.id='eval-baseline';
+ const b=make('button','รัน B: แยก status และจำนวนข้อมูล',controls);b.type='button';b.id='eval-improved';
+ const score=make('p','ยังไม่ได้ทดลอง',s);score.id='eval-score';score.setAttribute('role','status');
+ const results=make('div',null,s);results.id='eval-cases';
+ let prior=null;
+ function run(mode){results.replaceChildren();let correct=0;
+ for(const x of cases){const actual=methods[mode](x),ok=actual===x.expected;if(ok)correct++;make('p',x.label+' · คาดหวัง '+x.expected+' · ได้ '+actual+' · '+(ok?'ตรง':'ไม่ตรง'),results)}
+ if(mode==='baseline')prior=correct;
+ score.textContent='วิธี '+(mode==='baseline'?'A':'B')+': '+correct+'/'+cases.length+' ตรงผลที่คาดหวัง'+(mode==='improved'&&prior!==null?' · เทียบ A '+prior+'/'+cases.length:'')+' (เฉพาะ fixture นี้)';
+ }
+ a.onclick=()=>run('baseline');b.onclick=()=>run('improved');
+ make('p','ลอง A แล้ว B โดยใช้ชุดเดียวกัน สังเกตกรณีที่เปลี่ยนจากผิดเป็นถูก จากนั้นกลับไปทำ DevTools Lab จริงของวัน ไม่ต้องจัดทำไฟล์รายงานเพิ่ม',s);
 }
 window.BTDPractice=Object.freeze({mount});
 })();

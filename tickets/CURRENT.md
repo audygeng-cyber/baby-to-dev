@@ -1,2 +1,2 @@
-# BTD-V2-002 — database schema and RLS verification
-OPEN. Check current HEAD and database-security workflow jobs/logs. 38 designed assertions, not yet verified. Stock PostgreSQL with auth shim is not Supabase end-to-end. Fix actual failures, test concurrency and real Auth/PostgREST before linking project. No production provisioning or private keys. Next V2-003 login integration after baseline security. Preserve G01 and original evidence; no D008.
+# BTD-V2-002-LBD — teaching refinement verification then login
+OPEN. V2-002 DB baseline verified 38 assertions on stock PostgreSQL (synthetic auth shim). Read LEARN_BY_DOING_V2_1.md. Verify current CI/Pages, 52 panels and D004.08 fixture evaluation. Then V2-003 login/role and real Auth/PostgREST security; no hosted project or learner evidence yet. Preserve G01, original assessments, D001–007 records and 84/571 plan. No D008, paid services, or Thai Legal edits.

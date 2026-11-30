@@ -8,3 +8,5 @@ WebApp-first learning and real execution, Curriculum V1.2 R2. [Learn D001](https
 [V2.0 implementation contract](curriculum/UNIFIED_LEARNING_V2.md) — choice-first practice in all Week 1 lessons; shared accounts and assessment planned, not live.
 
 [Database security baseline V2-002](curriculum/BTD_V2_DATABASE_SECURITY.md) — migration and disposable PostgreSQL tests, not connected to production.
+
+[Learn-by-Doing V2.1](curriculum/LEARN_BY_DOING_V2_1.md) — source-informed teaching and communication refinement, 52 brief panels and D004.08 fixed-case exercise.

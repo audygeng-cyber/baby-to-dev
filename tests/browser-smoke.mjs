@@ -284,6 +284,17 @@ try{
     for(const id of ["D001.01","D001.02","D001.03","D001.04","D001.05","D001.06","D001.07","D001.08","D002.01","D002.02","D002.03","D002.04","D002.05","D002.06","D002.07","D003.01","D003.02","D003.03","D003.04","D003.05","D003.06","D003.07","D004.01","D004.02","D004.03","D004.04","D004.05","D004.06","D004.07","D004.08","D005.01","D005.02","D005.03","D005.04","D005.05","D005.06","D005.07","D005.08","D006.01","D006.02","D006.03","D006.04","D006.05","D006.06","D006.07","D007.01","D007.02","D007.03","D007.04","D007.05","D007.06","D007.07"]){await page.goto(url+(id.startsWith('D001')?'index.html':id.slice(0,4).toLowerCase()+'.html')+'#'+id);assert.equal(await page.locator('#btd-practice').count(),1);assert.match(await page.locator('#btd-practice').textContent(),/ไม่ใช่ข้อสอบ G01/);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));}
     assert.deepEqual(errors,[]);
     ok('Week1 52 formative choice questions, stable option persistence and multiple-choice exact set '+viewport.width);
+    await page.goto(url+'d004.html#D004.08');
+    assert.match(await page.locator('.btd-brief').textContent(),/ลงมือ:/);
+    assert(await page.locator('#btd-practice details').count()===1);
+    await page.locator('#eval-baseline').click();
+    assert.match(await page.locator('#eval-score').textContent(),/1\/5/);
+    await page.locator('#eval-improved').click();
+    assert.match(await page.locator('#eval-score').textContent(),/5\/5.*เทียบ A 1\/5/);
+    assert.equal(await page.locator('#eval-cases p').count(),5);
+    assert.match(await page.locator('#btd-eval').textContent(),/FIXTURE/);
+    assert.deepEqual(errors,[]);
+    ok('Learn-by-doing brief and fixed-case before/after evaluation '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');

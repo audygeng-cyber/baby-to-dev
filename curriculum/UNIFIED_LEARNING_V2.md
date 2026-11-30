@@ -11,3 +11,6 @@ Official Supabase sources checked 2026-11-30: https://supabase.com/docs/guides/d
 
 ## V2-002 implementation
 Migration and fixture isolation workflow added under supabase/. Six public btd_ tables plus empty private key table; actor-bound draft/save/submit/review RPC, no gate write. CI pending; hosted project not provisioned. See BTD_V2_DATABASE_SECURITY.md.
+
+## Teaching refinement
+See LEARN_BY_DOING_V2_1.md. V2-002 stock PostgreSQL 38/38 passed, hosted Auth/Data API still pending; next login and secure pilot. No automatic G01 certification.
