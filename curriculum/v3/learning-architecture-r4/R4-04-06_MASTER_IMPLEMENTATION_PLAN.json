@@ -1,0 +1,1238 @@
+{
+  "schema": "BTD-R4-IMPLEMENTATION-PLAN-1",
+  "date": "2026-12-01",
+  "status": "DESIGN_COMPLETE_OWNER_REVIEW_PENDING",
+  "baseline": {
+    "main": "6adf1589dbf769e4e655bcf3fd1dbfc8402e1f2b",
+    "root": "33c82c9e7fa0ea330d11bd8125b260ea17427831",
+    "r4": "4fee3d9eaf6d7993e19687022dd734bff71fcfdb",
+    "archive": "d8db359fb5e9497cfbf639df5fd87c7d87ab81c3",
+    "verified_release": "2210e466d69e1e0f5846f52d38fc1e0f483ed469",
+    "browser_run": 46465583713,
+    "pages_run": 46465583421,
+    "webapp_standard": "0d345408e03d24a11da53534e14ba786d4f860de",
+    "ip01": "d89020d5303506298e67aee68717dc1a417a4a71"
+  },
+  "inputs": [
+    {
+      "path": "curriculum/v3/learning-architecture-r4/R4-04-01_EXISTING_30_AUDIT.md",
+      "blob": "18de39238abc845d847273c2de15da87c4ac226c"
+    },
+    {
+      "path": "curriculum/v3/learning-architecture-r4/R4-04-02_MEMBERLAB_CONTINUITY.md",
+      "blob": "e1093e55f44565a41ab87b19415c624112006039"
+    },
+    {
+      "path": "curriculum/v3/learning-architecture-r4/R4-04-03_ARTIFACT_PRACTICE_MATRIX.json",
+      "blob": "093cd84928b122562a2654360c01d92d205a92fd"
+    },
+    {
+      "path": "curriculum/v3/learning-architecture-r4/R4-04-04_MEDIA_PLAN.json",
+      "blob": "9ad2a398b81c1f3c3f06cb9eb267ca00f34a5606"
+    },
+    {
+      "path": "curriculum/v3/learning-architecture-r4/R4-04-05_SEMANTIC_SOURCE_REVIEW.json",
+      "blob": "38ed06a68747cfba2bbe395456e41895aef70194"
+    },
+    {
+      "path": "curriculum/v3/learning-architecture-r4/MASTER_LEARNING_ARCHITECTURE.md",
+      "blob": "015e17d2378ed6b78e3dedc530f4f2438a0543e0"
+    },
+    {
+      "path": "curriculum/v3/learning-architecture-r4/ONRAMP_SEQUENCE.json",
+      "blob": "998fd132bfea957fe73e298458de610f362f8589"
+    }
+  ],
+  "scope": {
+    "existing_lessons": 30,
+    "existing_prerequisite_edges": 39,
+    "proposed_join_units": [
+      {
+        "id": "ONJ01.01",
+        "pre": [
+          "ONE_OF:ONA01.05|ONB01.03"
+        ],
+        "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+        "credit": "NONE"
+      },
+      {
+        "id": "ONJ01.02",
+        "pre": [
+          "ONJ01.01"
+        ],
+        "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+        "credit": "NONE"
+      },
+      {
+        "id": "ONJ01.03",
+        "pre": [
+          "ONJ01.02"
+        ],
+        "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+        "credit": "NONE"
+      }
+    ],
+    "published_R4_units": 7,
+    "media_bundles": 13,
+    "acceptance_addenda": 18,
+    "source_review": {
+      "lessons": 30,
+      "original_edges": 39,
+      "addenda": 18,
+      "source_occurrences": 92,
+      "unique_sources": 63,
+      "targeted": 27,
+      "blocked": 3,
+      "not_revalidated": 33
+    },
+    "excluded": "No new IDs, no R4-05 expansion, no curriculum renumbering, no production changes or paid services. 84 days/571 legacy sublessons and 285 candidate IDs/394 edges remain retained; no claim these 30 equal G01 or replace the full curriculum."
+  },
+  "batches": [
+    {
+      "id": "B01",
+      "title": "โจทย์และเกณฑ์ตรวจรับ",
+      "lessons": [
+        "F01.01",
+        "F01.02",
+        "F01.03"
+      ],
+      "media": [
+        "M01"
+      ],
+      "deliverable": "Brief, journey, measurable acceptance",
+      "critical_acceptance": "สังเกตงานจริง; สมมติฐานไม่ใช่ข้อเท็จจริง; expected/observed แยกกัน",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "B02",
+      "title": "พื้นที่ทำงานและ Terminal",
+      "lessons": [
+        "F02.01",
+        "F02.02",
+        "F02.03",
+        "F02.04"
+      ],
+      "media": [
+        "M02",
+        "M03"
+      ],
+      "deliverable": "Workspace, file copies, terminal readback and safe path recovery",
+      "critical_acceptance": "ตรวจ path และไม่ทับไฟล์; PowerShell/Bash ตามเกณฑ์จริง",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "B03",
+      "title": "ความปลอดภัยก่อนส่งข้อมูล",
+      "lessons": [
+        "F04.01",
+        "F04.02",
+        "F04.03"
+      ],
+      "media": [
+        "M04"
+      ],
+      "deliverable": "Sharing matrix, ignore proof, scoped command policy",
+      "critical_acceptance": "ข้อมูลสมมติ; secret excluded; read/write/delete/network decision",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "B04",
+      "title": "Runtime และ HTTP",
+      "lessons": [
+        "F03.01",
+        "F03.02",
+        "F03.03",
+        "F03.04",
+        "F03.05",
+        "F03.06"
+      ],
+      "media": [
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "deliverable": "Environment/process/runtime, hello, manifest, HTTP trace",
+      "critical_acceptance": "Node/Python จริง; HTTP fixture loopback only; actual negative and stop",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "B05",
+      "title": "AI Browser ตรวจสอบได้",
+      "lessons": [
+        "F05.01",
+        "F05.02",
+        "F05.03"
+      ],
+      "media": [
+        "M08"
+      ],
+      "deliverable": "Prompt iterations, evidence matrix, task specification",
+      "critical_acceptance": "Actual response; contradiction criterion not waived; no secret or automatic execution",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "B06",
+      "title": "Git และ GitHub",
+      "lessons": [
+        "F06.01",
+        "F06.02",
+        "F06.03",
+        "F06.05",
+        "F06.04"
+      ],
+      "media": [
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "deliverable": "Commit/clone, diff, branch recovery, sync, two-device handoff",
+      "critical_acceptance": "Local fixture vs remote vs physical device proof distinct; no force/reset",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "B07",
+      "title": "ออกแบบ MVP และ Specification",
+      "lessons": [
+        "P06.01",
+        "P06.02",
+        "P06.03",
+        "P06.04"
+      ],
+      "media": [
+        "M12"
+      ],
+      "deliverable": "FR/NFR, backlog, wireframe, reviewed spec",
+      "critical_acceptance": "Measurable criteria and actual authorized AI review; no fictional backend",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "B08",
+      "title": "สร้าง HTML ของตนเอง",
+      "lessons": [
+        "P01.01",
+        "P01.02"
+      ],
+      "media": [
+        "M13"
+      ],
+      "deliverable": "Own HTML displaying brief, links, DOM, keyboard and alt checks",
+      "critical_acceptance": "Actual learner source/open/reload; structure only, no CSS/JS/backend credit",
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "F01.01",
+      "title": "สร้างโจทย์ WebApp ของคุณ",
+      "batch": "B01",
+      "prerequisites": [],
+      "artifact": "brief.txt draft: user/problem/outcome/assumptions",
+      "independent": "เลือกผู้ใช้อีกประเภทแล้วเขียน brief ของตนเอง",
+      "verification": "ตรวจว่าปัญหากับผลแยกกันและมีเกณฑ์วัด; ข้ออ้างไม่มีหลักฐานให้ติดป้ายสมมติฐาน",
+      "availability": "มือถือ Notes/editor ได้; ไม่ต้องเปิด runtime; missing R4 evidence ไม่ให้ credit",
+      "original_acceptance": "ผู้ใช้ ปัญหา ผลลัพธ์ แยกจากสมมติฐาน",
+      "required_addendum": "Require a real observed problem or evidence of actual own workflow, not only hypothetical club story; synthetic worked example allowed but unsupported user need remains assumption.",
+      "media_bundle": "M01",
+      "media_provenance": "CONCEPT_PLUS_APPROVED_REFERENCE",
+      "source_urls": [
+        {
+          "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F01.02",
+      "title": "วางขั้นตอนการใช้งาน",
+      "batch": "B01",
+      "prerequisites": [
+        "F01.01"
+      ],
+      "artifact": "brief: user journey และข้อจำกัด",
+      "independent": "เพิ่มทางแยกใหม่ที่ยังไม่อยู่ในตัวอย่าง",
+      "verification": "ตรวจ input/output ผู้รับผิดชอบ และทางกลับแก้เมื่อข้อมูลไม่ครบ; ไม่อ้างว่าฟังก์ชันทำงานแล้ว",
+      "availability": "มือถือ/editor; งานออกแบบจริง",
+      "original_acceptance": "ระบุจุดเริ่ม สิ้นสุด และข้อจำกัด",
+      "required_addendum": "Explicitly require selected single job, start/end and constraints, not just drawing flow.",
+      "media_bundle": "M01",
+      "media_provenance": "CONCEPT",
+      "source_urls": [
+        {
+          "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://www.gov.uk/service-manual/user-research/user-research-in-live",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F01.03",
+      "title": "กำหนดผลที่ระบบต้องทำได้",
+      "batch": "B01",
+      "prerequisites": [
+        "F01.02"
+      ],
+      "artifact": "brief: acceptance table expected/observed/status",
+      "independent": "กำหนดขอบเขตใหม่หนึ่งข้อแล้วออกแบบกรณีทดสอบเอง",
+      "verification": "แยกกฎที่ demo รองรับจาก requirement อนาคต; ไม่รันให้ NOT_RUN; เกณฑ์วัดได้ไม่ใช่คำว่าใช้ง่าย",
+      "availability": "มือถือ Browser; demo เป็นของผู้สอน ไม่ใช่ระบบผู้เรียน",
+      "original_acceptance": "ผู้ใช้ทดลองตามเงื่อนไขได้ ไม่ใช้คำว่า \"ดีขึ้น\" ลอยๆ",
+      "required_addendum": "Require runnable user-facing acceptance conditions, expected input/output and actual or NOT_RUN; don't substitute hypothetical rules for observed demo.",
+      "media_bundle": "M01",
+      "media_provenance": "CONCEPT_PLUS_APPROVED_REFERENCE",
+      "source_urls": [
+        {
+          "url": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F02.01",
+      "title": "สร้าง Workspace จริง",
+      "batch": "B02",
+      "prerequisites": [
+        "F01.03"
+      ],
+      "artifact": "workspace + brief.txt + samples/note.txt + baseline copy เมื่อมี",
+      "independent": "สร้างไฟล์ข้อความไทยใหม่ชื่อไม่ซ้ำและเปิดกลับ",
+      "verification": "เปิดไฟล์จริงที่ path ตรงและ UTF-8 อ่านได้; original unchanged; ชื่อซ้ำหยุดเลือกใหม่",
+      "availability": "PC file manager/editor ที่มี; ไม่มี PC = BLOCKED",
+      "original_acceptance": "เปิดไฟล์ถูก path และไม่แตะไฟล์งานจริง; ก่อนแตะไฟล์ให้ยืนยัน workspace ฝึกที่แยกและอธิบายผลคำสั่ง ห้ามลบ/ทับของเดิม; safety bootstrap ไม่ใช่ prerequisite วน",
+      "required_addendum": "Before any write, confirm separate workspace, explain impact and check name/path, original untouched.",
+      "media_bundle": "M02",
+      "media_provenance": "ACTUAL_GUI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows",
+          "status": "RETRIEVAL_BLOCKED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F02.02",
+      "title": "ทดลองชื่อและตำแหน่งไฟล์",
+      "batch": "B02",
+      "prerequisites": [
+        "F02.01"
+      ],
+      "artifact": "samples/brief-copy.html + สำเนา .md + path comparison ใน brief",
+      "independent": "เปลี่ยนนามสกุลสำเนาของไฟล์อีกชนิดแล้วตรวจเนื้อหาเอง",
+      "verification": "ต้นฉบับยังอยู่และข้อความตรง; path ผิดแก้ด้วยการระบุตำแหน่ง ไม่ลบไฟล์",
+      "availability": "PC editor/Explorer; ไม่จำลองผล",
+      "original_acceptance": "อธิบายว่า rename ไม่เท่ากับแปลง format",
+      "required_addendum": "Explicit learner explanation that changing extension does not convert format; record absolute and relative path.",
+      "media_bundle": "M02",
+      "media_provenance": "ACTUAL_GUI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://support.microsoft.com/en-gb/windows/experience/fileexplorer/file-explorer-in-windows",
+          "status": "RETRIEVAL_BLOCKED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F02.03",
+      "title": "ใช้ Terminal อ่านและสร้างไฟล์",
+      "batch": "B02",
+      "prerequisites": [
+        "F02.02"
+      ],
+      "artifact": "notes.txt + actual read/create trace + shell/extension decision",
+      "independent": "สร้างไฟล์ฝึกชื่อใหม่ใน samples ด้วย shell แล้วอ่านกลับ",
+      "verification": "อ่านได้จริง; ระบุผลสำเร็จ/exit status ให้ตรงชนิดคำสั่ง; ไม่ทับไฟล์; อีก shell ที่ไม่ได้รัน NOT_RUN; ไม่ติดตั้ง extension ไม่ทราบที่มา",
+      "availability": "PC PowerShell หรือ Bash ที่มีจริง; ไม่มี shell BLOCKED",
+      "original_acceptance": "ระบุ CWD, exit status และผลกระทบก่อนรัน; เพิ่ม: แยก editor/extension/terminal/shell; เปรียบเทียบ PowerShell/Bash จากคำสั่งอ่านไฟล์จริง ตรวจ provenance/permission extension",
+      "required_addendum": "Require actual comparison of read commands in PowerShell and Bash where required by original objective; absent shell BLOCKED for that part, not equivalence. Record provenance and permissions of extension, pre-run CWD/impact and correct immediate status; never bypass Workspace Trust.",
+      "media_bundle": "M03",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-5.1",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://www.gnu.org/software/bash/manual/bash.html",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F02.04",
+      "title": "แก้ Path ที่ผิด",
+      "batch": "B02",
+      "prerequisites": [
+        "F02.03"
+      ],
+      "artifact": "brief: error/recovery trace + reference notes",
+      "independent": "เลือกไฟล์ฝึกอื่น สร้างคำสั่งอ่าน path ผิดแล้วแก้เอง",
+      "verification": "มี actual error และอ่านกลับได้โดยไฟล์เดิมไม่เปลี่ยน; ห้าม delete/reset",
+      "availability": "PC shell เดิม",
+      "original_acceptance": "ทำซ้ำ error แล้วอ่านไฟล์สำเร็จ; ใช้ไฟล์ฝึกและ path ที่ไม่มีอยู่เท่านั้น; แสดง actual error แล้วอ่านได้สำเร็จ ไม่ใช้ delete/reset",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M03",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-5.1",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html",
+          "status": "RETRIEVAL_BLOCKED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F04.01",
+      "title": "ตรวจข้อมูลก่อนส่งให้ AI",
+      "batch": "B03",
+      "prerequisites": [
+        "F02.04"
+      ],
+      "artifact": "brief: sharing matrix + sanitized copy",
+      "independent": "ตรวจไฟล์ฝึกอีกไฟล์และอธิบายสิ่งที่ห้ามแชร์",
+      "verification": "ไม่มีข้อมูลจริงหรือ secret ในชุดส่งออก; dummy secret ต้องถูกแยก; พบ secret จริงหยุดและแจ้งผู้มีสิทธิ์",
+      "availability": "มือถือ/editor; ไม่ส่งข้อมูลจริงให้ AI",
+      "original_acceptance": "secret สมมติไม่อยู่ในชุดที่จะเผยแพร่",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M04",
+      "media_provenance": "CONCEPT",
+      "source_urls": [
+        {
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F04.02",
+      "title": "สร้าง .gitignore ที่ตรวจได้",
+      "batch": "B03",
+      "prerequisites": [
+        "F04.01"
+      ],
+      "artifact": "project .gitignore/.env.example + actual check-ignore/status (fixture)",
+      "independent": "เพิ่ม ignore rule เฉพาะ scratch fixture แล้วตรวจไฟล์ใหม่",
+      "verification": "dummy ถูก ignore, example/brief ไม่ถูก ignore; ตรวจ exit status; tracked file ไม่ได้รับการปกป้องอัตโนมัติ; ไม่มี token จริง",
+      "availability": "PC editor; Git proof BLOCKED หากไม่มี; ไม่ install",
+      "original_acceptance": "ตรวจไฟล์ที่ถูกยกเว้นและไม่มี secret จริง",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M04",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://git-scm.com/docs/gitignore",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-check-ignore",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-status",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F04.03",
+      "title": "ตรวจคำสั่ง AI ก่อนกด Run",
+      "batch": "B03",
+      "prerequisites": [
+        "F04.02"
+      ],
+      "artifact": "brief: safe-command policy + redacted read-only trace",
+      "independent": "ประเมินข้อเสนอเขียนไฟล์ชื่อซ้ำโดยไม่รันสิ่งเสี่ยง",
+      "verification": "แยก approve/deny/needs approval; actual readback; ไฟล์เดิมไม่เปลี่ยน; ปฏิเสธ destructive command นอก sandbox",
+      "availability": "มือถือวิเคราะห์; PC สำหรับ shell proof; AI ถ้าใช้ได้จริง",
+      "original_acceptance": "ปฏิเสธคำสั่งทำลายนอก sandbox",
+      "required_addendum": "Explicitly evaluate all four command categories (read/write/delete/network) as proposals, only execute authorized read-only task.",
+      "media_bundle": "M04",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://www.gnu.org/software/bash/manual/bash.html",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F03.01",
+      "title": "สำรวจทรัพยากรเครื่องจริง",
+      "batch": "B04",
+      "prerequisites": [
+        "F02.04"
+      ],
+      "artifact": "brief: environment inventory + data flow",
+      "independent": "อธิบายทรัพยากรเมื่อเปิดอีกแอปฝึกหนึ่งตัว",
+      "verification": "ค่าจากเครื่องจริง; แยก RAM/storage/process; ไม่เดาค่า GPU; อธิบาย WSL โดยไม่ติดตั้ง",
+      "availability": "PC จริง; ไม่ส่ง machine identity",
+      "original_acceptance": "แยก CPU RAM storage process พร้อมค่าที่เห็น; เพิ่ม: แผนภาพ input→processing→output; ตรวจ OS/CPU/RAM/storage/GPU จริง อธิบาย WSL ภาพรวม ไม่บังคับติดตั้ง",
+      "required_addendum": "Record observed CPU and GPU/OS as well as RAM/storage/process; explain unavailable fields as UNKNOWN; no install.",
+      "media_bundle": "M05",
+      "media_provenance": "ACTUAL_GUI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-7.4",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/about",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F03.02",
+      "title": "สังเกต Process จริง",
+      "batch": "B04",
+      "prerequisites": [
+        "F03.01"
+      ],
+      "artifact": "brief: process trace ก่อน/หลัง",
+      "independent": "ทดลองเปิดอ่านไฟล์ฝึกอีกไฟล์แล้วเปรียบเทียบ",
+      "verification": "ไฟล์ยังอยู่; ถ้า process ยังอยู่ให้บันทึกจริง; ไม่ฆ่า process อื่น; อธิบายไฟล์กับ process ต่างกัน",
+      "availability": "PC Task Manager/editor ที่มี",
+      "original_acceptance": "อธิบายไฟล์โปรแกรมกับ process ต่างกัน",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M05",
+      "media_provenance": "ACTUAL_GUI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/samples/getting-wmi-objects--get-ciminstance-",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-7.4",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F03.03",
+      "title": "ตรวจ Runtime ที่เครื่องมี",
+      "batch": "B04",
+      "prerequisites": [
+        "F03.02"
+      ],
+      "artifact": "brief: runtime inventory + resolution/version status",
+      "independent": "ตรวจ runtime อีกชนิดหรือชื่อสมมติใหม่",
+      "verification": "แยก NOT_RESOLVED จากไม่ได้ติดตั้ง; alias ไม่แน่ใจหยุด; ไม่แก้ PATH",
+      "availability": "PC shell; ไม่มี runtime บันทึก BLOCKED สำหรับงานรันถัดไป",
+      "original_acceptance": "แยกไม่ติดตั้งกับ PATH ผิด",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M06",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://www.gnu.org/software/bash/manual/bash.html",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F03.04",
+      "title": "รันโปรแกรมแรกจริง",
+      "batch": "B04",
+      "prerequisites": [
+        "F03.03"
+      ],
+      "artifact": "hello.py หรือ hello.js + actual before/after/error trace",
+      "independent": "เปลี่ยนข้อความเป็นชื่อฟีเจอร์ของตนเอง",
+      "verification": "ผลตรง source หลังแก้; ทดสอบชื่อไฟล์ที่ไม่มีแล้วแก้; ไม่มี runtime BLOCKED",
+      "availability": "PC Python หรือ Node ที่ตรวจแล้ว",
+      "original_acceptance": "แก้ข้อความแล้วรันใหม่; ไม่มี runtime ให้ BLOCKED",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M06",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/interpreter.html",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F03.05",
+      "title": "ตรวจ Dependencies โดยไม่ติดตั้ง",
+      "batch": "B04",
+      "prerequisites": [
+        "F03.04"
+      ],
+      "artifact": "package.json หรือ requirements.txt + brief dependency inventory",
+      "independent": "เปรียบเทียบ manifest สองชนิดและแยกสิ่งที่ต้องติดตั้งจริง",
+      "verification": "ระบุ runtime/library/version, npm/pip/venv; รัน Hello กลับได้; ไม่มี installer ไม่ทราบที่มา ไม่รัน lifecycle โดยไม่ตรวจ",
+      "availability": "PC editor/runtime; package manager ที่ไม่มี NOT_RUN",
+      "original_acceptance": "แยก runtime/library และ version ไม่รัน installer ไม่ทราบที่มา; เพิ่ม: แยก npm/pip/venv จาก manifest/executable จริง ไม่ติดตั้งอัตโนมัติ",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M06",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://docs.npmjs.com/cli/configuring-npm/package-json/",
+          "status": "RETRIEVAL_BLOCKED"
+        },
+        {
+          "url": "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F03.06",
+      "title": "เปิด HTTP Server จริง",
+      "batch": "B04",
+      "prerequisites": [
+        "F03.04",
+        "F04.03"
+      ],
+      "artifact": "http-lab/server.py + actual HTTP trace + data flow",
+      "independent": "ทำนาย path ใหม่แล้วทดสอบขณะ server เปิด/ปิด",
+      "verification": "ตรวจ method/status/body และ port ปิดหลังหยุด; connection failure ไม่ใช่ HTTP status; bind fail หยุด; ไม่อ้างว่ามี MemberLab DB",
+      "availability": "PC Python 3; Node-only BLOCKED จนมี equivalent ที่ตรวจแล้ว; Browser blocked แยก client proof",
+      "original_acceptance": "เปิด server จริง ตรวจ method/status/body, 200/404/500/connection failure; แยก API/DB ที่ยังไม่มี; bind loopback เท่านั้น ใช้ fixture ใน workspace แยก ตรวจสิทธิ์ก่อนรัน; หยุด server และตรวจ port ปิด; HTTP 500 ต้องใช้ handler ทดสอบที่ระบุ ไม่อ้างว่า static http.server สร้าง 500 เอง",
+      "required_addendum": "Require permission and separate workspace, explicit 127.0.0.1, identify deliberately coded 500 handler, check port closed and method/status/body; Python-only fixture, no production claim.",
+      "media_bundle": "M07",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://docs.python.org/3.13/library/http.server.html",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F05.01",
+      "title": "สั่ง AI จากโจทย์จริง",
+      "batch": "B05",
+      "prerequisites": [
+        "F01.03",
+        "F02.04"
+      ],
+      "artifact": "brief: prompt v1/v2 + redacted response/assumptions",
+      "independent": "เขียน prompt สำหรับ requirement ใหม่ด้วยตนเองก่อนถาม",
+      "verification": "มี actual response สองรุ่น แยก known/assumed; ไม่มีสิทธิ์/AI = BLOCKED; ไม่ส่ง secret",
+      "availability": "มือถือ AI Browser ที่มีจริง; ไม่ต้องซื้อ",
+      "original_acceptance": "แยกสิ่งที่ AI ทราบกับคาดเดา",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M08",
+      "media_provenance": "ACTUAL_AI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F05.02",
+      "title": "พิสูจน์คำตอบ AI ด้วยผลจริง",
+      "batch": "B05",
+      "prerequisites": [
+        "F05.01"
+      ],
+      "artifact": "brief: claim/evidence/verdict + corrected prompt",
+      "independent": "เลือก claim ใหม่ ทำนายและตรวจเองก่อนขอ AI",
+      "verification": "SUPPORTED/CONTRADICTED/UNKNOWN ตามหลักฐาน; original contradiction criterion ยัง pending ถ้าไม่พบจริง; counterexample ระบุว่าเป็น hypothetical ไม่ปลอมผล AI",
+      "availability": "มือถืออ่าน/PC รันเฉพาะงานที่อนุญาต",
+      "original_acceptance": "หาข้อขัดแย้งหนึ่งข้อและแก้ prompt ตามหลักฐาน",
+      "required_addendum": "Require actual contradiction and corrected prompt with evidence for full original criterion; if none found, leave pending, never invent AI error or treat hypothetical counterexample as full credit.",
+      "media_bundle": "M08",
+      "media_provenance": "ACTUAL_AI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F05.03",
+      "title": "เขียนคำสั่งงาน AI ที่ตรวจรับได้",
+      "batch": "B05",
+      "prerequisites": [
+        "F05.02",
+        "F04.03"
+      ],
+      "artifact": "brief: task specification พร้อมขอบเขต",
+      "independent": "เขียน spec แก้ Hello หนึ่งข้อความโดยไม่ให้ AI ทำแทน",
+      "verification": "positive/negative test ตรวจได้; ปฏิเสธแผน install/deploy/แก้ .env นอก scope; ยังไม่สั่งรัน",
+      "availability": "มือถือ/editor; actual AI review ถ้าอนุญาต",
+      "original_acceptance": "ระบุ non-goal, permission, stop condition",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M08",
+      "media_provenance": "CONCEPT",
+      "source_urls": [
+        {
+          "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F06.01",
+      "title": "สร้าง Git Commit แรก",
+      "batch": "B06",
+      "prerequisites": [
+        "F02.04",
+        "F04.03"
+      ],
+      "artifact": "local repo + commit SHA + staged diff + clone proof; inventory tracked/untracked",
+      "independent": "commit ไฟล์ฝึกปลอดภัยอีกหนึ่งไฟล์",
+      "verification": "SHA และเนื้อหาตรง clone; ไม่มี secret; จัดการ untracked ที่ได้รับอนุญาตก่อน clean-dependent task ไม่ลบทิ้ง; GitHub private proof แยก",
+      "availability": "PC Git; remote เฉพาะเมื่ออนุญาต; ไม่มี Git BLOCKED",
+      "original_acceptance": "status และ SHA ตรวจได้; เพิ่ม: แยก local Git/remote GitHub; repo ฝึก private เมื่ออนุญาต clone จริง ตรวจ remote/SHA",
+      "required_addendum": "Record actual local status/SHA/clone and separately authorized private GitHub clone/remote/SHA; absent permission BLOCKED for remote portion, not local-only pass of full objective.",
+      "media_bundle": "M09",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://git-scm.com/docs/git-init",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-add",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-commit",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-status",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-rev-parse",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-check-ignore",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-clone",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F06.02",
+      "title": "แก้ Requirement แล้วตรวจ Diff",
+      "batch": "B06",
+      "prerequisites": [
+        "F06.01"
+      ],
+      "artifact": "brief revision + before/after SHA + diff",
+      "independent": "เปลี่ยนข้อความ error requirement อีกหนึ่งจุด",
+      "verification": "อธิบาย added/removed lines และ scope; SHA เปลี่ยนเมื่อ commit จริง; ไม่อ้าง runtime เปลี่ยน",
+      "availability": "PC Git; dirty นอก scope หยุด",
+      "original_acceptance": "อธิบาย added/removed lines และผลที่ต้องการ",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M09",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://git-scm.com/docs/git-diff",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-status",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-commit",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F06.03",
+      "title": "ทดลอง Branch และกู้คืนไฟล์",
+      "batch": "B06",
+      "prerequisites": [
+        "F06.02"
+      ],
+      "artifact": "branch trace + restored file readback + revert SHA + original branch SHA",
+      "independent": "ทำซ้ำด้วยไฟล์ dummy ที่ยอมทิ้งการแก้ไขได้",
+      "verification": "restore คืนเฉพาะไฟล์ที่อนุญาต; revert สร้าง commit ใหม่; original SHA และ unrelated files ตรง; conflict หยุด ไม่ reset/force",
+      "availability": "PC Git repo ฝึกแยก",
+      "original_acceptance": "ไฟล์ที่ไม่เกี่ยวข้องไม่เปลี่ยน; เพิ่ม: ตรวจ branch/upstream/remote; revert vs reset ในสำเนา ห้ามเขียนทับประวัติร่วม",
+      "required_addendum": "Add explicit conceptual comparison restore/revert/reset, retain branch/upstream/remote and unchanged unrelated files, never run destructive reset.",
+      "media_bundle": "M10",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://git-scm.com/docs/git",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-restore",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-revert",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-switch",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-reset",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F06.05",
+      "title": "Sync Git โดยไม่ทำประวัติหาย",
+      "batch": "B06",
+      "prerequisites": [
+        "F06.03"
+      ],
+      "artifact": "A/B/remote SHA + sync trace + stop decision",
+      "independent": "ทำ sync กลับจากอีกฝั่งใน fixture แยก",
+      "verification": "SHA/readback ตรง; ตรวจ dirty/diverged case โดยหยุดก่อน integrate; ไม่มี force; local remote ไม่ใช่ GitHub",
+      "availability": "PC Git; local fixture จริง",
+      "original_acceptance": "fetch อ่าน diff/status ก่อน pull/push; dirty tree และ stop ก่อนเขียนทับ",
+      "required_addendum": "Explicit preflight status/fetch/diff/branch/remote on both sides before every pull or push, not just pull; stop on dirty/diverged or out-of-scope; never force.",
+      "media_bundle": "M11",
+      "media_provenance": "ACTUAL_EXECUTION_PENDING",
+      "source_urls": [
+        {
+          "url": "https://git-scm.com/docs/git",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-pull",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-fetch",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-push",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-rev-list",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "F06.04",
+      "title": "ส่งงานจากมือถือไปคอมจริง",
+      "batch": "B06",
+      "prerequisites": [
+        "F06.03",
+        "F06.05"
+      ],
+      "artifact": "two-device handoff proof + SHA/content + next note",
+      "independent": "ทำรอบใหม่ด้วยการแก้ข้อความอีกจุด",
+      "verification": "สองอุปกรณ์จริงและสองทิศทาง; SHA และเนื้อหาตรง; ไม่ส่ง credentials; clone สองชุดแทนไม่ได้",
+      "availability": "มือถือจริง + PC จริง + private GitHub permission; ขาดอย่างใด BLOCKED",
+      "original_acceptance": "SHA และเนื้อหาตรงกัน; ไม่แทนด้วยสอง clone ถ้าโจทย์ต้องสองอุปกรณ์",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M11",
+      "media_provenance": "ACTUAL_TWO_DEVICE_PENDING",
+      "source_urls": [
+        {
+          "url": "https://docs.github.com/en/get-started/using-github/connecting-to-github",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://git-scm.com/docs/git-pull",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "P06.01",
+      "title": "เขียน User Story และ Requirement",
+      "batch": "B07",
+      "prerequisites": [
+        "F01.03",
+        "F05.03"
+      ],
+      "artifact": "brief/README: requirement traceability",
+      "independent": "เขียน requirement เพิ่มสำหรับการแก้ข้อมูลผิดเอง",
+      "verification": "ผูกกับ user journey และ test; scope/non-goals; ยังไม่รัน = NOT_RUN; ไม่บังคับ Git หากไม่ได้อนุญาต",
+      "availability": "มือถือ/editor; design artifact",
+      "original_acceptance": "ผูกกับ F01 และระบุหนึ่งเส้นทางผู้ใช้; เพิ่ม: แยก functional/nonfunctional requirement พร้อมเกณฑ์วัดได้",
+      "required_addendum": "Require one named user journey and measurable FR/NFR linked to F01; no generic spec-only acceptance.",
+      "media_bundle": "M12",
+      "media_provenance": "CONCEPT",
+      "source_urls": [
+        {
+          "url": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://www.gov.uk/service-manual/agile-delivery/core-principles-agile",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "P06.02",
+      "title": "เลือก MVP ที่สร้างได้จริง",
+      "batch": "B07",
+      "prerequisites": [
+        "P06.01"
+      ],
+      "artifact": "brief: backlog + MVP scope",
+      "independent": "ตัดฟีเจอร์หนึ่งข้อแล้วอธิบายผลกระทบต่อผู้ใช้",
+      "verification": "เหตุผลและ dependency ชัด; login/DB ไม่กล่าวว่ามีแล้ว; ไม่ลด acceptance เดิม",
+      "availability": "มือถือ/editor",
+      "original_acceptance": "เลือกหนึ่งฟีเจอร์ที่เล็กที่สุดและอธิบายสิ่งที่ยังไม่ทำ; เพิ่ม: dependency/critical path/backlog ระบุงานที่พักได้และผลกระทบ",
+      "required_addendum": "Explicit critical path, backlog and consequence of deferred work, not merely priorities.",
+      "media_bundle": "M12",
+      "media_provenance": "CONCEPT",
+      "source_urls": [
+        {
+          "url": "https://www.gov.uk/service-manual/agile-delivery/core-principles-agile",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "P06.03",
+      "title": "วาดหน้าจอและ Data Flow",
+      "batch": "B07",
+      "prerequisites": [
+        "P06.02",
+        "F03.06"
+      ],
+      "artifact": "brief: own wireframe/data flow + optional SVG",
+      "independent": "วาดทางแยก input ไม่ถูกต้องและผลที่คาด",
+      "verification": "trace input→validation→state→output; แยก fixture จาก backend จริง; ไม่เดาระบบที่ยังไม่มี",
+      "availability": "มือถือ/editor; F03.06 mandatory prerequisite ไม่ waive",
+      "original_acceptance": "เส้นทาง input→output ครบและไม่เดา backend",
+      "required_addendum": "Retain original criterion verbatim and the proposed observable verification; actual delivery and learner evidence remain pending.",
+      "media_bundle": "M12",
+      "media_provenance": "CONCEPT_PLUS_APPROVED_REFERENCE",
+      "source_urls": [
+        {
+          "url": "https://www.gov.uk/service-manual/design/making-prototypes",
+          "status": "NOT_REVALIDATED"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "P06.04",
+      "title": "ทวน Spec กับ AI ก่อน Build",
+      "batch": "B07",
+      "prerequisites": [
+        "P06.03"
+      ],
+      "artifact": "approved learner spec + expected tests + allowed file",
+      "independent": "แก้ spec หนึ่งจุดพร้อม expected case ด้วยตนเอง",
+      "verification": "expected output/test สอดคล้อง scope; AI review ที่ไม่เกิดจริง NOT_RUN/BLOCKED ไม่ถือว่าผ่านข้อกำหนด",
+      "availability": "มือถือ AI Browser/editor; ไม่มี AI ต้องบันทึก blocker",
+      "original_acceptance": "ยืนยัน expected output และ test case ก่อน build",
+      "required_addendum": "Require actual authorized AI review and learner correction of an ambiguity with expected case; blocked if unavailable, not automatic spec credit.",
+      "media_bundle": "M12",
+      "media_provenance": "ACTUAL_AI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "P01.01",
+      "title": "สร้างหน้า WebApp แรกใน VS Code",
+      "batch": "B08",
+      "prerequisites": [
+        "F01.03",
+        "F02.04",
+        "F05.03",
+        "P06.04"
+      ],
+      "artifact": "index.html + actual browser before/after",
+      "independent": "สร้างหน้า HTML อีกแบบจาก title/h1/p ของตน",
+      "verification": "เปิดอ่านจริงและผลเปลี่ยน; แยก website/WebApp/app ตามพฤติกรรม; ยังไม่ทำ CSS/JS/DB; file URL policy BLOCKED",
+      "availability": "PC editor/Browser; demo ไม่แทนไฟล์จริง",
+      "original_acceptance": "เปิดจริงใน browser; เพิ่ม: เทียบ website/WebApp/app จากพฤติกรรมจริง ไม่ใช้ชื่อเครื่องมือแทนความหมาย",
+      "required_addendum": "Learner-authored HTML must display actual own product brief, not only title/heading; compare website/WebApp/app by behavior.",
+      "media_bundle": "M13",
+      "media_provenance": "ACTUAL_GUI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content",
+          "status": "NOT_REVALIDATED"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    },
+    {
+      "id": "P01.02",
+      "title": "เพิ่มลิงก์และองค์ประกอบ HTML",
+      "batch": "B08",
+      "prerequisites": [
+        "P01.01"
+      ],
+      "artifact": "index.html revision + approved asset + actual check/diff",
+      "independent": "สร้าง section และลิงก์ใหม่เอง ตรวจ id ซ้ำหรือผิดแล้วแก้",
+      "verification": "link/Tab/Enter ทำงาน; alt ตามประเภทภาพ; ทดสอบ broken image ในสำเนาฝึก; ไม่แตะไฟล์จริงอื่น",
+      "availability": "PC editor/Browser; missing image evidence NOT_RUN ไม่ถือครบ",
+      "original_acceptance": "อธิบายโค้ดที่เปลี่ยนและตรวจ link; เพิ่ม: ตรวจ id/class/href/alt ใน DOM; รูปไม่โหลดและ alt มีความหมาย",
+      "required_addendum": "Require heading edit and explanation of changed tag/attribute, actual DOM checks id/class/href/alt, link and broken-image test.",
+      "media_bundle": "M13",
+      "media_provenance": "ACTUAL_GUI_PENDING",
+      "source_urls": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images",
+          "status": "TARGETED_CONTENT_CHECK"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+          "status": "TARGETED_CONTENT_CHECK"
+        }
+      ],
+      "status": "PLANNED_NOT_AUTHORIZED_OR_RUN"
+    }
+  ],
+  "gates": [
+    {
+      "id": "A0",
+      "name": "Owner design decision",
+      "status": "PENDING",
+      "require": "Approve bounded plan, not scores; explicitly resolve scope of three existing proposed JOIN units and whether to authorize candidate work after learner gates. Previous R4-03C format and Pages publication approval remain valid only for that scope."
+    },
+    {
+      "id": "A1",
+      "name": "Pilot learner acceptance",
+      "status": "NOT_SUBMITTED",
+      "require": "Real IP01 independent evidence, guided actual AI/PC and novice explanation; preserve distinction owner format approval versus mastery. Review private evidence against existing rubric, revise pilot if fails. Never simulate learner proof."
+    },
+    {
+      "id": "A2",
+      "name": "Applicable G01 / legacy gate",
+      "status": "UNVERIFIED",
+      "require": "Original 80/100 and mandatory evidence remain unchanged. Before expansion beyond D001–D007, verify original rubric. Map candidate work to legacy scope; do not create circular requirement that completing all new lessons is necessary before learning them. If gate unmet, restrict to approved existing-scope remediation; no automatic authorization to author or publish. Escalate any ambiguity to owner without claiming waiver."
+    },
+    {
+      "id": "B0",
+      "name": "Per-batch authoring preflight",
+      "status": "PENDING",
+      "require": "Owner authorization and applicable A1/A2 gates resolved for scope; check exact source revision, remaining source content and tool version, permissions, license/cost, artifacts/preconditions. Start B01 only; preserve graph, acceptance addenda, source history."
+    },
+    {
+      "id": "B1",
+      "name": "Candidate authoring and media",
+      "status": "PENDING",
+      "require": "One concise Thai guided path, optional detail, actual worked example, safe negative, independent variant, artifact readback, formative quiz, optional AI helper with scoped prompt. Record actual capture provenance; labeled simulation orientation only. Reuse 13 bundles as appropriate, Thai captions/text equivalent and original quiet music, no autoplay. Do not publish independent answer key. No required new tool install."
+    },
+    {
+      "id": "B2",
+      "name": "Technical review",
+      "status": "PENDING",
+      "require": "WQ01–WQ12 as applicable; actual command/browser/fixture checks and expected-vs-observed logs; Thai UTF-8, mobile/desktop 390/1280, keyboard/alt, no overflow, media load/pause and byte match, stable IDs/links, safe storage/export/import, private evidence, no hidden backend. Physical-device playback/audio remains separate. No PASS for NOT_RUN/BLOCKED."
+    },
+    {
+      "id": "B3",
+      "name": "Learner trial and batch approval",
+      "status": "PENDING",
+      "require": "Actual novice completes guided and independent work with explain-back. Distinguish instructor verification from learner mastery. Owner review before promotion; unresolved mandatory criteria prevent full acceptance. Preserve all original acceptance."
+    },
+    {
+      "id": "B4",
+      "name": "GitHub Pages promotion",
+      "status": "PENDING",
+      "require": "Only accepted authored batch, one root UI and old archive retained, isolated candidate branch first; compare pinned baseline, commit reviewed diff, deploy free Pages, actual CI/live logs and asset hashes, rollback by safe revert if necessary. No force push, no private learner evidence in public repo. No automatic release of later batches."
+    }
+  ],
+  "source_policy": {
+    "targeted": 27,
+    "blocked": 3,
+    "unreviewed": 33,
+    "unique": 63,
+    "occurrences": 92,
+    "action": "Remaining 36 URLs require retry/content check or reviewed authoritative replacement for affected batch; targeted 27 still require claim/tool-version validation at authoring. Keep original URLs and source history; do not assert all checked. Check current quotas only at deployment."
+  },
+  "media_policy": {
+    "count": 13,
+    "production": "NOT_PRODUCED",
+    "budget": "117 MB theoretical proposed ceiling, not measured; per bundle WebM <=3MB, MP4 <=5MB, images <=1MB. On-demand loading; optimize after measured output.",
+    "reuse": "Only relevant approved R4 captures and orientation; label simulated. No actual PC/AI/two-device captures claimed.",
+    "music": "Original quiet instrumental, optional mute, Thai captions; no narration claimed."
+  },
+  "release_decision": "Recommend staged B01–B08 candidate development after explicit scope and applicable learner gates; no all-at-once publish. This file is a design handoff and approval request, not authoring approval.",
+  "next": "Record owner decision and collect actual IP01/guided AI/PC evidence using existing rubric; resolve A2 scope, then B01 preflight including relevant source checks. No new implementation before authorization."
+}
