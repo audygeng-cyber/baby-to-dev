@@ -1,3 +1,8 @@
+# Active handoff — R4-03C music release verified (2026-11-30)
+
+Current authority tickets/CURRENT.md. Tested source cf076500c81dc0fb5abc9b5aa300b0762389ec9a; browser/live run 46461955546 and Pages 46461954969 SUCCESS with actual playback/home pause/media/learner flow at both 390/1280 and exact HTML plus both music video byte matches. WebM played muted in CI; MP4 playback and subjective listening on real devices not verified. Original Thai-captioned video with music and five images integrated into existing seven-lesson pilot. Next owner/device review and actual IP01 + guided AI/PC evidence, not repeat CI. No expansion or G01 pass; Free Tier, no Thai Legal changes.
+
+## Earlier handoff
 # Active handoff — R4-03C music revision (2026-11-30)
 
 Previous dual-format silent video source 85239e2 verified by actual local/live CI 46460827611 and Pages 46460825600. Original quiet instrumental music now muxed into separate WebM/MP4 and referenced by current R4; exact local binary hashes verified against Git blobs, local full decode verified, new CI pending. See tickets/CURRENT.md. Next verify new commit browser/live jobs, exact video hashes and actual playback/pause. Subjective sound/device review and real learner evidence pending. No expansion or G01 pass. Free Tier.

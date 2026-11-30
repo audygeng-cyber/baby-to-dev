@@ -1,3 +1,14 @@
+# BTD-R4-03C — music release technical verification complete; owner/learner acceptance pending (2026-11-30)
+
+Verified source cf076500c81dc0fb5abc9b5aa300b0762389ec9a, app blob 4fee3d9eaf6d7993e19687022dd734bff71fcfdb, test blob 80c71b36ff925cc04751e8bdda30388779de083b. Direct GitHub Actions API and completed job logs:
+- Browser run 46461955546 SUCCESS; chromium job 142000285660 and live-pages job 142000286251 SUCCESS. Both log R4_VIDEO_PLAYBACK_PASS, R4_VIDEO_HOME_PAUSE_PASS, R4_MEDIA_INTEGRATION_PASS, R4_LEARNER_FLOW_PASS at 390 and 1280. V3_SINGLE_LOCAL_PASS and V3_SINGLE_LIVE_PASS at both widths.
+- Live logs R4_LIVE_BYTES_MATCH=1, R4_VIDEO_FORMAT_LIVE_MATCH video/webm and video/mp4, R4_VIDEO_LIVE_BYTES_MATCH=1 on 2026-11-30 16:27:42 UTC; last learner-flow marker 16:27:49 UTC.
+- Pages run 46461954969 SUCCESS; build 142000298393, deploy 142000526473 and report 142000526631 SUCCESS. Evidence: https://github.com/audygeng-cyber/baby-to-dev/actions/runs/46461955546 and https://github.com/audygeng-cyber/baby-to-dev/actions/runs/46461954969 .
+- Browser selected WebM and ran muted. MP4 bytes verified but not MP4 playback in this Chromium; codec report webm probably, mp4 empty. Prior local ffprobe/full decode and audio level evidence retained below. No listening evaluation, real-device compatibility, actual audio output, or learner understanding inferred. Live byte checks were performed by CI; no separate live fetch this turn.
+- Current published pilot https://audygeng-cyber.github.io/baby-to-dev/r4-pilot/ : seven units, five images, 84-second original captioned video with quiet instrumental music, no narration. Original silent media retained. No further identical CI on unchanged source.
+- Next productive task is owner review of the actual seven-lesson pilot and music suitability (listen, check legibility and controls on own device), and independent IP01 actual learner artifacts plus guided AI/PC evidence. External YouTube videos not verified or required in this original-video alternative. No owner/learner acceptance recorded yet; no R4-04, new lesson IDs, G01 pass, paid services or Thai Legal changes. Do not make further repetitive worksets without new evidence or owner-directed changes. Documentation-only handoff.
+
+## Earlier records
 # BTD-R4-03C — original quiet background music integrated; new CI pending (2026-11-30)
 
 Verified previous dual-format silent source 85239e2e1aec2209fc72f263a27908f6c107c57e: browser run 46460827611 SUCCESS jobs 141996252552/141996253350; Pages 46460825600 SUCCESS jobs 141996257561/141996548539/141996548568. Logs show WebM probably supported, MP4 unsupported in CI, actual playback/home pause/media/learner flow at 390/1280 local/live, both video byte matches and HTML match. Prior release is verified, not proof of new release.
