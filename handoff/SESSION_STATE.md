@@ -1,3 +1,8 @@
+# Active handoff — R4-04.05 semantic/source review with open gates (2026-12-01)
+
+Current ticket is authority. Design commit 1e99b5e563a5462932a3e0e747a34bd1b94880f7, blob 38ed06a68747cfba2bbe395456e41895aef70194; 30 lessons reviewed, 18 mandatory acceptance addenda; 63 unique sources: 27 targeted content checks, 3 retrieval blocked, 33 not revalidated. Next R4-04.06 consolidated owner review, not implementation. All remaining source and learner gates preserved. Live seven-lesson R4 unchanged; no G01 pass, paid services or Thai Legal changes.
+
+## Earlier handoff
 # Active handoff — R4-04.04 media plan complete (2026-11-30)
 
 Current ticket is authority. Design commit d22cceba3b81143f14ba4a0b6c40a8ea813a8239, blob 9ad2a398b81c1f3c3f06cb9eb267ca00f34a5606, 30 existing lesson media plans and 13 proposed shared bundles, all DESIGN_ONLY_NOT_PRODUCED. Actual captures/recording and source validation pending; no expansion/learner/G01 approval. Next R4-04.05 semantic/source review, then .06 consolidated owner review. Current verified GitHub Pages R4 unchanged. Free Tier, no Thai Legal changes.
