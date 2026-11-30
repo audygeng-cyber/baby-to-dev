@@ -1,3 +1,8 @@
+# Active handoff — B01 preflight partial; learner evidence needed (2026-12-01)
+
+Current ticket is authority. Owner plan approved; JOIN integrated. B01 preflight design commit e39085503d5e510e460560170bbfb23318216bee, blob 882fd94c6285852706120b8fef527ee8da707b5f: six B01 references targeted, D001/D006 scope overlap mapped; no G01 circular gate or credit. A1 IP01/guided AI/PC NOT_SUBMITTED; G01 UNVERIFIED; B0 PARTIAL. Next actual learner evidence and scope resolution, not duplicate plan. Current seven-lesson Pages and old archive unchanged; no paid services or Thai Legal edits.
+
+## Earlier handoff
 # Active handoff — R4-04 owner plan approved; JOIN integrated (2026-12-01)
 
 Current ticket is authority; exact owner decision recorded there. Approved 30-lesson plan at design 7dd12549568cfd37dfba1adc07c2999f4bcd91c1; ONJ transition activities integrated into existing F01/F02, no separate IDs. A0 APPROVED; IP01/guided AI/PC NOT_SUBMITTED, G01 UNVERIFIED. Next B01 preflight: source checks and original scope mapping, real private learner evidence before applicable gates/candidate authorization; avoid circular prerequisites. No live changes or new implementation, no paid services/Thai Legal changes. Existing R4 Pages and archive unchanged.
