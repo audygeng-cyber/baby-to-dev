@@ -299,6 +299,8 @@ try{
     await page.goto(url+'account.html');assert.match(await page.locator('#account-status').textContent(),/Cloud ยังไม่เปิดใช้งาน/);assert(await page.locator('#account-form').isHidden());assert(await page.locator('#cloud-learning').isHidden());assert.equal(cloudRequests,0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));page.off('request',cloudWatcher);assert.deepEqual(errors,[]);ok('Account disabled by default, no credential form or cloud requests '+viewport.width);
     await page.goto(url+'d007.html#D007.05');assert.match(await page.locator('#content').textContent(),/ความรู้เสริม ECC/);
     await page.goto(url+'roadmap.html');await page.locator('#D081 summary').click();assert.match(await page.locator('#D081').textContent(),/ECC — ความรู้เสริม/);assert(await page.locator('#D081 a[href*="affaan-m/ECC"]').isVisible());assert.deepEqual(errors,[]);ok('ECC optional D007 reference and planned D081 integration '+viewport.width);
+    assert.equal(await page.locator('#D081 a[href*="/blob/"][href$="/README.md"]').count(),10);
+    assert.match(await page.locator('#D081').textContent(),/Reuse First/);ok('Reuse First pinned reference library '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');

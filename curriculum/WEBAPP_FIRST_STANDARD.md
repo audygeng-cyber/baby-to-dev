@@ -23,3 +23,6 @@ Apply [Learn-by-Doing & Communication V2.1](LEARN_BY_DOING_V2_1.md): short plain
 
 ## ECC reference
 Apply optional [ECC Agent Harness extension](ECC_AGENT_HARNESS_EXTENSION.md) inside existing IDs only. Read reviewed skill guidance before any runtime installation; evidence, Free Tier and safety remain mandatory.
+
+## Reuse First
+Use the [AI Agent & Skills Reference Library](AI_AGENT_SKILLS_REFERENCE_LIBRARY.md) as a source discovery register, not installed skills. Read-only first, selective reviewed reuse, sandbox verification, permissions and cost. No new mandatory learner deliverables.

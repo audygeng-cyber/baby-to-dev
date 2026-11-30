@@ -23,3 +23,6 @@ Read pinned source and inspect dependencies, scripts, hooks, MCP permissions, ne
 - https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/continuous-learning-v2/SKILL.md
 - https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/security-review/SKILL.md
 Upstream tree: https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53
+
+## ECC verified result
+Commit 877ece491c34599b6d2d0e6f3ef6b932c2066cf0 CI 46360269450 success: 38 browser + 2 Windows + 3 HTTP + 3 Git + 2 live = 48 groups, 25 exact deployed files; Pages 46360269659 success. ECC D007 and planned D081 tested in 390/1280 viewport. No runtime installation.
