@@ -230,6 +230,26 @@ try{
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('BTD-D006-Web-R1')).day),'D006');
     assert.deepEqual(errors,[]);
     ok('D007 handoff export, seven questions, rubric range and mandatory non-certification '+viewport.width);
+    await page.goto(url+'roadmap.html');
+    await page.locator('#roadSearch').fill('D004.07');
+    assert.match(await page.locator('#roadCount').textContent(),/1 วัน · 1 บทย่อย/);
+    await page.locator('[id="D004.07"] a').click();
+    assert.match(await page.locator('#content h2').textContent(),/Network/);
+    assert.equal(new URL(page.url()).hash,'#D004.07');
+    await page.goto(url+'index.html#D001.02');
+    assert.match(await page.locator('#content h2').textContent(),/CPU/);
+    await page.locator('[data-go="assessment"]').click();
+    assert.match(await page.locator('#content').textContent(),/ห้ามใช้ตัวอักษร/);
+    await page.goto(url+'d002.html#assessment');
+    assert.match(await page.locator('#content').textContent(),/ห้ามใช้ตัวอักษร/);
+    await page.goto(url+'d003.html#assessment');
+    assert.match(await page.locator('#content').textContent(),/ห้ามใช้ตัวอักษร/);
+    await page.goto(url+'d007.html#handoff');
+    for(const k of ['architecture','target','f01','ai1','ai2','comparison'])await page.locator('[id="f-h.'+k+'"]').fill('');
+    const init=page.waitForEvent('download');await page.locator('#handoff-session').click();const initFile=await init;assert.match(await readFile(await initFile.path(),'utf8'),/NOT PROVIDED/);
+    await page.locator('#handoff-validate').click();assert.match(await page.locator('#handoff-check').textContent(),/ยังขาด/);
+    assert.deepEqual(errors,[]);
+    ok('Week1 audit search, deep links, assessment warning and initial handoff '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');

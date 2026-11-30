@@ -17,6 +17,7 @@ on:
       - 'assets/**'
       - 'days/**'
       - 'tests/browser-smoke.mjs'
+      - 'tests/live-pages-smoke.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +37,17 @@ jobs:
       - run: node tests/browser-smoke.mjs
       - run: node tests/http-lab-smoke.mjs
       - run: node tests/git-lab-smoke.mjs
+  live-pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/live-pages-smoke.mjs
   windows-labs:
     runs-on: windows-2025
     timeout-minutes: 6
