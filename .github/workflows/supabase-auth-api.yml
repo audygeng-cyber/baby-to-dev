@@ -5,6 +5,8 @@ on:
       - 'account.html'
       - 'assets/account.js'
       - 'assets/cloud-learning.js'
+      - 'assets/formal-assessment.js'
+      - 'supabase/tests/assessment_fixture.sql'
       - 'assets/practice.js'
       - 'assets/cloud-config.js'
       - 'supabase/migrations/**'

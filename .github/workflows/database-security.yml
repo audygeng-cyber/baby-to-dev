@@ -33,4 +33,5 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 -c 'select version();'
           docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 < supabase/tests/auth_fixture.sql
           docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 < supabase/migrations/202611300001_btd_v2_base.sql
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 < supabase/migrations/202611300002_btd_assessment.sql
           docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 < supabase/tests/rls_isolation.sql

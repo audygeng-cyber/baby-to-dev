@@ -103,3 +103,6 @@ Open existing day → one concise concept/choice → build or improve today's ar
 W1 product scope & reproducible workspace; W2 tested program; W3 working website; W4 React/Next reader; W5 containerized DB/API/reader; W6 authorized Supabase full stack; W7 business automation; W8 cross-platform prototypes; W9 authorized native legal pipeline; W10 grounded retrieval/RAG; W11 tested/secured/recoverable release; W12 deployed or approved local capstone, actual UAT and handoff. Each existing gate retained.
 ## Status
 Roadmap now displays 84 specific artifact/check pairs; D001–007 intro shows the daily product target, no extra field or scoring. Future lesson bodies and cloud runtime not authored or deployed by this change. V2-005 formal assessment remains next. 
+
+## Verified implementation
+ac20c914a9cc520d663b43e290231e7370feb4dd run 46362175896: 52 groups passed (42 browser, 2 Windows, 3 HTTP, 3 Git, 2 live); 25 live files matched; Pages 46362175130 success. 84 daily product targets and 571 unique IDs read back. No learner acceptance.

@@ -20,3 +20,6 @@ See BTD_V2_AUTH_PILOT.md. Real Auth/Data API workflow designed, cloud disabled b
 
 ## V2-004 autosave pilot
 See BTD_V2_AUTOSAVE_PILOT.md. Account-scoped formative answers and revision-checked autosave + explicit local choice import + submission snapshot implemented; default disabled, new CI pending. No official grading or hosted deployment.
+
+## V2-005 formal assessment pilot
+See BTD_V2_ASSESSMENT_PILOT.md. Versioned private server-side marking, one attempt per version, aggregate score and same account UI; synthetic fixture only, CI pending, no G01 certification.

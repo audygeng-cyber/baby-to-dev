@@ -20,3 +20,5 @@ WebApp-first learning and real execution, Curriculum V1.2 R2. [Learn D001](https
 [AI Agent & Skills Reference Library — Reuse First](curriculum/AI_AGENT_SKILLS_REFERENCE_LIBRARY.md) — ten upstream repositories and safe selection protocol.
 
 [Daily Product-Based Learning V2.2](curriculum/DAILY_PRODUCT_LEARNING_V2_2.md) — 84 daily artifacts and verification targets, Week 1 intro and source register.
+
+[V2-005 assessment pilot](curriculum/BTD_V2_ASSESSMENT_PILOT.md) — private marking, synthetic exam only, Cloud disabled.

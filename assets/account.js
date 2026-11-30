@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id), form=$('account-form'), profile=$('account-profile'), cfg=window.BTD_CLOUD;
 let token=null,expiry=0,busy=false,timer=null;
 const learning=window.BTDCloudLearning.create((path,opts)=>{if(!token||Date.now()>=expiry)throw Error('expired');return request(path,opts,token)});
+const formal=window.BTDFormalAssessment.create((path,opts)=>{if(!token||Date.now()>=expiry)throw Error('expired');return request(path,opts,token)});
 const status=s=>{$('account-status').textContent=s};
 function safeConfig(c){
  if(!c||c.enabled!==true||typeof c.url!=='string'||typeof c.publishableKey!=='string')return false;
@@ -15,7 +16,7 @@ function safeConfig(c){
  try{return JSON.parse(atob(c.publishableKey.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch{return false}
 }
 function clear(){
- learning.close();token=null;expiry=0;clearTimeout(timer);timer=null;profile.hidden=true;form.hidden=false;$('account-password').value='';$('account-name').textContent='';$('account-role').textContent='';$('account-scope').textContent='';
+ learning.close();formal.close();token=null;expiry=0;clearTimeout(timer);timer=null;profile.hidden=true;form.hidden=false;$('account-password').value='';$('account-name').textContent='';$('account-role').textContent='';$('account-scope').textContent='';
 }
 function lock(v){busy=v;$('account-login').disabled=v;$('account-recheck').disabled=v;$('account-logout').disabled=v}
 async function request(path,opts={},bearer=null){
@@ -38,7 +39,7 @@ async function getProfile(){
  $('account-name').textContent=String(who.display_name);
  $('account-role').textContent='บทบาท: '+({learner:'ผู้เรียน',reviewer:'ผู้ตรวจ',admin:'ผู้ดูแล'})[who.role];
  $('account-scope').textContent=who.role==='learner'?'บัญชีผู้เรียนได้รับอนุญาต — เปิดคำตอบของฉันด้านล่าง':who.role==='reviewer'?'บัญชีผู้ตรวจได้รับอนุญาต — คิวงานและคะแนนจะเพิ่มใน V2-006':'บัญชีผู้ดูแล — ยังไม่มีเมนูจัดการสิทธิ์ผ่าน Browser';
- profile.hidden=false;form.hidden=true;status('ยืนยันตัวตนและอ่านบทบาทจากฐานข้อมูลแล้ว');arm();if(who.role==='learner')learning.open(who.id);else learning.close();
+ profile.hidden=false;form.hidden=true;status('ยืนยันตัวตนและอ่านบทบาทจากฐานข้อมูลแล้ว');arm();if(who.role==='learner'){learning.open(who.id);formal.open(who.id)}else{learning.close();formal.close()}
 }
 async function logoutRemote(t){if(t)await request('/auth/v1/logout?scope=local',{method:'POST'},t)}
 if(!safeConfig(cfg)){form.hidden=true;profile.hidden=true;status('Cloud ยังไม่เปิดใช้งาน — เรียนแบบ Browser เดิมได้ ไม่ต้องกรอกข้อมูลบัญชี');return}
@@ -60,7 +61,7 @@ form.addEventListener('submit',async e=>{
   status('เข้าสู่ระบบไม่ได้ หรือยังไม่ได้รับสิทธิ์ กรุณาตรวจบัญชี/ติดต่อผู้ดูแล'+(revokeOk?'':' · ไม่สามารถยืนยันการออกจาก session ฝั่ง server'));
  }finally{lock(false)}
 });
-$('account-recheck').onclick=async()=>{if(busy||learning.isBusy())return;lock(true);try{await getProfile()}catch{const t=token;clear();try{await logoutRemote(t)}catch{}status('ยืนยันสิทธิ์ล่าสุดไม่ได้ กรุณาเข้าสู่ระบบใหม่')}finally{lock(false)}};
-$('account-logout').onclick=async()=>{if(busy||learning.isBusy())return;if(learning.hasUnsaved()&&!confirm('มีคำตอบที่ยังไม่บันทึก ออกจากระบบและทิ้งคำตอบบนหน้านี้หรือไม่?'))return;lock(true);const t=token;clear();try{await logoutRemote(t);status('ออกจากระบบในหน้านี้แล้ว')}catch{status('ออกจากระบบในหน้านี้แล้ว แต่ยืนยันการออกจาก session ฝั่ง server ไม่ได้')}finally{lock(false)}};
-window.addEventListener('beforeunload',e=>{if(learning.hasUnsaved()){e.preventDefault();e.returnValue=''}});window.addEventListener('pagehide',()=>{learning.close();clearTimeout(timer);token=null;expiry=0;profile.hidden=true});
+$('account-recheck').onclick=async()=>{if(busy||learning.isBusy()||formal.isBusy())return;lock(true);try{await getProfile()}catch{const t=token;clear();try{await logoutRemote(t)}catch{}status('ยืนยันสิทธิ์ล่าสุดไม่ได้ กรุณาเข้าสู่ระบบใหม่')}finally{lock(false)}};
+$('account-logout').onclick=async()=>{if(busy||learning.isBusy()||formal.isBusy())return;if((learning.hasUnsaved()||formal.hasUnsaved())&&!confirm('มีคำตอบที่ยังไม่บันทึก ออกจากระบบและทิ้งคำตอบบนหน้านี้หรือไม่?'))return;lock(true);const t=token;clear();try{await logoutRemote(t);status('ออกจากระบบในหน้านี้แล้ว')}catch{status('ออกจากระบบในหน้านี้แล้ว แต่ยืนยันการออกจาก session ฝั่ง server ไม่ได้')}finally{lock(false)}};
+window.addEventListener('beforeunload',e=>{if((learning.hasUnsaved()||formal.hasUnsaved())){e.preventDefault();e.returnValue=''}});window.addEventListener('pagehide',()=>{learning.close();formal.close();clearTimeout(timer);token=null;expiry=0;profile.hidden=true});
 })();

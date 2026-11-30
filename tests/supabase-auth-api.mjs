@@ -37,8 +37,22 @@ const fake=await rpc(ta,'btd_review',{p_submission_id:sub.data,p_request_id:rand
 const reviewed=await rpc(tr,'btd_review',{p_submission_id:sub.data,p_request_id:randomUUID(),p_score:85,p_decision:'reviewed',p_feedback:'fixture feedback'});assert(reviewed.ok);const visible=await read(ta,'btd_reviews','select=score');assert(visible.ok);assert.deepEqual(visible.data,[{score:85}]);ok('12 assigned reviewer score visible to learner');
 const escalation=await call('/rest/v1/btd_profiles?id=eq.'+A,{token:ta,method:'PATCH',body:{role:'reviewer'}});assert(!escalation.ok);ok('13 direct role escalation denied');
 const keys=await call('/rest/v1/question_keys?select=*',{token:ta});assert(!keys.ok);ok('14 private key table not exposed through public API');
+// Synthetic assessment seed is deliberately separate from production migration.
+db(await readFile('supabase/tests/assessment_fixture.sql','utf8'));
+const cat=await rpc(ta,'btd_assessment_catalog',{});assert(cat.ok);assert.equal(cat.data.length,1);assert.equal(cat.data[0].assessment_id,'FIXTURE-COLORS');ok('29 only open assessment listed');
+const exam=await rpc(ta,'btd_get_assessment',{p_assessment_id:'FIXTURE-COLORS',p_version:1});assert(exam.ok);assert.equal(exam.data.questions.length,2);for(const q of exam.data.questions){assert.deepEqual(Object.keys(q).sort(),['id','options','prompt','type']);for(const o of q.options)assert.deepEqual(Object.keys(o).sort(),['id','text'])}ok('30 sanitized questions no key fields');
+const badRole=await rpc(tr,'btd_get_assessment',{p_assessment_id:'FIXTURE-COLORS',p_version:1});assert(!badRole.ok);const anonCat=await rpc(undefined,'btd_assessment_catalog',{});assert(!anonCat.ok);ok('31 reviewer and anonymous cannot take assessment');
+const grade=(t,body)=>rpc(t,'btd_grade_assessment',body);
+const body={p_assessment_id:'FIXTURE-COLORS',p_version:1,p_request_id:randomUUID(),p_answers:{q1:['x'],q2:['a','c']}};
+for(const invalid of [{q1:['x']},{q1:['x'],q2:['a','a']},{q1:['x'],q2:['invalid']},{q1:['x','y'],q2:['a','c']},{q1:['x'],q2:['a','c'],extra:[]}]){const x=await grade(ta,{...body,p_answers:invalid});assert(!x.ok);assert.equal(x.data.code,'22023')}
+assert.deepEqual((await read(ta,'btd_assessment_attempts','select=id')).data,[]);ok('32 missing duplicate unknown and invalid answers rejected without attempt');
+const partial=await grade(tb,{...body,p_request_id:randomUUID(),p_answers:{q1:['y'],q2:['c','a']}});assert(partial.ok);assert.equal(partial.data.correct_count,1);assert.equal(partial.data.question_count,2);ok('33 exact-set multi scoring independent of option order');
+const retryB={...body,p_request_id:randomUUID(),p_answers:{q1:['x'],q2:['a','b','c']}};
+const repeat=await grade(tb,retryB);assert(!repeat.ok);assert.equal(repeat.data.code,'55000');ok('34 one attempt per published version');
+const cannotScore=await call('/rest/v1/btd_assessment_attempts?id=eq.'+partial.data.id,{token:tb,method:'PATCH',body:{correct_count:2}});assert(!cannotScore.ok);assert.deepEqual((await read(ta,'btd_assessment_attempts','select=id')).data,[]);assert.deepEqual((await read(tr,'btd_assessment_attempts','select=id')).data,[]);ok('35 score immutable and unassigned attempt hidden');
+const closed=await grade(ta,{...body,p_assessment_id:'FIXTURE-CLOSED'});assert(!closed.ok);ok('36 closed assessment denied');
 // Use the actual account page; only substitute runtime config for this isolated server.
-const allowed={'/account.html':'account.html','/assets/account.js':'assets/account.js','/assets/practice.js':'assets/practice.js','/assets/cloud-learning.js':'assets/cloud-learning.js','/assets/account.css':'assets/account.css','/assets/day.css':'assets/day.css'};
+const allowed={'/account.html':'account.html','/assets/account.js':'assets/account.js','/assets/formal-assessment.js':'assets/formal-assessment.js','/assets/practice.js':'assets/practice.js','/assets/cloud-learning.js':'assets/cloud-learning.js','/assets/account.css':'assets/account.css','/assets/day.css':'assets/day.css'};
 const server=createServer(async(req,res)=>{const path=new URL(req.url,'http://localhost').pathname;try{
  if(path==='/assets/cloud-config.js'){res.writeHead(200,{'Content-Type':'application/javascript; charset=utf-8'});res.end('window.BTD_CLOUD=Object.freeze('+JSON.stringify({enabled:true,url,publishableKey:anon})+');');return}
  const f=allowed[path];if(!f){res.writeHead(404);res.end();return}
@@ -85,6 +99,22 @@ const browser=await chromium.launch();try{
  const sent=await read(ta,'btd_submissions','select=payload,draft_revision&day=eq.2');assert.equal(sent.data.length,1);assert.equal(Object.keys(sent.data[0].payload.answers).length,7);assert(await page.locator('#cloud-submit').isDisabled());ok('26 submit complete formative snapshot, no official grade');
  assert.deepEqual((await read(tb,'btd_lesson_progress','select=day&day=eq.2')).data,[]);assert.deepEqual((await read(tb,'btd_submissions','select=id&day=eq.2')).data,[]);ok('27 another learner cannot read saved answers or submission');
  await page.locator('#account-logout').click();await page.waitForFunction(()=>document.getElementById('account-status').textContent.includes('ออกจากระบบ'));assert(await page.locator('#cloud-learning').isHidden());assert.equal(await page.locator('#cloud-questions').count(),1);assert.equal(await page.locator('.cloud-question').count(),0);assert.equal(await page.locator('#cloud-note').inputValue(),'');ok('28 logout clears private cloud workspace');
+ // Signed browser submission and server-side score; no public key.
+ await signIn(0);await page.waitForFunction(()=>document.getElementById('formal-status').textContent.includes('เลือกแบบประเมิน'));
+ await page.locator('#formal-select').selectOption('0');await page.locator('#formal-load').click();await page.waitForFunction(()=>document.querySelectorAll('[data-formal]').length===2);
+ assert(await page.locator('#formal-submit').isDisabled());await page.locator('[data-formal="q1"] input[value="x"]').check();
+ await page.locator('[data-formal="q2"] input[value="a"]').check();await page.locator('[data-formal="q2"] input[value="c"]').check();
+ page.once('dialog',d=>d.accept());await page.locator('#formal-submit').click();await page.waitForFunction(()=>document.getElementById('formal-status').textContent.includes('บันทึกคะแนนแล้ว 2/2'));
+ const result=await read(ta,'btd_assessment_attempts','select=id,request_id,answers,correct_count,question_count&assessment_id=eq.FIXTURE-COLORS');assert(result.ok);assert.equal(result.data.length,1);const stored=result.data[0];assert.equal(stored.correct_count,2);assert.match(await page.locator('#formal-history').textContent(),/2\/2/);ok('37 signed browser formal submit and persisted score');
+ const replay=await grade(ta,{...body,p_request_id:stored.request_id,p_answers:stored.answers});assert(replay.ok);assert.equal(replay.data.id,stored.id);
+ const changed=await grade(ta,{...body,p_request_id:stored.request_id,p_answers:{q1:['y'],q2:['a','c']}});assert(!changed.ok);assert.equal(changed.data.code,'22023');ok('38 exact retry idempotent changed replay denied');
+ const reviewer2=await login(2).catch(()=>null); // Auth can still issue a token to inactive profile; RLS must deny it.
+ if(reviewer2)assert.deepEqual((await read(reviewer2,'btd_assessment_attempts','select=id')).data,[]);
+ db("update public.btd_profiles set active=true where id='"+R+"';");
+ const reviewerResults=await read(tr,'btd_assessment_attempts','select=learner_id,correct_count');assert(reviewerResults.ok);assert.deepEqual(reviewerResults.data,[{learner_id:A,correct_count:2}]);ok('39 assigned reviewer reads only A score');
+ assert.throws(()=>db("update btd_private.assessment_versions set title='changed' where assessment_id='FIXTURE-COLORS'"));db("update btd_private.assessment_versions set state='closed' where assessment_id='FIXTURE-COLORS'");assert.throws(()=>db("update btd_private.assessment_versions set state='open' where assessment_id='FIXTURE-COLORS'"));ok('40 published version immutable and cannot reopen');
+ const closedReplay=await grade(ta,{...body,p_request_id:stored.request_id,p_answers:stored.answers});assert(closedReplay.ok);assert.equal(closedReplay.data.id,stored.id);ok('41 closed version preserves retry and prior grade');
+ await page.locator('#account-logout').click();await page.waitForFunction(()=>document.getElementById('account-status').textContent.includes('ออกจากระบบ'));assert(await page.locator('#formal-assessment').isHidden());assert.equal(await page.locator('#formal-history').textContent(),'');ok('42 logout clears assessment data');
  await ctx2.close();assert.deepEqual(errors,[]);
  await context.close();
 }finally{await browser.close();await new Promise(r=>server.close(r))}
