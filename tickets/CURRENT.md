@@ -1,3 +1,16 @@
+# BTD-R4-03C — browser/live verified; learner acceptance pending (2026-11-30)
+
+## Latest verified result — supersedes earlier access blockers below
+Source commit a7d3936e7eb5b8d8a5ef2c519752b617dfc530a6. Direct Actions API confirms push run 46425389137 SUCCESS and Pages deployment 46425388087 SUCCESS.
+- Chromium job 141870893096: V3_SINGLE_LOCAL_PASS viewport=390/1280; R4_LEARNER_FLOW_PASS viewport=390 and 1280.
+- Live job 141870893433: V3_SINGLE_LIVE_PASS viewport=390/1280; R4_LIVE_BYTES_MATCH=1; R4_LEARNER_FLOW_PASS viewport=390 and 1280.
+- Pages build/report/deploy jobs 141870896515/141871094636/141871094738 all SUCCESS.
+- Readback on main 56cd0d6c88736a485ecf0145c7bcded4781abf8d: R4 HTML blob 12afdf37a78d95a8ed7b6f624642280678cbe60e and test blob e448087e16cb180be54c557efbf8d5c452c06d2e match pinned source. Prior local component checks need not be repeated.
+- Test covers seven lessons, quiz feedback, CSV import/export/download, invalid data rejection, summary, backup and restore, viewport overflow and page errors with synthetic fixtures. Live byte match was observed by CI, not a new live fetch in this session.
+- Evidence: https://github.com/audygeng-cyber/baby-to-dev/actions/runs/46425389137 and https://github.com/audygeng-cyber/baby-to-dev/actions/runs/46425388087
+- Next: actual owner/learner review of seven-lesson pilot https://audygeng-cyber.github.io/baby-to-dev/r4-pilot/ and verify required genuine screenshots/Thai videos before full acceptance. Real external AI/PC-created artifact, learner understanding, physical devices and G01 remain unverified. No R4-04, no expansion, no app edits, no paid service or Thai Legal changes. Documentation-only update.
+
+## Historical verification notes
 # BTD-R4-03C — active verification (2026-11-30)
 R4 pilot rewrite, seven existing units only. Source commit a7d3936e7eb5b8d8a5ef2c519752b617dfc530a6; HTML blob 12afdf37a78d95a8ed7b6f624642280678cbe60e. See r4-pilot/R4_03C_LEARNING_REWRITE.md.
 
