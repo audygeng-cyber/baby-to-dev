@@ -1,0 +1,1000 @@
+{
+  "schema": "BTD-V3-DRAFT-1",
+  "status": "proposed",
+  "baseline": "8033f825b988c0c62a453ce9c3ff66411cb2110c",
+  "levels": [
+    {
+      "id": 1,
+      "title": "Digital foundations"
+    },
+    {
+      "id": 2,
+      "title": "First WebApp"
+    },
+    {
+      "id": 3,
+      "title": "Programming comprehension"
+    },
+    {
+      "id": 4,
+      "title": "Frontend engineering"
+    },
+    {
+      "id": 5,
+      "title": "Backend and database"
+    },
+    {
+      "id": 6,
+      "title": "Business application"
+    },
+    {
+      "id": 7,
+      "title": "Data engineering"
+    },
+    {
+      "id": 8,
+      "title": "AI application"
+    },
+    {
+      "id": 9,
+      "title": "Large-system reliability"
+    },
+    {
+      "id": 10,
+      "title": "Independent engineering"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "F01",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [],
+      "skill": "อธิบายปัญหาและผู้ใช้",
+      "artifact": "สร้าง product brief ใน README แบบสั้น",
+      "check": "ระบุผู้ใช้ ปัญหา ผลลัพธ์ และสิ่งที่ยังไม่รู้ โดยไม่แต่งข้อมูล"
+    },
+    {
+      "id": "F02",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F01"
+      ],
+      "skill": "ใช้ไฟล์และโฟลเดอร์",
+      "artifact": "สร้าง workspace แยกและไฟล์จริงบนอุปกรณ์",
+      "check": "เปิด อ่าน เปลี่ยนชื่อสำเนา ระบุ path และกู้ไฟล์ทดลองได้"
+    },
+    {
+      "id": "F03",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F02"
+      ],
+      "skill": "เข้าใจเครื่องและ runtime",
+      "artifact": "ตรวจ OS, CPU, RAM, storage, process และ runtime ที่มี",
+      "check": "แยกไฟล์โปรแกรมกับ process; แสดงผลตรวจจริง ไม่สมมติ version"
+    },
+    {
+      "id": "F04",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F02"
+      ],
+      "skill": "จัดการความปลอดภัยขั้นต้น",
+      "artifact": "สร้าง .gitignore และข้อมูลทดลองที่ไม่มี secret",
+      "check": "ตรวจรายการไฟล์ก่อนแชร์; แยก public/private และสิทธิ์คำสั่ง"
+    },
+    {
+      "id": "F05",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F01",
+        "F02"
+      ],
+      "skill": "สื่อสารกับ AI แบบมีขอบเขต",
+      "artifact": "สร้าง task brief พร้อมสิ่งที่ไม่ให้แก้และเกณฑ์รับงาน",
+      "check": "ให้ AI เสนอแผนก่อน build; ผู้เรียนปฏิเสธคำสั่งเสี่ยงพร้อมเหตุผล"
+    },
+    {
+      "id": "F06",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F02",
+        "F04"
+      ],
+      "skill": "ใช้งาน Git ขั้นแรก",
+      "artifact": "สร้าง repo เรียนรู้และ commit README/ไฟล์ทดลอง",
+      "check": "อ่าน status/diff/SHA; กู้ไฟล์ทดลองจาก revision; ไม่แตะ production"
+    },
+    {
+      "id": "P01",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "F01",
+        "F02",
+        "F05"
+      ],
+      "skill": "เปิดหน้าเว็บแรก",
+      "artifact": "สร้าง HTML ที่แสดงโจทย์ของตน",
+      "check": "เปิด browser จริง แก้ข้อความแล้วเห็นผล; ระบุไฟล์ที่เปลี่ยน"
+    },
+    {
+      "id": "P02",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P01"
+      ],
+      "skill": "จัดหน้าจอและอ่านโครงสร้าง",
+      "artifact": "แก้ CSS และ HTML semantic",
+      "check": "ตรวจบนมือถือและ keyboard; แยก style จากเนื้อหา"
+    },
+    {
+      "id": "P03",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P01"
+      ],
+      "skill": "เข้าใจ input/output",
+      "artifact": "สร้างฟอร์มและปุ่ม JS เบื้องต้น",
+      "check": "ทำนายค่าและทดลองแก้ข้อความ/ตัวเลข; อธิบาย event"
+    },
+    {
+      "id": "P04",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P02",
+        "P03"
+      ],
+      "skill": "สร้าง interactive utility",
+      "artifact": "เครื่องคำนวณหรือรายการค้นหาขนาดเล็ก",
+      "check": "ทดสอบ normal/empty/invalid; ระบุจุดที่ยังไม่มี validation"
+    },
+    {
+      "id": "P05",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "F06",
+        "P04"
+      ],
+      "skill": "ส่งมอบเว็บรุ่นแรก",
+      "artifact": "commit และเปิด local preview หรือ static URL ที่ได้รับอนุญาต",
+      "check": "readback SHA และผลบนอุปกรณ์; ไม่อ้าง deploy หากยังไม่ทำ"
+    },
+    {
+      "id": "P06",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P04",
+        "F05"
+      ],
+      "skill": "กำหนด requirement และ MVP",
+      "artifact": "แก้ README ด้วย user story และ acceptance ตัวอย่าง",
+      "check": "เลือกฟีเจอร์เดียวและ non-goals; ผู้ใช้ทดลองตามเกณฑ์ได้"
+    },
+    {
+      "id": "P07",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P05",
+        "P06"
+      ],
+      "skill": "บันทึก state และส่งต่องาน",
+      "artifact": "CONTEXT/AGENTS/SESSION_STATE เท่าที่จำเป็นใน repo เดิม",
+      "check": "AI ต่างตัวรับโจทย์จาก commit จริง; ระบุ unknown และไม่เริ่มใหม่"
+    },
+    {
+      "id": "C01",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "P03"
+      ],
+      "skill": "เข้าใจค่าข้อมูลและนิพจน์",
+      "artifact": "แก้สูตร ตัวแปร ชนิดข้อมูล ใน utility เดิม",
+      "check": "ทำนาย 3 input รวม edge case แล้วเทียบผลจริง"
+    },
+    {
+      "id": "C02",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C01"
+      ],
+      "skill": "เงื่อนไขและ validation",
+      "artifact": "ตัวตรวจข้อมูลที่ผิดรูปแบบ",
+      "check": "เคสถูก/ผิด/ว่าง; บอกเหตุผลแต่ละ branch"
+    },
+    {
+      "id": "C03",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C02"
+      ],
+      "skill": "arrays objects loops",
+      "artifact": "รายการสินค้า/เอกสารที่กรองได้",
+      "check": "trace ลูปและจำนวนผล; empty/multiple match"
+    },
+    {
+      "id": "C04",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C03"
+      ],
+      "skill": "functions modules",
+      "artifact": "แยก logic ออกจาก UI และเรียกซ้ำ",
+      "check": "เปลี่ยนฟังก์ชันเดียวโดยผลที่ไม่เกี่ยวข้องไม่เปลี่ยน"
+    },
+    {
+      "id": "C05",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C04",
+        "F06"
+      ],
+      "skill": "debugging และ unit test",
+      "artifact": "bug fix พร้อม failing test ก่อนและ pass หลัง",
+      "check": "อ่าน stack/console, ทำซ้ำ bug ใหม่และทดสอบ regression"
+    },
+    {
+      "id": "C06",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C03",
+        "F03"
+      ],
+      "skill": "Python และ JSON/file IO",
+      "artifact": "script อ่าน JSON ไทยและสร้างผลลัพธ์แยก",
+      "check": "จัดการไฟล์หาย/JSON ผิด; ต้นฉบับไม่ถูกเขียนทับ"
+    },
+    {
+      "id": "W01",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "P02",
+        "C02"
+      ],
+      "skill": "DOM และ event/form",
+      "artifact": "ฟอร์มค้นหาและแสดงผลแบบ dynamic",
+      "check": "trace input→event→DOM; ไม่ submit ซ้ำ"
+    },
+    {
+      "id": "W02",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "P01",
+        "F03"
+      ],
+      "skill": "HTTP URL status JSON",
+      "artifact": "local HTTP lab และอ่าน Network จริง",
+      "check": "แยก 200/404/500/connection failure; trace request/response"
+    },
+    {
+      "id": "W03",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "W01",
+        "W02",
+        "C04"
+      ],
+      "skill": "Fetch และ asynchronous UI",
+      "artifact": "เว็บอ่าน JSON ผ่าน endpoint ที่อนุญาต",
+      "check": "loading/empty/error/success; ตรวจ response และ stale result"
+    },
+    {
+      "id": "W04",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "P02",
+        "W01"
+      ],
+      "skill": "design system accessibility",
+      "artifact": "ปรับ component สี spacing focus และ reduced motion",
+      "check": "ทดสอบ mobile/keyboard; ตรวจ contrast; ไม่บังคับ animation"
+    },
+    {
+      "id": "W05",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "C04"
+      ],
+      "skill": "TypeScript",
+      "artifact": "สร้าง type ข้อมูลและ boundary validation",
+      "check": "typecheck จับ type mismatch; ไม่ถือ type เป็น runtime validation"
+    },
+    {
+      "id": "W06",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "W03",
+        "W05"
+      ],
+      "skill": "React components/state",
+      "artifact": "SearchBar/ResultCard/Reader และ state",
+      "check": "อธิบาย props/state/event; ทดสอบเปลี่ยน query และ no result"
+    },
+    {
+      "id": "W07",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "W06",
+        "W04"
+      ],
+      "skill": "routing และ Next.js",
+      "artifact": "search/detail URL พร้อม 404",
+      "check": "เปิด direct URL/reload; เปรียบเทียบ client/server rendering ตามที่ใช้จริง"
+    },
+    {
+      "id": "B01",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "W02",
+        "C04"
+      ],
+      "skill": "Backend runtime และ API contract",
+      "artifact": "Node endpoint แบบอ่านอย่างเดียว",
+      "check": "เรียกจริงด้วย browser/API client; status/schema ตรง contract"
+    },
+    {
+      "id": "B02",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B01",
+        "C02"
+      ],
+      "skill": "server validation และ error",
+      "artifact": "API รับ input และตอบ error ที่ปลอดภัย",
+      "check": "reject invalid payload; ไม่เปิด stack/secret; อ่าน log"
+    },
+    {
+      "id": "B03",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "C03"
+      ],
+      "skill": "ERD และ relational design",
+      "artifact": "schema ลูกค้า/เอกสารและความสัมพันธ์",
+      "check": "อธิบาย PK/FK/unique; ปฏิเสธ orphan และ duplicate"
+    },
+    {
+      "id": "B04",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B03"
+      ],
+      "skill": "SQL CRUD JOIN index",
+      "artifact": "รัน SQL ใน local PostgreSQL sandbox",
+      "check": "อ่านกลับ rows; เทียบ JOIN; ดู query plan เบื้องต้น"
+    },
+    {
+      "id": "B05",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B04",
+        "F06"
+      ],
+      "skill": "migration และ transaction",
+      "artifact": "versioned migration จาก schema v1 เป็น v2",
+      "check": "สำรองก่อน ทดสอบ fresh/upgrade, rollback/recovery; ไม่เดา DDL"
+    },
+    {
+      "id": "B06",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "F03",
+        "B01"
+      ],
+      "skill": "Docker image/container/network/volume",
+      "artifact": "รัน API container และ local DB",
+      "check": "ตรวจ process/port/volume; restart แล้วอ่านข้อมูลกลับ"
+    },
+    {
+      "id": "B07",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B06",
+        "B05"
+      ],
+      "skill": "Docker Compose",
+      "artifact": "รัน app+db ด้วย compose config",
+      "check": "health/readiness, restart persistence, logs; ไม่ลบ volume จริง"
+    },
+    {
+      "id": "B08",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B02",
+        "B04",
+        "W03",
+        "B07"
+      ],
+      "skill": "full-stack vertical slice",
+      "artifact": "UI→API→DB→UI พร้อม readback",
+      "check": "ข้อมูลเข้า DB จริง; negative test; อธิบาย boundary ทั้งสาม"
+    },
+    {
+      "id": "S01",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "B08",
+        "F04"
+      ],
+      "skill": "Supabase local/hosted boundaries",
+      "artifact": "เลือก local stack หรือ project ที่ได้รับอนุญาต",
+      "check": "ระบุ target, key type, schema และค่าใช้จ่ายก่อนใช้"
+    },
+    {
+      "id": "S02",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S01",
+        "B02"
+      ],
+      "skill": "authentication/session",
+      "artifact": "login/logout ผ่านระบบ auth ที่อนุญาต",
+      "check": "ทดสอบ valid/invalid/expired; ไม่เก็บรหัสผ่าน plaintext"
+    },
+    {
+      "id": "S03",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S02",
+        "B03"
+      ],
+      "skill": "authorization/RLS",
+      "artifact": "user A/B และ reviewer role sandbox",
+      "check": "A อ่านของ B ไม่ได้; client แก้ role ไม่ได้; logout/revoke"
+    },
+    {
+      "id": "S04",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S03",
+        "B05"
+      ],
+      "skill": "business rules และ CRUD",
+      "artifact": "ระบบสินค้า/ลูกค้า/ใบเสนอราคา",
+      "check": "ทดสอบราคาคลาดเคลื่อนและสิทธิ์; server authoritative"
+    },
+    {
+      "id": "S05",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S04",
+        "B05"
+      ],
+      "skill": "credit ledger และ idempotency",
+      "artifact": "ธุรกรรมเครดิตจำลอง พร้อม request ID และ ledger",
+      "check": "ส่งซ้ำ/concurrent/failed request; ไม่หักซ้ำ; ledger reconcile"
+    },
+    {
+      "id": "S06",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S03",
+        "B07"
+      ],
+      "skill": "file storage และ secrets",
+      "artifact": "private attachment flow ด้วยข้อมูลสมมติ",
+      "check": "สิทธิ์ file path และ key exposure test; จำกัดขนาด"
+    },
+    {
+      "id": "S07",
+      "level": 6,
+      "kind": "OPTION",
+      "pre": [
+        "S04"
+      ],
+      "skill": "GAS/Workspace automation",
+      "artifact": "form→sheet→quote workflow ด้วย test account",
+      "check": "ตรวจ duplicate/permission/quota/trigger; ไม่ส่งเมลจริงโดยพลการ"
+    },
+    {
+      "id": "S08",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S03",
+        "S05",
+        "S06",
+        "W07"
+      ],
+      "skill": "business WebApp acceptance",
+      "artifact": "multi-user full-stack slice",
+      "check": "UAT บัญชี A/B, data readback, error และ transaction integrity"
+    },
+    {
+      "id": "D01",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "W02",
+        "F04"
+      ],
+      "skill": "source investigation และสิทธิ์",
+      "artifact": "source map ของแหล่งที่อนุญาต",
+      "check": "แยก observed/inferred/unknown; stop เมื่อสิทธิ์ไม่ชัด"
+    },
+    {
+      "id": "D02",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D01",
+        "C06",
+        "W03"
+      ],
+      "skill": "HTML DOM JSON extraction",
+      "artifact": "extractor สำหรับ fixture หรือ source ที่อนุญาต",
+      "check": "raw hash, exact readback; ไม่เดา hidden API"
+    },
+    {
+      "id": "D03",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D02"
+      ],
+      "skill": "native OCS adapter",
+      "artifact": "ดึงเอกสาร native ที่ได้รับอนุญาตหนึ่งรายการ",
+      "check": "เทียบ section/version/footnote และ source bytes; ไม่ใช้ PDF/OCR"
+    },
+    {
+      "id": "D04",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D02"
+      ],
+      "skill": "native Deka adapter",
+      "artifact": "ดึงข้อความฎีกาที่อนุญาตหนึ่งรายการ",
+      "check": "เทียบข้อความและ metadata; ตัด private data จากหลักฐาน"
+    },
+    {
+      "id": "D05",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D02",
+        "B05"
+      ],
+      "skill": "ETL validation และ recovery",
+      "artifact": "parser, quarantine และ reversible import",
+      "check": "แยก raw/derived; idempotent import; rollback/resume; coverage"
+    },
+    {
+      "id": "D06",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D05",
+        "C06"
+      ],
+      "skill": "Unicode และ Thai NLP",
+      "artifact": "ชุดทดสอบการตัดคำ/พจนานุกรมไทย",
+      "check": "ข้อความต้นฉบับไม่เปลี่ยน; เปรียบเทียบ gold cases"
+    },
+    {
+      "id": "D07",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D06",
+        "B04"
+      ],
+      "skill": "exact/keyword search",
+      "artifact": "ค้นเลขมาตรา/เลขฎีกาและคำสำคัญ",
+      "check": "พบเลขตรง/ไม่พบ/คำซ้ำ; เทียบ source identity"
+    },
+    {
+      "id": "D08",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D05",
+        "D07",
+        "S03"
+      ],
+      "skill": "data platform acceptance",
+      "artifact": "source→raw→parser→DB→search→reader",
+      "check": "ตรวจ provenance ทุกผล; OCS/Deka จริงต้องผ่าน D03/D04 ตาม scope; blocked แยก"
+    },
+    {
+      "id": "A01",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "W03",
+        "F05"
+      ],
+      "skill": "LLM context/token/uncertainty",
+      "artifact": "ทดสอบคำตอบกับข้อมูลสมมติและ schema",
+      "check": "แยก deterministic กับ probabilistic; ไม่เชื่อคำตอบ AI เป็นหลักฐาน"
+    },
+    {
+      "id": "A02",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "D07",
+        "A01"
+      ],
+      "skill": "embedding/model selection",
+      "artifact": "สร้าง vector sample และ model card decision",
+      "check": "เทียบ dimension/locale/license/cost; baseline lexical"
+    },
+    {
+      "id": "A03",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A02",
+        "B04"
+      ],
+      "skill": "hybrid retrieval/rerank",
+      "artifact": "ค้นด้วย keyword+vector ใน local dataset",
+      "check": "เปรียบเทียบ fixed query set; source/version ตรวจได้"
+    },
+    {
+      "id": "A04",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A03",
+        "D08"
+      ],
+      "skill": "RAG และ citation",
+      "artifact": "grounded answer interface",
+      "check": "มีหลักฐานหรือ abstain; แยก retrieval miss กับ hallucination"
+    },
+    {
+      "id": "A05",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A04",
+        "C05"
+      ],
+      "skill": "AI evaluation",
+      "artifact": "ชุด eval แยก dev/holdout และ error taxonomy",
+      "check": "วัด retrieval/answer/safety/cost; rerun baseline; human check"
+    },
+    {
+      "id": "A06",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A01",
+        "B02",
+        "S03"
+      ],
+      "skill": "tool calling และ bounded workflow",
+      "artifact": "tool contract + allowlist + retry/stop",
+      "check": "ทดสอบ malformed output, timeout, denied action; no secret leak"
+    },
+    {
+      "id": "A07",
+      "level": 8,
+      "kind": "OPTION",
+      "pre": [
+        "A04",
+        "A06"
+      ],
+      "skill": "low-code AI Workflow",
+      "artifact": "เทียบ Dify/visual workflow กับ code บนข้อมูลทดลอง",
+      "check": "ตรวจ license และ model cost; เปรียบเทียบผลเดียวกัน; ไม่แทน core"
+    },
+    {
+      "id": "A08",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A05",
+        "A06",
+        "S05"
+      ],
+      "skill": "AI product integration",
+      "artifact": "AI answer pipeline พร้อม request correlation และ simulated credit",
+      "check": "คำขอเดียวไม่หักซ้ำ; citation/abstain; trace จาก UI ถึง model"
+    },
+    {
+      "id": "R01",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "B08",
+        "C05"
+      ],
+      "skill": "architecture/dependency/refactoring",
+      "artifact": "as-built diagram + smallest safe patch",
+      "check": "trace module boundary; behavior regression ก่อน/หลัง"
+    },
+    {
+      "id": "R02",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "S08",
+        "R01"
+      ],
+      "skill": "logging/observability",
+      "artifact": "request ID trace + structured logs",
+      "check": "ทำซ้ำ bug และตามรอยถึงต้นเหตุ; redaction"
+    },
+    {
+      "id": "R03",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R02",
+        "S05"
+      ],
+      "skill": "queues/concurrency/cache",
+      "artifact": "background job ที่ retry อย่างจำกัด",
+      "check": "duplicate/timeout/restart; no double effect; cache invalidation"
+    },
+    {
+      "id": "R04",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "C05",
+        "S08"
+      ],
+      "skill": "integration/E2E/CI",
+      "artifact": "GitHub Actions และ Playwright flow",
+      "check": "CI fail ตาม bug ที่ตั้งใจ; fix and rerun; negative cases"
+    },
+    {
+      "id": "R05",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R04",
+        "S03",
+        "F04"
+      ],
+      "skill": "threat modeling/supply chain",
+      "artifact": "permission review และ security fix",
+      "check": "A/B isolation, injection fixture, secret review; no unauthorized scan"
+    },
+    {
+      "id": "R06",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R02",
+        "R04"
+      ],
+      "skill": "performance/load/cost",
+      "artifact": "profiling และ benchmark ก่อน/หลัง",
+      "check": "ใช้ workload เดิม; report p50/p95, error, cost observed/unknown"
+    },
+    {
+      "id": "R07",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "B07",
+        "B05",
+        "R04"
+      ],
+      "skill": "backup/restore/release",
+      "artifact": "กู้ repo และ DB ใน sandbox; staging release",
+      "check": "hash/readback และ rollback; ไม่ถือ backup file เป็น restore"
+    },
+    {
+      "id": "R08",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "skill": "production-oriented acceptance",
+      "artifact": "release candidate ตาม SLO/permission/cost",
+      "check": "runbook, UAT, recovery, explicit limits; ไม่รับรอง scale ที่ไม่ทดสอบ"
+    },
+    {
+      "id": "R09",
+      "level": 9,
+      "kind": "OPTION",
+      "pre": [
+        "R08"
+      ],
+      "skill": "Kubernetes/operators/agent infrastructure",
+      "artifact": "local cluster experiment เฉพาะเมื่อ justified",
+      "check": "resource/restart/isolation; no cloud obligation"
+    },
+    {
+      "id": "X01",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "P07",
+        "R04",
+        "R05"
+      ],
+      "skill": "multi-AI/harness/skills/MCP",
+      "artifact": "reviewed skill หรือ manual workflow พร้อม context handoff",
+      "check": "verify provenance/permissions, stop condition, compare same task"
+    },
+    {
+      "id": "X02",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "R08",
+        "X01"
+      ],
+      "skill": "independent design and implementation",
+      "artifact": "เริ่มโจทย์ WebApp ใหม่หรือขยายระบบเดิมตาม scope",
+      "check": "ผู้เรียนเลือก architecture และอธิบาย code diff; tests and UAT"
+    },
+    {
+      "id": "X03",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "X02"
+      ],
+      "skill": "independent maintenance",
+      "artifact": "unseen bug + change request + safe rollback",
+      "check": "diagnose without AI first; evidence-driven challenge; repeat tests"
+    },
+    {
+      "id": "X04",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "X03"
+      ],
+      "skill": "human acceptance and handoff",
+      "artifact": "working release + concise portfolio + handoff",
+      "check": "independent reviewer verifies artifact, comprehension and maintenance; no self-certification"
+    },
+    {
+      "id": "X05",
+      "level": 10,
+      "kind": "OPTION",
+      "pre": [
+        "W04",
+        "P05"
+      ],
+      "skill": "digital content portfolio",
+      "artifact": "diagram/explainer/video จากผลิตภัณฑ์จริง",
+      "check": "ตรวจ factual accuracy/rights/accessibility; no new paid service"
+    },
+    {
+      "id": "X06",
+      "level": 10,
+      "kind": "OPTION",
+      "pre": [
+        "W07",
+        "S03"
+      ],
+      "skill": "PWA/native/desktop",
+      "artifact": "เลือก platform ตาม requirement แล้วรัน prototype จริง",
+      "check": "device-specific test, offline/privacy; ไม่บังคับทุก stack"
+    }
+  ],
+  "topological_order": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06"
+  ],
+  "validation": {
+    "nodes": 73,
+    "edges": 140,
+    "legacy_ids": 571,
+    "semantic_crosswalk": "pending",
+    "learner_validation": "not_run"
+  }
+}
