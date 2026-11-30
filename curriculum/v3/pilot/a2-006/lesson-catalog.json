@@ -1,0 +1,208 @@
+{
+  "schema": "BTD-A2-PILOT-1",
+  "status": "AUTHORED_DRAFT_NOT_RELEASED",
+  "revision": 1,
+  "baseline": "0a2d36df1b01d44f941827890b33d2b81c7906e5",
+  "lessons": [
+    {
+      "id": "P06.02",
+      "title": "เลือก MVP: ทำสิ่งจำเป็นก่อน",
+      "pre": [
+        "P06.01"
+      ],
+      "mode": "CONCEPTUAL",
+      "goal": "เลือกขอบเขต WebApp รุ่นแรกที่แก้ปัญหาผู้ใช้ได้โดยไม่เพิ่มงานเกินจำเป็น",
+      "terms": "MVP คือรุ่นเล็กที่สุดที่ใช้ตรวจสมมติฐานสำคัญกับผู้ใช้ได้จริง ไม่ใช่รุ่นที่ขาดความถูกต้องหรือความปลอดภัย; backlog คือรายการงาน; non-goal คือสิ่งที่ยังไม่ทำ",
+      "example": "Quote Lab รุ่นแรก: รับจำนวนและราคา ตรวจค่าผิด แสดงยอด ไม่ต้องมี login, payment, database หรือ AI หากโจทย์ไม่ต้องใช้",
+      "predict": "ถ้าตัดการตรวจค่าว่างออกเพื่อลดงาน ผู้ใช้ยังได้รับผลที่น่าเชื่อถือหรือไม่?",
+      "guided": [
+        "เปิด Product Brief และ Requirement จาก P06.01 แล้วระบุผู้ใช้และ journey ที่ต้องเสร็จในรุ่นแรก ไม่สร้างเอกสารใหม่ถ้า brief เดิมใช้ได้",
+        "เขียนตาราง Feature / ความจำเป็นต่อ journey / เหตุผล / acceptance แยก Must, Later และ Out of scope ตาม requirement จริง",
+        "เลือก vertical slice ขนาดเล็ก: กรอกข้อมูล → ตรวจค่า → แสดงยอด; ระบุว่าความถูกต้องและการตรวจค่าผิดเป็น Must ไม่ใช่งานเสริม",
+        "ระบุ dependency ที่ต้องมีจริง เช่น HTML และ browser; ยังไม่ต้องใช้ database/backend หากเป็น utility คำนวณเฉพาะเครื่อง",
+        "จัดลำดับ 3–5 งาน เช่น หน้าจอ, input, validation, calculation, test; บันทึกข้อสมมติและวิธีตรวจกับผู้ใช้ ไม่ใส่สถานะ PASS ก่อนลงมือ"
+      ],
+      "negative": "ถ้า AI เสนอ Supabase/Login ในรุ่นแรก ให้เทียบกับ journey; หากไม่มี requirement ให้ย้าย Later พร้อมเหตุผล ไม่ตัดสิ่งจำเป็นเพื่อให้ MVP เล็ก",
+      "ai": "ให้ AI ชี้ feature ที่ไม่จำเป็นหนึ่งรายการและความเสี่ยงที่อาจถูกมองข้าม ผู้เรียนตัดสินเอง",
+      "independent": "สมมติผู้ใช้ต้องการคำนวณส่วนลดเพิ่มหนึ่งเงื่อนไข จัด priority ใหม่โดยอธิบายผลต่อ acceptance และ scope ไม่อ้างว่าต้นแบบทำได้แล้ว",
+      "artifact": "ตาราง MVP และลำดับงานใน brief/README เดิม",
+      "accept": [
+        "Must ครบ journey และเกณฑ์ความถูกต้อง",
+        "มี non-goal และ dependency ที่มีเหตุผล",
+        "อธิบายการจัด priority ของโจทย์ใหม่เองได้"
+      ],
+      "source": [
+        "https://www.gov.uk/service-manual/agile-delivery/core-principles-agile",
+        "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works"
+      ],
+      "level": 2,
+      "source_checked_date": "2026-11-30",
+      "source_scope": "Official source search excerpts; learner environment not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false,
+      "original": "https://github.com/audygeng-cyber/baby-to-dev/blob/design/v3-master-research/curriculum/v3/pilot/a2-006/P06.02.md"
+    },
+    {
+      "id": "P06.03",
+      "title": "Wireframe และ Data Flow ก่อนเขียนหน้าเว็บ",
+      "pre": [
+        "P06.02",
+        "F03.06"
+      ],
+      "mode": "CONCEPTUAL + actual design artifact",
+      "goal": "สร้างแบบหน้าจอและแผนภาพการไหลของข้อมูลที่สอดคล้องกับ MVP",
+      "terms": "Wireframe คือโครงหน้าจอที่เน้นตำแหน่งและหน้าที่; data flow แสดงข้อมูลเข้า การประมวลผล และผลลัพธ์; client/server คือคนละขอบเขตการทำงาน",
+      "example": "หน้าจอ: หัวข้อ → ช่องจำนวน → ช่องราคา → ปุ่มคำนวณ → ผลลัพธ์/ข้อความผิด; browser-only MVP ยังไม่มี server/DB ของ Quote Lab; HTTP fixture F03.06 เป็นอีกระบบฝึก",
+      "predict": "ถ้า user กรอกข้อมูลผิด ผลลัพธ์เดิมควรค้างอยู่หรือเปลี่ยนเป็นข้อความให้แก้?",
+      "guided": [
+        "เปิด MVP และ Journey ที่ยืนยันแล้ว กำหนดหน้าจอหนึ่งหน้าและวาดกล่องด้วยข้อความใน brief หรือใช้เครื่องมือวาดที่มีอยู่โดยไม่ติดตั้ง",
+        "ใส่ label ของ input ทุกช่อง ระบุหน่วยสตางค์หรือบาทให้ไม่กำกวม ปุ่ม และพื้นที่ผลลัพธ์/ข้อผิดพลาด",
+        "วาด data flow: Input → Validation → Calculation → Output; วาดทางออก invalid ไป Error โดยไม่ส่งผลคำนวณเท็จ",
+        "เทียบกับ HTTP ที่สังเกตจาก F03.06: หาก browser-only ให้ระบุไม่มี HTTP request ของการคำนวณ และไม่วาด DB เป็นสิ่งที่ทำงานจริง; ถ้า F03.06 ยัง BLOCKED ให้คงสถานะ prerequisite ของบทนี้ไว้",
+        "ลองเดินตาม Wireframe ด้วยกรณี normal/invalid จาก F01.03 และแก้จุดที่ผู้ใช้ไม่รู้ว่าต้องทำอะไรต่อ; นี่เป็น walkthrough ของแบบ ไม่ใช่ผล runtime"
+      ],
+      "negative": "หากแบบมีปุ่มส่งใบเสนอราคาแต่ MVP ไม่มี delivery ให้ตัดออกหรือบันทึกเป็นอนาคต; ไม่เพิ่ม DB เพื่อให้แผนภาพดูซับซ้อน",
+      "ai": "ให้ AI ตรวจความสอดคล้องกับ journey และเสนอจุด error หนึ่งจุด โดยไม่เขียนโค้ดแทน",
+      "independent": "ปรับแบบให้ผู้ใช้เปลี่ยนจำนวนแล้วคำนวณใหม่ได้ ระบุว่าจะจัดการผลลัพธ์เดิมอย่างไรและเพิ่มกรณีตรวจรับ",
+      "artifact": "Wireframe และ data flow ใน brief/README หรือไฟล์ SVG/ภาพที่ผู้เรียนสร้างจริง",
+      "accept": [
+        "มี normal/invalid path และ label ชัด",
+        "แยกสิ่งที่มีจริงและอนาคต ไม่อ้าง backend",
+        "ปรับ wireframe ด้วยตนเองตามโจทย์ใหม่"
+      ],
+      "source": [
+        "https://www.gov.uk/service-manual/design/making-prototypes",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents"
+      ],
+      "level": 2,
+      "source_checked_date": "2026-11-30",
+      "source_scope": "Official source search excerpts; learner environment not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false,
+      "original": "https://github.com/audygeng-cyber/baby-to-dev/blob/design/v3-master-research/curriculum/v3/pilot/a2-006/P06.03.md"
+    },
+    {
+      "id": "P06.04",
+      "title": "ทวน Specification กับ AI ก่อนลงมือสร้าง",
+      "pre": [
+        "P06.03"
+      ],
+      "mode": "CONCEPTUAL + authorized AI review if available",
+      "goal": "ทำให้ข้อกำหนดไม่ขัดกันก่อนเขียน HTML และกำหนดขอบเขตงานที่ตรวจได้",
+      "terms": "Specification เป็นข้อตกลงว่าจะสร้างอะไร; ambiguity คือข้อที่ตีความได้หลายแบบ; baseline คือรุ่น/ไฟล์ก่อนแก้; acceptance คือผลที่ต้องตรวจ",
+      "example": "จำนวนสูงสุด 8 หรือ 10 ต้องเลือกตาม requirement ล่าสุด; หน่วยราคาเดียวกันทั้งหน้าจอและผลคาด; HTML บทแรกแสดงโครงสร้าง ยังไม่คำนวณ",
+      "predict": "หาก brief เขียนราคาเป็นบาทแต่ test ใช้สตางค์ ต้องแก้ก่อนเริ่มเขียนหรือหลังทดสอบ?",
+      "guided": [
+        "อ่าน brief, MVP, wireframe, acceptance และผล Git ล่าสุดที่มี ตรวจความสอดคล้องของผู้ใช้ ช่วงจำนวน หน่วยเงิน และสิ่งที่ไม่ทำ",
+        "กำหนด task แรกให้สร้าง index.html ใหม่ใน workspace ที่อนุญาตเท่านั้น; ห้ามแก้ .env หรือเพิ่ม framework/backend",
+        "เขียนผลที่คาดสำหรับ HTML แรก: เปิดหน้าได้ หัวข้อ/เนื้อหาไทยตรง brief ไม่มีปุ่มที่สื่อว่าคำนวณได้แล้ว; ระบุ expected/actual NOT_RUN",
+        "ส่งเฉพาะข้อความ synthetic/redacted ให้ AI ที่ได้รับอนุญาตตรวจความกำกวมและขอบเขต โดยสั่งไม่เขียนไฟล์หรือรันคำสั่ง; ถ้า AI ไม่พร้อม ระบุ review NOT_RUN",
+        "ตอบข้อกำกวมด้วยการตัดสินใจของผู้เรียน บันทึก spec รุ่นที่จะใช้และกรณีทดสอบ; ถ้ามี Git ให้ตรวจ diff และ commit เฉพาะไฟล์ปลอดภัยตาม F06.02"
+      ],
+      "negative": "หาก AI เพิ่ม login/payment/database โดยไม่มี requirement ให้ปฏิเสธ; ถ้ายังไม่รู้ค่าขอบเขตให้ระบุ UNKNOWN และหยุด build ส่วนที่ขึ้นกับค่านั้น",
+      "ai": "ขอ AI ทวนเฉพาะ requirement conflict และ acceptance ไม่อนุญาตให้เปลี่ยน scope เอง",
+      "independent": "หา requirement อีกหนึ่งข้อที่อาจตีความผิด แล้วแก้เป็นเงื่อนไขที่ตรวจได้พร้อมเหตุผล",
+      "artifact": "Approved learner specification ใน brief/README เดิม พร้อม expected cases และขอบเขตไฟล์",
+      "accept": [
+        "ค่าขอบเขตและหน่วยไม่ขัดกัน",
+        "ระบุไฟล์ที่แก้ได้และสิ่งที่ไม่ทำ",
+        "ผู้เรียนยืนยันการแก้ความกำกวมเอง; ไม่มีผลรันสมมติ"
+      ],
+      "source": [
+        "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+      ],
+      "level": 2,
+      "source_checked_date": "2026-11-30",
+      "source_scope": "Official source search excerpts; learner environment not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false,
+      "original": "https://github.com/audygeng-cyber/baby-to-dev/blob/design/v3-master-research/curriculum/v3/pilot/a2-006/P06.04.md"
+    },
+    {
+      "id": "P01.01",
+      "title": "สร้างหน้า HTML แรกของผู้เรียน",
+      "pre": [
+        "F01.03",
+        "F02.04",
+        "F05.03",
+        "P06.04"
+      ],
+      "mode": "EXTERNAL REAL — editor/browser; WEB RUN teaching sample",
+      "goal": "สร้าง index.html ใน workspace จริง เปิดใน browser และแก้ข้อความแล้วตรวจผล",
+      "terms": "HTML กำหนดเนื้อหาและโครงสร้าง; tag เช่น h1/p; head เก็บ metadata; title คือชื่อแท็บ; body คือเนื้อหาที่แสดง; charset UTF-8 รองรับภาษาไทย",
+      "example": "ตัวอย่าง HTML แสดงชื่อ Quote Lab และคำอธิบาย ยังไม่มี CSS, JavaScript, API หรือ DB",
+      "predict": "ถ้าแก้ h1 แล้วบันทึกและ reload จะเห็นผลที่ไหน? ถ้าแก้ title จะต่างอย่างไร?",
+      "guided": [
+        "ตรวจ CWD/ชื่อไฟล์และ spec จาก P06.04 เลือก workspace ของตน; หากมี index.html อยู่แล้ว ห้ามทับ ให้เลือกโฟลเดอร์ฝึกใหม่หรือสำเนาที่ได้รับอนุญาต",
+        "สร้าง index.html ด้วย editor ที่มี บันทึก UTF-8 และพิมพ์โครงสร้างนี้:\n<!doctype html>\n<html lang=\"th\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Quote Lab</title></head>\n<body><main><h1>Quote Lab</h1><p>เครื่องมือทดลองคำนวณราคา ยังไม่คำนวณในรุ่นนี้</p></main></body>\n</html>",
+        "เปิดไฟล์ local ด้วย browser ที่อนุญาต ตรวจชื่อแท็บ หัวข้อและข้อความไทย; ถ้าระบบปิดกั้น file URL ให้ BLOCKED สำหรับการเปิดไฟล์ ไม่ใช้ตัวอย่างใน preview แทนหลักฐานไฟล์จริง",
+        "แก้ h1 เป็นชื่อชิ้นงานของตน บันทึกและ reload แล้วตรวจผลก่อน/หลัง; เปลี่ยน title แยกหนึ่งครั้งเพื่อดูว่าไม่ได้เปลี่ยน h1",
+        "ถ้าไม่เห็นการแก้ ให้ตรวจชื่อเต็ม นามสกุล .html, path และการบันทึก; ไม่แก้ระบบเครื่อง ไม่ติดตั้ง server เพิ่มเพียงเพื่อผ่าน"
+      ],
+      "negative": "ถ้าเห็นเพียงไฟล์ข้อความหรือหน้าเดิม ให้ตรวจ .html.txt หรือเปิดคนละไฟล์; อย่าอ้างว่า HTML คำนวณราคาได้จากการเปิดหน้า",
+      "ai": "ขอ AI อธิบายแต่ละ tag หลังผู้เรียนทำนายก่อน ไม่ให้ AI สร้างชิ้นงานทั้งหมดแทน",
+      "independent": "สร้างหน้า HTML อีกหนึ่งรุ่นในไฟล์ฝึกใหม่ เปลี่ยน title, h1 และ p ตามผู้ใช้ของตน เปิดจริงและอธิบายจุดที่เปลี่ยน",
+      "artifact": "index.html ที่ผู้เรียนสร้างจริง + ภาพ/ผลเปิดอ่านและการแก้ไขที่ตรวจได้",
+      "accept": [
+        "มีโครงสร้างและ UTF-8 ตามตัวอย่าง เปิดได้จริงหรือ BLOCKED ตามสภาพแวดล้อม",
+        "แก้ title/h1 แล้วสังเกตผลต่างกัน",
+        "อธิบาย HTML เป็นโครงสร้าง ไม่อ้าง backend หรือการคำนวณ"
+      ],
+      "source": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
+      ],
+      "level": 2,
+      "source_checked_date": "2026-11-30",
+      "source_scope": "Official source search excerpts; learner environment not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false,
+      "original": "https://github.com/audygeng-cyber/baby-to-dev/blob/design/v3-master-research/curriculum/v3/pilot/a2-006/P01.01.md"
+    },
+    {
+      "id": "P01.02",
+      "title": "หัวข้อ ลิงก์ id/class และภาพที่มีความหมาย",
+      "pre": [
+        "P01.01"
+      ],
+      "mode": "EXTERNAL REAL — editor/browser; WEB RUN teaching sample",
+      "goal": "ปรับโครงสร้างหน้าแรกให้มีหัวข้อที่มีความหมาย ลิงก์ที่เปิดได้ และข้อความทางเลือกของภาพ",
+      "terms": "h1 คือหัวข้อหลัก; h2 คือหัวข้อย่อย; href ระบุปลายทางลิงก์; id ควรไม่ซ้ำในเอกสาร; class ใช้จัดกลุ่ม; alt บอกสาระของภาพที่ให้ข้อมูล ภาพตกแต่งใช้ alt=\"\"",
+      "example": "ลิงก์ <a href=\"#rules\">ดูเงื่อนไขราคา</a> ไปยัง <h2 id=\"rules\">เงื่อนไขราคา</h2>; class=\"rule\" ใช้จัดกลุ่มในอนาคต; ภาพที่ให้ข้อมูลใช้ alt ที่สื่อสาระ",
+      "predict": "ถ้า href=\"#rules\" แต่ id=\"rule\" ลิงก์จะพาไปหัวข้อที่ต้องการหรือไม่?",
+      "guided": [
+        "สำรองสำเนาไฟล์ฝึก index.html ที่สร้างแล้วหรือ commit baseline เมื่อ Git พร้อม; ตรวจ path และแก้เฉพาะไฟล์ที่อนุญาต",
+        "เพิ่มลิงก์ภายในหน้า <a href=\"#rules\">ดูเงื่อนไขราคา</a> และหัวข้อ <h2 id=\"rules\">เงื่อนไขราคา</h2> พร้อม p class=\"rule\"; เปิดจริงและกดลิงก์/ใช้ Tab แล้ว Enter ตรวจ URL fragment และตำแหน่งหัวข้อ",
+        "ทดลองสะกด id ผิดเฉพาะสำเนาที่ตั้งใจแก้ได้ เช่น rule แทน rules; ตรวจว่า element เป้าหมายไม่ตรง จากนั้นแก้กลับและตรวจลิงก์ใหม่",
+        "ใช้ภาพ local ที่ผู้เรียนมีสิทธิ์ใช้เท่านั้น หรือสร้าง SVG ง่าย ๆ ในพื้นที่ฝึก; ตัวอย่าง img src=\"images/quote.svg\" alt=\"แผนภาพข้อมูลเข้าผ่านการตรวจแล้วแสดงยอด\" เมื่อภาพสื่อข้อมูลจริงตามนั้น; ภาพตกแต่งที่ไม่มีสาระเพิ่มเติมใช้ alt=\"\". หากไม่มีภาพจริง ให้ทำแผน alt เป็น NOT_RUN และกลับมาทดสอบเมื่อมี asset",
+        "เปิด source/DevTools ที่มี ตรวจ id ไม่ซ้ำ, class และ alt; ตรวจภาพโหลดจริง (ถ้ามี), ลิงก์และ keyboard; อย่าอ้างว่าการมี alt ทำให้ผ่าน accessibility ทุกด้าน"
+      ],
+      "negative": "หาก link ไม่ตรง id หรือรูปไม่โหลด ให้ตรวจ path/ชื่อเต็ม; ไม่เพิ่ม alt ที่บรรยายผิดจากภาพ; ไม่ใช้ข้อมูลหรือภาพลูกค้าจริงโดยไม่อนุญาต",
+      "ai": "ให้ AI ตรวจ semantic structure ของ HTML ที่ไม่มีข้อมูลส่วนตัวและชี้ข้อผิดหนึ่งรายการ แล้วผู้เรียนตรวจเอง",
+      "independent": "เพิ่มหัวข้อย่อยและลิงก์ภายในใหม่ด้วย id ที่ไม่ซ้ำ เลือก alt สำหรับภาพฝึกตามหน้าที่และพิสูจน์ว่าเปิดลิงก์ได้จริง",
+      "artifact": "index.html ฉบับแก้ + asset ที่ได้รับอนุญาตถ้ามี + ผลลิงก์/keyboard/alt และ diff",
+      "accept": [
+        "ลิงก์ทำงานจริงและตรวจผิดก่อนแก้",
+        "id ไม่ซ้ำ และ alt เหมาะกับหน้าที่ภาพ; สถานะภาพที่ไม่ทดสอบแยกไว้",
+        "ผู้เรียนสร้างลิงก์ใหม่เองได้"
+      ],
+      "source": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML"
+      ],
+      "level": 2,
+      "source_checked_date": "2026-11-30",
+      "source_scope": "Official source search excerpts; learner environment not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false,
+      "original": "https://github.com/audygeng-cyber/baby-to-dev/blob/design/v3-master-research/curriculum/v3/pilot/a2-006/P01.02.md"
+    }
+  ]
+}
