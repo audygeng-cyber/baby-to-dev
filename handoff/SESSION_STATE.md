@@ -1,3 +1,8 @@
+# Active handoff — R4-04.06 owner review pending (2026-12-01)
+
+Current ticket is authority. Master implementation plan design commit 7dd12549568cfd37dfba1adc07c2999f4bcd91c1, JSON cb43ebe1f7801f1938878b675e7005ea5f47fadd, MD 15a30392482a60cffaab4b2c52a16077ae7900d0; six design steps complete, eight proposed batches for 30 existing IDs and 13 media bundles. No implementation authorized/run. Owner decision on plan and JOIN scope, actual IP01/guided PC/AI evidence and applicable G01 gate required before next candidate B01. 36 source URLs still need follow-up; 27 targeted checks not complete version validation. Current seven-lesson R4 Pages and 30-lesson archive unchanged. No paid services or Thai Legal edits.
+
+## Earlier handoff
 # Active handoff — R4-04.05 semantic/source review with open gates (2026-12-01)
 
 Current ticket is authority. Design commit 1e99b5e563a5462932a3e0e747a34bd1b94880f7, blob 38ed06a68747cfba2bbe395456e41895aef70194; 30 lessons reviewed, 18 mandatory acceptance addenda; 63 unique sources: 27 targeted content checks, 3 retrieval blocked, 33 not revalidated. Next R4-04.06 consolidated owner review, not implementation. All remaining source and learner gates preserved. Live seven-lesson R4 unchanged; no G01 pass, paid services or Thai Legal changes.
