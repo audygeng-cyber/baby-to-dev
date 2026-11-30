@@ -1,0 +1,679 @@
+{
+  "schema": "BTD-R4-ARTIFACT-PRACTICE-1",
+  "status": "DESIGN_ONLY_NOT_RUN",
+  "baseline": "2568ccf5ae72c5806df136bcee162000db1ed4c9",
+  "catalog_blob": "d8db359fb5e9497cfbf639df5fd87c7d87ab81c3",
+  "retention_blob": "1c84533d8592ab7c58abda197fef4889eeb4fd85",
+  "continuity_blob": "e1093e55f44565a41ab87b19415c624112006039",
+  "count": 30,
+  "prerequisite_edges": 39,
+  "notes": [
+    "Reuse references are proposed artifact consumers, not additional prerequisite edges or credit.",
+    "Every original task/artifact/acceptance is retained verbatim for R4-04.05 semantic review; adaptation is not a completed equivalence decision.",
+    "Do not provide completed independent answers before submission; actual proof private, no personal data or secrets.",
+    "Guided and independent evidence separate; actual execution blocked if tools/permissions missing; NOT_RUN/NOT_SUBMITTED/BLOCKED/NEEDS_FIX distinct from VERIFIED. No G01 score or automatic pass.",
+    "Original IP01 remains NOT_SUBMITTED. No new IDs, no actual implementation, no publication. Quote Lab retained for exact monetary competencies."
+  ],
+  "lessons": [
+    {
+      "id": "F01.01",
+      "title": "สร้างโจทย์ WebApp ของคุณ",
+      "prerequisites": [],
+      "original_task": "ระบุปัญหาที่พบจริงและผู้ใช้หนึ่งประเภท",
+      "original_artifact": "product brief",
+      "original_acceptance": "ผู้ใช้ ปัญหา ผลลัพธ์ แยกจากสมมติฐาน",
+      "original_mode": "CONCEPTUAL + orientation WEB RUN if available",
+      "inputs": "R4 own card/CSV/summary if actually available; otherwise own problem",
+      "guided": "ระบุผู้ใช้สมมติ ปัญหาจริงที่สังเกต ผลที่วัดได้ และสิ่งที่ยังเป็นสมมติฐาน",
+      "artifact": "brief.txt draft: user/problem/outcome/assumptions",
+      "independent": "เลือกผู้ใช้อีกประเภทแล้วเขียน brief ของตนเอง",
+      "verification": "ตรวจว่าปัญหากับผลแยกกันและมีเกณฑ์วัด; ข้ออ้างไม่มีหลักฐานให้ติดป้ายสมมติฐาน",
+      "availability": "มือถือ Notes/editor ได้; ไม่ต้องเปิด runtime; missing R4 evidence ไม่ให้ credit",
+      "reuse": [
+        "F01.02"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F01.02",
+      "title": "วางขั้นตอนการใช้งาน",
+      "prerequisites": [
+        "F01.01"
+      ],
+      "original_task": "เลือกงานหนึ่งอย่างที่ต้องทำให้ดีขึ้น",
+      "original_artifact": "user journey ก่อน–หลัง",
+      "original_acceptance": "ระบุจุดเริ่ม สิ้นสุด และข้อจำกัด",
+      "original_mode": "CONCEPTUAL; orientation optional",
+      "inputs": "F01.01 brief",
+      "guided": "วาดขั้นตอนก่อนและหลังใช้ระบบ พร้อมจุดเริ่ม/จบและทางแยกข้อมูลผิด",
+      "artifact": "brief: user journey และข้อจำกัด",
+      "independent": "เพิ่มทางแยกใหม่ที่ยังไม่อยู่ในตัวอย่าง",
+      "verification": "ตรวจ input/output ผู้รับผิดชอบ และทางกลับแก้เมื่อข้อมูลไม่ครบ; ไม่อ้างว่าฟังก์ชันทำงานแล้ว",
+      "availability": "มือถือ/editor; งานออกแบบจริง",
+      "reuse": [
+        "F01.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F01.03",
+      "title": "กำหนดผลที่ระบบต้องทำได้",
+      "prerequisites": [
+        "F01.02"
+      ],
+      "original_task": "กำหนดหลักฐานความสำเร็จที่วัดได้",
+      "original_artifact": "acceptance ใน brief",
+      "original_acceptance": "ผู้ใช้ทดลองตามเงื่อนไขได้ ไม่ใช้คำว่า \"ดีขึ้น\" ลอยๆ",
+      "original_mode": "CONCEPTUAL + orientation WEB RUN if available",
+      "inputs": "brief journey + R4 baseline ถ้ามี",
+      "guided": "ตั้งเกณฑ์ปกติ ขอบเขต ข้อมูลไม่ถูกต้อง; ทำนายก่อนทดลอง demo ที่รองรับ",
+      "artifact": "brief: acceptance table expected/observed/status",
+      "independent": "กำหนดขอบเขตใหม่หนึ่งข้อแล้วออกแบบกรณีทดสอบเอง",
+      "verification": "แยกกฎที่ demo รองรับจาก requirement อนาคต; ไม่รันให้ NOT_RUN; เกณฑ์วัดได้ไม่ใช่คำว่าใช้ง่าย",
+      "availability": "มือถือ Browser; demo เป็นของผู้สอน ไม่ใช่ระบบผู้เรียน",
+      "reuse": [
+        "F02.01",
+        "F05.01",
+        "P06.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F02.01",
+      "title": "สร้าง Workspace จริง",
+      "prerequisites": [
+        "F01.03"
+      ],
+      "original_task": "สร้างโฟลเดอร์ทดลองและไฟล์ข้อความ",
+      "original_artifact": "workspace จริง",
+      "original_acceptance": "เปิดไฟล์ถูก path และไม่แตะไฟล์งานจริง; ก่อนแตะไฟล์ให้ยืนยัน workspace ฝึกที่แยกและอธิบายผลคำสั่ง ห้ามลบ/ทับของเดิม; safety bootstrap ไม่ใช่ prerequisite วน",
+      "original_mode": "EXTERNAL REAL; actual file manager/editor",
+      "inputs": "brief + original synthetic export",
+      "guided": "สร้างพื้นที่ฝึกแยก ตรวจชื่อและตำแหน่งก่อนเขียน; คัดลอก baseline โดยไม่แก้ต้นฉบับ",
+      "artifact": "workspace + brief.txt + samples/note.txt + baseline copy เมื่อมี",
+      "independent": "สร้างไฟล์ข้อความไทยใหม่ชื่อไม่ซ้ำและเปิดกลับ",
+      "verification": "เปิดไฟล์จริงที่ path ตรงและ UTF-8 อ่านได้; original unchanged; ชื่อซ้ำหยุดเลือกใหม่",
+      "availability": "PC file manager/editor ที่มี; ไม่มี PC = BLOCKED",
+      "reuse": [
+        "F02.02"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F02.02",
+      "title": "ทดลองชื่อและตำแหน่งไฟล์",
+      "prerequisites": [
+        "F02.01"
+      ],
+      "original_task": "เปลี่ยนนามสกุลและตรวจ absolute/relative path",
+      "original_artifact": "ไฟล์สองแบบ",
+      "original_acceptance": "อธิบายว่า rename ไม่เท่ากับแปลง format",
+      "original_mode": "EXTERNAL REAL; actual file manager/editor",
+      "inputs": "workspace brief/note",
+      "guided": "คัดลอกไฟล์ฝึก เปลี่ยนนามสกุลเฉพาะสำเนา เปรียบเทียบเนื้อหา absolute/relative path",
+      "artifact": "samples/brief-copy.html + สำเนา .md + path comparison ใน brief",
+      "independent": "เปลี่ยนนามสกุลสำเนาของไฟล์อีกชนิดแล้วตรวจเนื้อหาเอง",
+      "verification": "ต้นฉบับยังอยู่และข้อความตรง; path ผิดแก้ด้วยการระบุตำแหน่ง ไม่ลบไฟล์",
+      "availability": "PC editor/Explorer; ไม่จำลองผล",
+      "reuse": [
+        "F02.03",
+        "F02.04"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F02.03",
+      "title": "ใช้ Terminal อ่านและสร้างไฟล์",
+      "prerequisites": [
+        "F02.02"
+      ],
+      "original_task": "ใช้ editor/terminal อ่านและสร้างไฟล์",
+      "original_artifact": "ไฟล์จากคำสั่งจริง",
+      "original_acceptance": "ระบุ CWD, exit status และผลกระทบก่อนรัน; เพิ่ม: แยก editor/extension/terminal/shell; เปรียบเทียบ PowerShell/Bash จากคำสั่งอ่านไฟล์จริง ตรวจ provenance/permission extension",
+      "original_mode": "EXTERNAL REAL — Windows PowerShell หรือ Bash ที่มีอยู่; PC เมื่อมือถือไม่มี shell",
+      "inputs": "brief + safe workspace",
+      "guided": "ระบุ editor/extension/terminal/shell; ตรวจ CWD อ่านไฟล์ สร้าง notes.txt ชื่อใหม่ ตรวจสถานะทันที; เปรียบเทียบ shell ตามที่มี",
+      "artifact": "notes.txt + actual read/create trace + shell/extension decision",
+      "independent": "สร้างไฟล์ฝึกชื่อใหม่ใน samples ด้วย shell แล้วอ่านกลับ",
+      "verification": "อ่านได้จริง; ระบุผลสำเร็จ/exit status ให้ตรงชนิดคำสั่ง; ไม่ทับไฟล์; อีก shell ที่ไม่ได้รัน NOT_RUN; ไม่ติดตั้ง extension ไม่ทราบที่มา",
+      "availability": "PC PowerShell หรือ Bash ที่มีจริง; ไม่มี shell BLOCKED",
+      "reuse": [
+        "F02.04",
+        "F04.03",
+        "F06.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F02.04",
+      "title": "แก้ Path ที่ผิด",
+      "prerequisites": [
+        "F02.03"
+      ],
+      "original_task": "แก้ path ผิดใน sandbox",
+      "original_artifact": "คำสั่งที่แก้แล้ว",
+      "original_acceptance": "ทำซ้ำ error แล้วอ่านไฟล์สำเร็จ; ใช้ไฟล์ฝึกและ path ที่ไม่มีอยู่เท่านั้น; แสดง actual error แล้วอ่านได้สำเร็จ ไม่ใช้ delete/reset",
+      "original_mode": "EXTERNAL REAL — shell เดิม",
+      "inputs": "notes.txt ที่สร้างจริงและ CWD",
+      "guided": "อ่าน path ฝึกที่ยืนยันว่าไม่มีอยู่ก่อน แล้วแก้กลับ path จริง",
+      "artifact": "brief: error/recovery trace + reference notes",
+      "independent": "เลือกไฟล์ฝึกอื่น สร้างคำสั่งอ่าน path ผิดแล้วแก้เอง",
+      "verification": "มี actual error และอ่านกลับได้โดยไฟล์เดิมไม่เปลี่ยน; ห้าม delete/reset",
+      "availability": "PC shell เดิม",
+      "reuse": [
+        "F04.01",
+        "F03.01",
+        "F05.01",
+        "F06.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F04.01",
+      "title": "ตรวจข้อมูลก่อนส่งให้ AI",
+      "prerequisites": [
+        "F02.04"
+      ],
+      "original_task": "จำแนก public/private/secret จากไฟล์ทดลอง",
+      "original_artifact": "รายการข้อมูลที่แชร์ได้",
+      "original_acceptance": "secret สมมติไม่อยู่ในชุดที่จะเผยแพร่",
+      "original_mode": "CONCEPTUAL — actual project sharing decision",
+      "inputs": "brief/notes/CSV สมมติ",
+      "guided": "จำแนก public/private/secret ตามเนื้อหาและสิทธิ์ สร้างสำเนาที่ redact แล้ว",
+      "artifact": "brief: sharing matrix + sanitized copy",
+      "independent": "ตรวจไฟล์ฝึกอีกไฟล์และอธิบายสิ่งที่ห้ามแชร์",
+      "verification": "ไม่มีข้อมูลจริงหรือ secret ในชุดส่งออก; dummy secret ต้องถูกแยก; พบ secret จริงหยุดและแจ้งผู้มีสิทธิ์",
+      "availability": "มือถือ/editor; ไม่ส่งข้อมูลจริงให้ AI",
+      "reuse": [
+        "F04.02",
+        "F05.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F04.02",
+      "title": "สร้าง .gitignore ที่ตรวจได้",
+      "prerequisites": [
+        "F04.01"
+      ],
+      "original_task": "สร้าง .gitignore และ .env.example",
+      "original_artifact": "config ที่ไม่มีค่าลับ",
+      "original_acceptance": "ตรวจไฟล์ที่ถูกยกเว้นและไม่มี secret จริง",
+      "original_mode": "EXTERNAL REAL — editor; Git check only in prepared disposable repository if available",
+      "inputs": "sharing matrix + sandbox ใหม่",
+      "guided": "สร้าง .gitignore/.env.example; สร้าง dummy .env/.env.local/private ใน fixture แยกและทดสอบ ignore ด้วย Git ที่มี",
+      "artifact": "project .gitignore/.env.example + actual check-ignore/status (fixture)",
+      "independent": "เพิ่ม ignore rule เฉพาะ scratch fixture แล้วตรวจไฟล์ใหม่",
+      "verification": "dummy ถูก ignore, example/brief ไม่ถูก ignore; ตรวจ exit status; tracked file ไม่ได้รับการปกป้องอัตโนมัติ; ไม่มี token จริง",
+      "availability": "PC editor; Git proof BLOCKED หากไม่มี; ไม่ install",
+      "reuse": [
+        "F04.03",
+        "F06.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F04.03",
+      "title": "ตรวจคำสั่ง AI ก่อนกด Run",
+      "prerequisites": [
+        "F04.02"
+      ],
+      "original_task": "ประเมินคำสั่งอ่าน/เขียน/ลบ/เครือข่าย",
+      "original_artifact": "task safety decision",
+      "original_acceptance": "ปฏิเสธคำสั่งทำลายนอก sandbox",
+      "original_mode": "CONCEPTUAL + actual read-only shell check",
+      "inputs": "sharing matrix + ignore rules + notes",
+      "guided": "เขียนนโยบาย allowed files/read-write/network/stop; ขอคำสั่งอ่านอย่างเดียว ตรวจและรันจริงตามสิทธิ์",
+      "artifact": "brief: safe-command policy + redacted read-only trace",
+      "independent": "ประเมินข้อเสนอเขียนไฟล์ชื่อซ้ำโดยไม่รันสิ่งเสี่ยง",
+      "verification": "แยก approve/deny/needs approval; actual readback; ไฟล์เดิมไม่เปลี่ยน; ปฏิเสธ destructive command นอก sandbox",
+      "availability": "มือถือวิเคราะห์; PC สำหรับ shell proof; AI ถ้าใช้ได้จริง",
+      "reuse": [
+        "F03.06",
+        "F05.03",
+        "F06.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F03.01",
+      "title": "สำรวจทรัพยากรเครื่องจริง",
+      "prerequisites": [
+        "F02.04"
+      ],
+      "original_task": "สำรวจ OS และทรัพยากรอุปกรณ์",
+      "original_artifact": "inventory ที่ตรวจจริง",
+      "original_acceptance": "แยก CPU RAM storage process พร้อมค่าที่เห็น; เพิ่ม: แผนภาพ input→processing→output; ตรวจ OS/CPU/RAM/storage/GPU จริง อธิบาย WSL ภาพรวม ไม่บังคับติดตั้ง",
+      "original_mode": "EXTERNAL REAL — settings/task manager หรือ shell ที่มีอยู่",
+      "inputs": "workspace + brief",
+      "guided": "ตรวจ OS CPU RAM storage GPU/process จาก Settings/Task Manager และวาด input-processing-output ของ MemberLab",
+      "artifact": "brief: environment inventory + data flow",
+      "independent": "อธิบายทรัพยากรเมื่อเปิดอีกแอปฝึกหนึ่งตัว",
+      "verification": "ค่าจากเครื่องจริง; แยก RAM/storage/process; ไม่เดาค่า GPU; อธิบาย WSL โดยไม่ติดตั้ง",
+      "availability": "PC จริง; ไม่ส่ง machine identity",
+      "reuse": [
+        "F03.02",
+        "P06.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F03.02",
+      "title": "สังเกต Process จริง",
+      "prerequisites": [
+        "F03.01"
+      ],
+      "original_task": "เปิดปิดโปรแกรมและดู process",
+      "original_artifact": "บันทึกผลสังเกต",
+      "original_acceptance": "อธิบายไฟล์โปรแกรมกับ process ต่างกัน",
+      "original_mode": "EXTERNAL REAL — เปิด/ปิดแอปฝึกที่มีอยู่; ไม่ต้องมี Python ก่อนบท F03.03",
+      "inputs": "environment inventory + ไฟล์ฝึก",
+      "guided": "สังเกต process ก่อน/หลังเปิดและปิดหน้าต่างที่ตนควบคุม แล้วเปิดไฟล์กลับ",
+      "artifact": "brief: process trace ก่อน/หลัง",
+      "independent": "ทดลองเปิดอ่านไฟล์ฝึกอีกไฟล์แล้วเปรียบเทียบ",
+      "verification": "ไฟล์ยังอยู่; ถ้า process ยังอยู่ให้บันทึกจริง; ไม่ฆ่า process อื่น; อธิบายไฟล์กับ process ต่างกัน",
+      "availability": "PC Task Manager/editor ที่มี",
+      "reuse": [
+        "F03.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F03.03",
+      "title": "ตรวจ Runtime ที่เครื่องมี",
+      "prerequisites": [
+        "F03.02"
+      ],
+      "original_task": "ตรวจ runtime และ PATH",
+      "original_artifact": "ผล version และ executable path",
+      "original_acceptance": "แยกไม่ติดตั้งกับ PATH ผิด",
+      "original_mode": "EXTERNAL REAL — shell ที่มีอยู่; ไม่แก้ PATH/ติดตั้ง",
+      "inputs": "process trace + shell",
+      "guided": "ค้น executable ที่มีจริง ตรวจ version เฉพาะที่เชื่อถือได้ และชื่อสมมติที่ไม่พบ",
+      "artifact": "brief: runtime inventory + resolution/version status",
+      "independent": "ตรวจ runtime อีกชนิดหรือชื่อสมมติใหม่",
+      "verification": "แยก NOT_RESOLVED จากไม่ได้ติดตั้ง; alias ไม่แน่ใจหยุด; ไม่แก้ PATH",
+      "availability": "PC shell; ไม่มี runtime บันทึก BLOCKED สำหรับงานรันถัดไป",
+      "reuse": [
+        "F03.04",
+        "F03.05",
+        "F03.06"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F03.04",
+      "title": "รันโปรแกรมแรกจริง",
+      "prerequisites": [
+        "F03.03"
+      ],
+      "original_task": "รัน Hello ด้วย runtime ที่มี",
+      "original_artifact": "โปรแกรมและ output",
+      "original_acceptance": "แก้ข้อความแล้วรันใหม่; ไม่มี runtime ให้ BLOCKED",
+      "original_mode": "EXTERNAL REAL — Python หรือ Node.js ที่ตรวจแล้ว",
+      "inputs": "runtime inventory + sandbox",
+      "guided": "เขียน hello.py หรือ hello.js ให้แสดง MemberLab ready; รัน แก้ข้อความ แล้วรันใหม่",
+      "artifact": "hello.py หรือ hello.js + actual before/after/error trace",
+      "independent": "เปลี่ยนข้อความเป็นชื่อฟีเจอร์ของตนเอง",
+      "verification": "ผลตรง source หลังแก้; ทดสอบชื่อไฟล์ที่ไม่มีแล้วแก้; ไม่มี runtime BLOCKED",
+      "availability": "PC Python หรือ Node ที่ตรวจแล้ว",
+      "reuse": [
+        "F03.05",
+        "F03.06",
+        "F05.02",
+        "F05.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F03.05",
+      "title": "ตรวจ Dependencies โดยไม่ติดตั้ง",
+      "prerequisites": [
+        "F03.04"
+      ],
+      "original_task": "ตรวจ dependency จาก manifest",
+      "original_artifact": "รายการ dependency ของโปรแกรม",
+      "original_acceptance": "แยก runtime/library และ version ไม่รัน installer ไม่ทราบที่มา; เพิ่ม: แยก npm/pip/venv จาก manifest/executable จริง ไม่ติดตั้งอัตโนมัติ",
+      "original_mode": "EXTERNAL REAL — editor + runtime ที่ตรวจแล้ว; package manager optional",
+      "inputs": "hello + runtime inventory",
+      "guided": "อ่าน import และ manifest สร้างตัวอย่าง dependency ว่างตาม runtime ตรวจ package manager version ที่มี",
+      "artifact": "package.json หรือ requirements.txt + brief dependency inventory",
+      "independent": "เปรียบเทียบ manifest สองชนิดและแยกสิ่งที่ต้องติดตั้งจริง",
+      "verification": "ระบุ runtime/library/version, npm/pip/venv; รัน Hello กลับได้; ไม่มี installer ไม่ทราบที่มา ไม่รัน lifecycle โดยไม่ตรวจ",
+      "availability": "PC editor/runtime; package manager ที่ไม่มี NOT_RUN",
+      "reuse": [
+        "F05.03",
+        "P06.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F03.06",
+      "title": "เปิด HTTP Server จริง",
+      "prerequisites": [
+        "F03.04",
+        "F04.03"
+      ],
+      "original_task": "รัน HTTP ขั้นแรก",
+      "original_artifact": "browser→local server→HTML/JSON trace",
+      "original_acceptance": "เปิด server จริง ตรวจ method/status/body, 200/404/500/connection failure; แยก API/DB ที่ยังไม่มี; bind loopback เท่านั้น ใช้ fixture ใน workspace แยก ตรวจสิทธิ์ก่อนรัน; หยุด server และตรวจ port ปิด; HTTP 500 ต้องใช้ handler ทดสอบที่ระบุ ไม่อ้างว่า static http.server สร้าง 500 เอง",
+      "original_mode": "EXTERNAL REAL — Python 3 ที่ตรวจแล้ว + Browser/HTTP client; fixture synthetic",
+      "inputs": "runtime inventory + safe policy + pinned HTTP fixture",
+      "guided": "อ่าน fixture เดิม ตรวจ CWD/loopback/port; เปิด server ทดสอบ 200 HTML/JSON, 404, deliberate 500 และหยุด process ของตน",
+      "artifact": "http-lab/server.py + actual HTTP trace + data flow",
+      "independent": "ทำนาย path ใหม่แล้วทดสอบขณะ server เปิด/ปิด",
+      "verification": "ตรวจ method/status/body และ port ปิดหลังหยุด; connection failure ไม่ใช่ HTTP status; bind fail หยุด; ไม่อ้างว่ามี MemberLab DB",
+      "availability": "PC Python 3; Node-only BLOCKED จนมี equivalent ที่ตรวจแล้ว; Browser blocked แยก client proof",
+      "reuse": [
+        "F05.02",
+        "P06.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F05.01",
+      "title": "สั่ง AI จากโจทย์จริง",
+      "prerequisites": [
+        "F01.03",
+        "F02.04"
+      ],
+      "original_task": "ให้ AI อธิบายข้อเสนอโดยไม่เขียนโค้ด",
+      "original_artifact": "คำสั่งงานและคำอธิบาย",
+      "original_acceptance": "แยกสิ่งที่ AI ทราบกับคาดเดา",
+      "original_mode": "CONCEPTUAL + actual authorized AI browser conversation",
+      "inputs": "sanitized brief + acceptance",
+      "guided": "ส่ง prompt ให้ AI อธิบายโจทย์สมาชิกโดยไม่เขียนโค้ด ปรับ prompt ให้เจาะจง แล้วเปรียบเทียบคำตอบจริง",
+      "artifact": "brief: prompt v1/v2 + redacted response/assumptions",
+      "independent": "เขียน prompt สำหรับ requirement ใหม่ด้วยตนเองก่อนถาม",
+      "verification": "มี actual response สองรุ่น แยก known/assumed; ไม่มีสิทธิ์/AI = BLOCKED; ไม่ส่ง secret",
+      "availability": "มือถือ AI Browser ที่มีจริง; ไม่ต้องซื้อ",
+      "reuse": [
+        "F05.02"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F05.02",
+      "title": "พิสูจน์คำตอบ AI ด้วยผลจริง",
+      "prerequisites": [
+        "F05.01"
+      ],
+      "original_task": "เปรียบเทียบคำตอบ AI กับหลักฐานจริง",
+      "original_artifact": "decision note ใน brief",
+      "original_acceptance": "หาข้อขัดแย้งหนึ่งข้อและแก้ prompt ตามหลักฐาน",
+      "original_mode": "CONCEPTUAL + actual evidence comparison and safe retest",
+      "inputs": "actual AI response + CSV/Hello/HTTP/source evidence",
+      "guided": "เลือก claim จริง ตรวจหลักฐานอิสระ แล้วแก้ prompt เมื่อพบข้อขัดแย้ง",
+      "artifact": "brief: claim/evidence/verdict + corrected prompt",
+      "independent": "เลือก claim ใหม่ ทำนายและตรวจเองก่อนขอ AI",
+      "verification": "SUPPORTED/CONTRADICTED/UNKNOWN ตามหลักฐาน; original contradiction criterion ยัง pending ถ้าไม่พบจริง; counterexample ระบุว่าเป็น hypothetical ไม่ปลอมผล AI",
+      "availability": "มือถืออ่าน/PC รันเฉพาะงานที่อนุญาต",
+      "reuse": [
+        "F05.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F05.03",
+      "title": "เขียนคำสั่งงาน AI ที่ตรวจรับได้",
+      "prerequisites": [
+        "F05.02",
+        "F04.03"
+      ],
+      "original_task": "กำหนดขอบเขตไฟล์และ acceptance ก่อนแก้",
+      "original_artifact": "task specification",
+      "original_acceptance": "ระบุ non-goal, permission, stop condition",
+      "original_mode": "CONCEPTUAL — actual specification and review, no code execution by AI",
+      "inputs": "claim matrix + safe policy + notes/Hello",
+      "guided": "ระบุ baseline/allowed/forbidden/non-goal/expected tests/stop/recovery แล้วให้ AI เสนอแผนเท่านั้น",
+      "artifact": "brief: task specification พร้อมขอบเขต",
+      "independent": "เขียน spec แก้ Hello หนึ่งข้อความโดยไม่ให้ AI ทำแทน",
+      "verification": "positive/negative test ตรวจได้; ปฏิเสธแผน install/deploy/แก้ .env นอก scope; ยังไม่สั่งรัน",
+      "availability": "มือถือ/editor; actual AI review ถ้าอนุญาต",
+      "reuse": [
+        "P06.01",
+        "P01.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F06.01",
+      "title": "สร้าง Git Commit แรก",
+      "prerequisites": [
+        "F02.04",
+        "F04.03"
+      ],
+      "original_task": "สร้าง repository และ commit ไฟล์ทดลอง",
+      "original_artifact": "commit แรก",
+      "original_acceptance": "status และ SHA ตรวจได้; เพิ่ม: แยก local Git/remote GitHub; repo ฝึก private เมื่ออนุญาต clone จริง ตรวจ remote/SHA",
+      "original_mode": "EXTERNAL REAL — Git local; authorized private GitHub clone separately if available",
+      "inputs": "workspace + ignore proof + safe policy",
+      "guided": "ตรวจ Git/CWD/identity/root; stage เฉพาะ brief และไฟล์ปลอดภัยที่เลือก; ตรวจ diff commit clone/readback",
+      "artifact": "local repo + commit SHA + staged diff + clone proof; inventory tracked/untracked",
+      "independent": "commit ไฟล์ฝึกปลอดภัยอีกหนึ่งไฟล์",
+      "verification": "SHA และเนื้อหาตรง clone; ไม่มี secret; จัดการ untracked ที่ได้รับอนุญาตก่อน clean-dependent task ไม่ลบทิ้ง; GitHub private proof แยก",
+      "availability": "PC Git; remote เฉพาะเมื่ออนุญาต; ไม่มี Git BLOCKED",
+      "reuse": [
+        "F06.02"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F06.02",
+      "title": "แก้ Requirement แล้วตรวจ Diff",
+      "prerequisites": [
+        "F06.01"
+      ],
+      "original_task": "แก้ไฟล์แล้วอ่าน diff ก่อน commit",
+      "original_artifact": "reviewed commit",
+      "original_acceptance": "อธิบาย added/removed lines และผลที่ต้องการ",
+      "original_mode": "EXTERNAL REAL — Git ใน repo ฝึกเดิมหรือสำเนาฝึกที่ได้รับอนุญาต",
+      "inputs": "local repo + reviewed baseline",
+      "guided": "แก้ requirement สมาชิกหนึ่งข้อ ตรวจ diff และ staged diff ก่อน commit",
+      "artifact": "brief revision + before/after SHA + diff",
+      "independent": "เปลี่ยนข้อความ error requirement อีกหนึ่งจุด",
+      "verification": "อธิบาย added/removed lines และ scope; SHA เปลี่ยนเมื่อ commit จริง; ไม่อ้าง runtime เปลี่ยน",
+      "availability": "PC Git; dirty นอก scope หยุด",
+      "reuse": [
+        "F06.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F06.03",
+      "title": "ทดลอง Branch และกู้คืนไฟล์",
+      "prerequisites": [
+        "F06.02"
+      ],
+      "original_task": "ทดลอง branch และกู้ไฟล์ใน sandbox",
+      "original_artifact": "branch/restore ที่ตรวจได้",
+      "original_acceptance": "ไฟล์ที่ไม่เกี่ยวข้องไม่เปลี่ยน; เพิ่ม: ตรวจ branch/upstream/remote; revert vs reset ในสำเนา ห้ามเขียนทับประวัติร่วม",
+      "original_mode": "EXTERNAL REAL — repo ฝึกแยก, branch ใหม่เท่านั้น",
+      "inputs": "reviewed repo + tracked dummy file",
+      "guided": "ตรวจ branch/upstream/remote/root; สร้าง branch ใหม่; ถ้า notes ไม่ tracked ให้ commit dummy เฉพาะ branch ก่อน; restore งานที่ยอมทิ้งและ revert commit ทดลอง",
+      "artifact": "branch trace + restored file readback + revert SHA + original branch SHA",
+      "independent": "ทำซ้ำด้วยไฟล์ dummy ที่ยอมทิ้งการแก้ไขได้",
+      "verification": "restore คืนเฉพาะไฟล์ที่อนุญาต; revert สร้าง commit ใหม่; original SHA และ unrelated files ตรง; conflict หยุด ไม่ reset/force",
+      "availability": "PC Git repo ฝึกแยก",
+      "reuse": [
+        "F06.05",
+        "F06.04"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F06.05",
+      "title": "Sync Git โดยไม่ทำประวัติหาย",
+      "prerequisites": [
+        "F06.03"
+      ],
+      "original_task": "รับส่ง Git อย่างปลอดภัย",
+      "original_artifact": "สองสำเนาฝึกและ remote history",
+      "original_acceptance": "fetch อ่าน diff/status ก่อน pull/push; dirty tree และ stop ก่อนเขียนทับ",
+      "original_mode": "EXTERNAL REAL — สอง clone และ local bare remote; GitHub private remote แยกเมื่อได้รับอนุญาต",
+      "inputs": "clean copy of practice repo after branch lab",
+      "guided": "สร้าง local bare remote และ A/B clones ตาม preflight; push/fetch ตรวจ incoming diff แล้ว pull --ff-only เมื่อเหมาะสม",
+      "artifact": "A/B/remote SHA + sync trace + stop decision",
+      "independent": "ทำ sync กลับจากอีกฝั่งใน fixture แยก",
+      "verification": "SHA/readback ตรง; ตรวจ dirty/diverged case โดยหยุดก่อน integrate; ไม่มี force; local remote ไม่ใช่ GitHub",
+      "availability": "PC Git; local fixture จริง",
+      "reuse": [
+        "F06.04"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "F06.04",
+      "title": "ส่งงานจากมือถือไปคอมจริง",
+      "prerequisites": [
+        "F06.03",
+        "F06.05"
+      ],
+      "original_task": "รับส่ง commit จากมือถือและคอม",
+      "original_artifact": "repo sync",
+      "original_acceptance": "SHA และเนื้อหาตรงกัน; ไม่แทนด้วยสอง clone ถ้าโจทย์ต้องสองอุปกรณ์",
+      "original_mode": "EXTERNAL REAL — physical mobile + physical PC + authorized private GitHub practice repo; BLOCKED if missing",
+      "inputs": "safe sync knowledge + authorized private remote",
+      "guided": "มือถือแก้ไฟล์สมมติผ่าน GitHub Browser แล้ว PC fetch/review/pull; PC commit/push แล้วมือถืออ่าน SHA",
+      "artifact": "two-device handoff proof + SHA/content + next note",
+      "independent": "ทำรอบใหม่ด้วยการแก้ข้อความอีกจุด",
+      "verification": "สองอุปกรณ์จริงและสองทิศทาง; SHA และเนื้อหาตรง; ไม่ส่ง credentials; clone สองชุดแทนไม่ได้",
+      "availability": "มือถือจริง + PC จริง + private GitHub permission; ขาดอย่างใด BLOCKED",
+      "reuse": [
+        "P06.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "P06.01",
+      "title": "เขียน User Story และ Requirement",
+      "prerequisites": [
+        "F01.03",
+        "F05.03"
+      ],
+      "original_task": "เขียน user story และ functional requirement",
+      "original_artifact": "README requirements",
+      "original_acceptance": "ผูกกับ F01 และระบุหนึ่งเส้นทางผู้ใช้; เพิ่ม: แยก functional/nonfunctional requirement พร้อมเกณฑ์วัดได้",
+      "original_mode": "CONCEPTUAL — actual product specification, no new runtime",
+      "inputs": "F01 acceptance + F05 spec + available handoff",
+      "guided": "เขียน user story, FR/NFR ที่วัดได้ และ trace expected cases",
+      "artifact": "brief/README: requirement traceability",
+      "independent": "เขียน requirement เพิ่มสำหรับการแก้ข้อมูลผิดเอง",
+      "verification": "ผูกกับ user journey และ test; scope/non-goals; ยังไม่รัน = NOT_RUN; ไม่บังคับ Git หากไม่ได้อนุญาต",
+      "availability": "มือถือ/editor; design artifact",
+      "reuse": [
+        "P06.02"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "P06.02",
+      "title": "เลือก MVP ที่สร้างได้จริง",
+      "prerequisites": [
+        "P06.01"
+      ],
+      "original_task": "จัด priority และ non-goals",
+      "original_artifact": "MVP scope",
+      "original_acceptance": "เลือกหนึ่งฟีเจอร์ที่เล็กที่สุดและอธิบายสิ่งที่ยังไม่ทำ; เพิ่ม: dependency/critical path/backlog ระบุงานที่พักได้และผลกระทบ",
+      "original_mode": "CONCEPTUAL",
+      "inputs": "requirements",
+      "guided": "เลือก MVP หนึ่งเส้นทางเล็กสุดของ MemberLab; จัด Must/Later/Out และ dependency/critical path",
+      "artifact": "brief: backlog + MVP scope",
+      "independent": "ตัดฟีเจอร์หนึ่งข้อแล้วอธิบายผลกระทบต่อผู้ใช้",
+      "verification": "เหตุผลและ dependency ชัด; login/DB ไม่กล่าวว่ามีแล้ว; ไม่ลด acceptance เดิม",
+      "availability": "มือถือ/editor",
+      "reuse": [
+        "P06.03"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "P06.03",
+      "title": "วาดหน้าจอและ Data Flow",
+      "prerequisites": [
+        "P06.02",
+        "F03.06"
+      ],
+      "original_task": "ร่างหน้าจอและ data flow",
+      "original_artifact": "wireframe/diagram",
+      "original_acceptance": "เส้นทาง input→output ครบและไม่เดา backend",
+      "original_mode": "CONCEPTUAL + actual design artifact",
+      "inputs": "MVP + HTTP trace + join sketch หากมี",
+      "guided": "ร่าง UI และ data flow; เปรียบเทียบ browser-only กับ server/API/DB ที่ต้องมีในอนาคต",
+      "artifact": "brief: own wireframe/data flow + optional SVG",
+      "independent": "วาดทางแยก input ไม่ถูกต้องและผลที่คาด",
+      "verification": "trace input→validation→state→output; แยก fixture จาก backend จริง; ไม่เดาระบบที่ยังไม่มี",
+      "availability": "มือถือ/editor; F03.06 mandatory prerequisite ไม่ waive",
+      "reuse": [
+        "P06.04"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "P06.04",
+      "title": "ทวน Spec กับ AI ก่อน Build",
+      "prerequisites": [
+        "P06.03"
+      ],
+      "original_task": "ให้ AI ทวน requirement แล้วแก้จุดคลุมเครือ",
+      "original_artifact": "accepted specification",
+      "original_acceptance": "ยืนยัน expected output และ test case ก่อน build",
+      "original_mode": "CONCEPTUAL + authorized AI review if available",
+      "inputs": "requirements/MVP/wireframe",
+      "guided": "ให้ AI ที่อนุญาตทวนเฉพาะ spec HTML structure แล้วผู้เรียนเลือกแก้เอง",
+      "artifact": "approved learner spec + expected tests + allowed file",
+      "independent": "แก้ spec หนึ่งจุดพร้อม expected case ด้วยตนเอง",
+      "verification": "expected output/test สอดคล้อง scope; AI review ที่ไม่เกิดจริง NOT_RUN/BLOCKED ไม่ถือว่าผ่านข้อกำหนด",
+      "availability": "มือถือ AI Browser/editor; ไม่มี AI ต้องบันทึก blocker",
+      "reuse": [
+        "P01.01"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "P01.01",
+      "title": "สร้างหน้า WebApp แรกใน VS Code",
+      "prerequisites": [
+        "F01.03",
+        "F02.04",
+        "F05.03",
+        "P06.04"
+      ],
+      "original_task": "สร้าง index.html ที่แสดง product brief",
+      "original_artifact": "HTML page",
+      "original_acceptance": "เปิดจริงใน browser; เพิ่ม: เทียบ website/WebApp/app จากพฤติกรรมจริง ไม่ใช้ชื่อเครื่องมือแทนความหมาย",
+      "original_mode": "EXTERNAL REAL — editor/browser; WEB RUN teaching sample",
+      "inputs": "approved spec + safe workspace",
+      "guided": "สร้าง index.html ใหม่ด้วยตนเอง เปิดจริงใน Browser แก้ title กับ h1 แยกและ reload",
+      "artifact": "index.html + actual browser before/after",
+      "independent": "สร้างหน้า HTML อีกแบบจาก title/h1/p ของตน",
+      "verification": "เปิดอ่านจริงและผลเปลี่ยน; แยก website/WebApp/app ตามพฤติกรรม; ยังไม่ทำ CSS/JS/DB; file URL policy BLOCKED",
+      "availability": "PC editor/Browser; demo ไม่แทนไฟล์จริง",
+      "reuse": [
+        "P01.02"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "id": "P01.02",
+      "title": "เพิ่มลิงก์และองค์ประกอบ HTML",
+      "prerequisites": [
+        "P01.01"
+      ],
+      "original_task": "อ่าน tag/attribute และแก้ heading/link",
+      "original_artifact": "หน้าเว็บที่แก้ไข",
+      "original_acceptance": "อธิบายโค้ดที่เปลี่ยนและตรวจ link; เพิ่ม: ตรวจ id/class/href/alt ใน DOM; รูปไม่โหลดและ alt มีความหมาย",
+      "original_mode": "EXTERNAL REAL — editor/browser; WEB RUN teaching sample",
+      "inputs": "learner index.html",
+      "guided": "เพิ่ม anchor/section/id/class และภาพ fixture ที่อนุญาต; ตรวจ DOM/href/alt keyboard และ broken-image recovery",
+      "artifact": "index.html revision + approved asset + actual check/diff",
+      "independent": "สร้าง section และลิงก์ใหม่เอง ตรวจ id ซ้ำหรือผิดแล้วแก้",
+      "verification": "link/Tab/Enter ทำงาน; alt ตามประเภทภาพ; ทดสอบ broken image ในสำเนาฝึก; ไม่แตะไฟล์จริงอื่น",
+      "availability": "PC editor/Browser; missing image evidence NOT_RUN ไม่ถือครบ",
+      "reuse": [
+        "NEXT_EXISTING_HTML_SEQUENCE"
+      ],
+      "status": "DESIGN_ONLY_NOT_RUN"
+    }
+  ]
+}
