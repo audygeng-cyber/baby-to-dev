@@ -1,0 +1,259 @@
+{
+  "schema": "BTD-R4-ONRAMP-1",
+  "status": "PROPOSED_NOT_AUTHORED",
+  "units": [
+    {
+      "id": "ON00.01",
+      "route": "COMMON",
+      "pre": [],
+      "title": "รู้จักหลักสูตรและชิ้นงานปลายทาง",
+      "task": "ทดลองทะเบียนตัวอย่างที่ติดป้าย demo: เพิ่มสมาชิกสมมติหนึ่งราย ดูผลนับ",
+      "artifact": "project card: เลือกผู้ใช้ ปัญหา ผลที่อยากได้",
+      "check": "อธิบายว่า demo ไม่ใช่ระบบตนเอง",
+      "tool": "Browser",
+      "related": "F01.01;P04.01",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ON00.02",
+      "route": "COMMON",
+      "pre": [
+        "ON00.01"
+      ],
+      "title": "Website, WebApp, Automation",
+      "task": "ทดลองอ่านหน้าเว็บและฟอร์ม demo; วาด input→process→output",
+      "artifact": "diagram ใน project card",
+      "check": "อธิบายการกด/กรอก/ผล และสิ่งที่ยังไม่รู้เกี่ยวกับ server",
+      "tool": "Browser",
+      "related": "F03.01;P01.01;P06.03",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ON00.03",
+      "route": "COMMON",
+      "pre": [
+        "ON00.02"
+      ],
+      "title": "AI Browser และข้อมูลปลอดภัย",
+      "task": "เปิด AI ที่มี (หรือทำเอง) ส่งโจทย์สมมติให้ช่วยวางแผน; แยก fact/assumption",
+      "artifact": "brief + prompt/plan",
+      "check": "ไม่แชร์ข้อมูลจริงหรือ secret; ตรวจ output ก่อนเชื่อ",
+      "tool": "AI Browser หรือทำเอง",
+      "related": "F04.01;F05.01;F05.02",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ON00.04",
+      "route": "COMMON",
+      "pre": [
+        "ON00.03"
+      ],
+      "title": "เลือกวิธีสร้างงานและจัดเก็บ",
+      "task": "สำรวจสิทธิ์ Google/เครื่องจริง; เลือก A หรือ B; สร้างพื้นที่งานที่ไม่ทับไฟล์เดิม",
+      "artifact": "project card + workspace/Drive folder",
+      "check": "เลือกเส้นทางโดยมีเหตุผลและระบุ blocker",
+      "tool": "Drive หรือ local editor",
+      "related": "F02.01;F04.03",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONA01.01",
+      "route": "A",
+      "pre": [
+        "ON00.04"
+      ],
+      "title": "Google Drive/Sheets จากหน้าจอจริง",
+      "task": "เปิด Drive; สร้าง sheet ฝึก; กรอก member_id, display_name, status",
+      "artifact": "ทะเบียน 3 แถวสมมติ",
+      "check": "เปิดอ่านกลับ; ID เป็น text ไม่ซ้ำ",
+      "tool": "Google Drive/Sheets",
+      "related": "S07.06;B03",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONA01.02",
+      "route": "A",
+      "pre": [
+        "ONA01.01"
+      ],
+      "title": "ข้อมูล ตาราง และตัวกรอง",
+      "task": "เพิ่มแถวใหม่; filter ACTIVE; แก้สถานะหนึ่งราย",
+      "artifact": "ทะเบียน 4 ราย + filter",
+      "check": "นับผลตรงกับข้อมูล; ไม่ทับแถวเดิม",
+      "tool": "Sheets",
+      "related": "B03;S04",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONA01.03",
+      "route": "A",
+      "pre": [
+        "ONA01.02"
+      ],
+      "title": "Google Forms รับข้อมูล",
+      "task": "สร้าง form ฝึกแบบจำกัดสิทธิ์ ไม่เก็บอีเมลจริง; เชื่อม response sheet; ส่งข้อมูลสมมติเอง",
+      "artifact": "form + raw response sheet",
+      "check": "เห็น response จริง; แยก raw จากทะเบียนหลัก ไม่ claim auto merge",
+      "tool": "Forms/Sheets",
+      "related": "S07.07;P03",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONA01.04",
+      "route": "A",
+      "pre": [
+        "ONA01.03"
+      ],
+      "title": "ตรวจข้อมูลก่อนเข้า master",
+      "task": "ตรวจ required/ID ซ้ำ; คัดข้อมูลที่ผ่านจาก raw เข้าทะเบียนด้วยมือ",
+      "artifact": "master + rejected row record",
+      "check": "duplicate ไม่ถูกเพิ่ม; ไม่แก้ raw",
+      "tool": "Sheets",
+      "related": "B02;S04",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONA01.05",
+      "route": "A",
+      "pre": [
+        "ONA01.04"
+      ],
+      "title": "Dashboard จากทะเบียนเดิม",
+      "task": "ใช้ COUNTIF ตามสถานะและ chart; เพิ่มสมาชิกและดูผลเปลี่ยน",
+      "artifact": "dashboard sheet",
+      "check": "count ตรงกับการนับมือ; ไม่รวม raw/rejected",
+      "tool": "Sheets",
+      "related": "P04;S08",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONA01.06",
+      "route": "A",
+      "pre": [
+        "ONA01.05"
+      ],
+      "title": "Apps Script ฟังก์ชันแรก (เลือกทำ)",
+      "task": "เปิด Extensions→Apps Script; อ่าน editor/Run/log; สร้าง pure function นับ ACTIVE จาก array สมมติ",
+      "artifact": "Code.gs + actual log",
+      "check": "ผลตรงและไม่เขียนข้อมูล; permission prompt ต้องเข้าใจ; BLOCKED หากไม่อนุญาต",
+      "tool": "Apps Script editor",
+      "related": "C03;C04;S07",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONA01.07",
+      "route": "A",
+      "pre": [
+        "ONA01.06"
+      ],
+      "title": "เพิ่ม automation ที่ควบคุมได้ (เลือกทำ)",
+      "task": "ใน sheet ฝึกที่ได้รับอนุญาต อ่าน master range แล้วแสดงผล count ใน log; ไม่ trigger/email/deploy",
+      "artifact": "read-only function + log",
+      "check": "count ตรง dashboard และหยุดเมื่อ permission ไม่ตรง",
+      "tool": "Apps Script",
+      "related": "S07.06;S07.09",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONB01.01",
+      "route": "B",
+      "pre": [
+        "ON00.04"
+      ],
+      "title": "ไฟล์ตารางแทน Sheets",
+      "task": "เปิด editor ที่มี สร้าง CSV UTF-8 header และ 3 แถวสมมติ; เปิดอ่านกลับ",
+      "artifact": "members.csv",
+      "check": "header/ID/status ถูกต้อง",
+      "tool": "local editor",
+      "related": "F02;B03",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONB01.02",
+      "route": "B",
+      "pre": [
+        "ONB01.01"
+      ],
+      "title": "รับข้อมูลและตรวจด้วยตัวอย่าง",
+      "task": "ใช้ guided offline form demo เพิ่ม record สมมติ; ทดลอง blank/duplicate; export แล้วเปิดอ่าน",
+      "artifact": "members.csv รุ่นแก้ + rejected case",
+      "check": "actual output ตรง; demo ไม่ใช่ HTML skill",
+      "tool": "Browser demo/local editor",
+      "related": "P03;B02",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONB01.03",
+      "route": "B",
+      "pre": [
+        "ONB01.02"
+      ],
+      "title": "Dashboard และ workflow แบบ local",
+      "task": "นำ CSV ตัวอย่างเข้าหน้า demo ที่จะสร้าง; ตรวจนับ active/inactive แล้วเพิ่มสมาชิก",
+      "artifact": "updated CSV + dashboard export",
+      "check": "จำนวนตรงนับมือ; ไม่ใช้ข้อมูลส่วนตัว",
+      "tool": "Browser demo",
+      "related": "P04;S08",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONJ01.01",
+      "route": "JOIN",
+      "pre": [
+        "ONE_OF:ONA01.05|ONB01.03"
+      ],
+      "title": "ส่งออกข้อมูลเพื่อใช้ต่อ",
+      "task": "export CSV จาก master (A) หรือใช้ local CSV (B); ตรวจ UTF-8, header, ID uniqueness และ row count",
+      "artifact": "members.csv + schema/expected count ใน brief",
+      "check": "roundtrip readback และ count ตรง; ไม่มีข้อมูลจริง",
+      "tool": "Sheets หรือ local editor",
+      "related": "D05;B03",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONJ01.02",
+      "route": "JOIN",
+      "pre": [
+        "ONJ01.01"
+      ],
+      "title": "จากทะเบียนไปหน้าจอ WebApp",
+      "task": "วาดหน้าจอค้นหา/เพิ่มสมาชิกและ data flow; เปิด guided HTML demo ที่ใช้ synthetic data เดิม",
+      "artifact": "wireframe + baseline CSV + plan",
+      "check": "อธิบาย HTML/CSS/JS ก่อนเห็น source; ไม่อ้างว่าพัฒนาเอง",
+      "tool": "Browser + editor",
+      "related": "P06.03;P01.01",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    },
+    {
+      "id": "ONJ01.03",
+      "route": "JOIN",
+      "pre": [
+        "ONJ01.02"
+      ],
+      "title": "ส่งต่องานสู่การพัฒนาเว็บจริง",
+      "task": "บันทึกสิ่งที่ทำแล้ว/ไม่ทำ/next/ไฟล์ที่เก็บ; ตรวจ prerequisite ของ F01 เป็นต้นไป",
+      "artifact": "README/brief ต่อเนื่อง",
+      "check": "อธิบายว่าต้องเรียนไฟล์/runtime/Git/HTML เพิ่มเพื่อแก้เอง",
+      "tool": "editor",
+      "related": "F01–F06;P06",
+      "status": "PROPOSED_NOT_AUTHORED_OR_RUN",
+      "credit": "NONE"
+    }
+  ]
+}

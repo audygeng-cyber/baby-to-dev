@@ -14,3 +14,6 @@ ID / source URL + exact revision/date / primary-source findings / 12-axis analys
 One WebApp and repository; mobile-first AI Browser, GitHub source of truth, PC real execution when needed, Free Tier first, no paid subscription/hosting change without consent, no Thai Legal repo changes, authorized native OCS/Deka text only (no PDF/OCR), choice-based assessments plus actual daily practical work; no fabricated pass. 
 ## Current mode
 COLLECTION / ANALYSIS ONLY. V2-006 reviewer dashboard and further implementation paused, not canceled. “ต่อไป” means continue current analysis phase, not resume old implementation automatically. “วิเคราะห์รวม” means synthesize; “เปรียบเทียบ” means evaluate alternatives; “ออกแบบใหม่” means propose V3.0; “อนุมัติ” means implement agreed plan. The owner has not yet approved a V3.0 design. 
+
+## R4 superseding phase note
+Owner authorized bounded master architecture redesign. A2 expansion paused; R4-02 bounded pilot before any bulk authoring/publication. See curriculum/v3/DESIGN_STATE.md.

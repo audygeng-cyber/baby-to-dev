@@ -1,0 +1,4961 @@
+{
+  "schema": "BTD-R4-RETENTION-1",
+  "baseline": "d45eeb50264e3bc1f927a0f93df2eb022671490f",
+  "count": 285,
+  "edges": 394,
+  "mapping": [
+    {
+      "sequence": 1,
+      "id": "F01.01",
+      "group": "F01",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [],
+      "original_task": "ระบุปัญหาที่พบจริงและผู้ใช้หนึ่งประเภท",
+      "original_artifact": "product brief",
+      "original_acceptance": "ผู้ใช้ ปัญหา ผลลัพธ์ แยกจากสมมติฐาน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 2,
+      "id": "F01.02",
+      "group": "F01",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F01.01"
+      ],
+      "original_task": "เลือกงานหนึ่งอย่างที่ต้องทำให้ดีขึ้น",
+      "original_artifact": "user journey ก่อน–หลัง",
+      "original_acceptance": "ระบุจุดเริ่ม สิ้นสุด และข้อจำกัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 3,
+      "id": "F01.03",
+      "group": "F01",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F01.02"
+      ],
+      "original_task": "กำหนดหลักฐานความสำเร็จที่วัดได้",
+      "original_artifact": "acceptance ใน brief",
+      "original_acceptance": "ผู้ใช้ทดลองตามเงื่อนไขได้ ไม่ใช้คำว่า \"ดีขึ้น\" ลอยๆ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 4,
+      "id": "F02.01",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F01.03"
+      ],
+      "original_task": "สร้างโฟลเดอร์ทดลองและไฟล์ข้อความ",
+      "original_artifact": "workspace จริง",
+      "original_acceptance": "เปิดไฟล์ถูก path และไม่แตะไฟล์งานจริง; ก่อนแตะไฟล์ให้ยืนยัน workspace ฝึกที่แยกและอธิบายผลคำสั่ง ห้ามลบ/ทับของเดิม; safety bootstrap ไม่ใช่ prerequisite วน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 5,
+      "id": "F02.02",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F02.01"
+      ],
+      "original_task": "เปลี่ยนนามสกุลและตรวจ absolute/relative path",
+      "original_artifact": "ไฟล์สองแบบ",
+      "original_acceptance": "อธิบายว่า rename ไม่เท่ากับแปลง format",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 6,
+      "id": "F02.03",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F02.02"
+      ],
+      "original_task": "ใช้ editor/terminal อ่านและสร้างไฟล์",
+      "original_artifact": "ไฟล์จากคำสั่งจริง",
+      "original_acceptance": "ระบุ CWD, exit status และผลกระทบก่อนรัน; เพิ่ม: แยก editor/extension/terminal/shell; เปรียบเทียบ PowerShell/Bash จากคำสั่งอ่านไฟล์จริง ตรวจ provenance/permission extension",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 7,
+      "id": "F02.04",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F02.03"
+      ],
+      "original_task": "แก้ path ผิดใน sandbox",
+      "original_artifact": "คำสั่งที่แก้แล้ว",
+      "original_acceptance": "ทำซ้ำ error แล้วอ่านไฟล์สำเร็จ; ใช้ไฟล์ฝึกและ path ที่ไม่มีอยู่เท่านั้น; แสดง actual error แล้วอ่านได้สำเร็จ ไม่ใช้ delete/reset",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 8,
+      "id": "F03.01",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F02.04"
+      ],
+      "original_task": "สำรวจ OS และทรัพยากรอุปกรณ์",
+      "original_artifact": "inventory ที่ตรวจจริง",
+      "original_acceptance": "แยก CPU RAM storage process พร้อมค่าที่เห็น; เพิ่ม: แผนภาพ input→processing→output; ตรวจ OS/CPU/RAM/storage/GPU จริง อธิบาย WSL ภาพรวม ไม่บังคับติดตั้ง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 9,
+      "id": "F04.01",
+      "group": "F04",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F02.04"
+      ],
+      "original_task": "จำแนก public/private/secret จากไฟล์ทดลอง",
+      "original_artifact": "รายการข้อมูลที่แชร์ได้",
+      "original_acceptance": "secret สมมติไม่อยู่ในชุดที่จะเผยแพร่",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 10,
+      "id": "F05.01",
+      "group": "F05",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F01.03",
+        "F02.04"
+      ],
+      "original_task": "ให้ AI อธิบายข้อเสนอโดยไม่เขียนโค้ด",
+      "original_artifact": "คำสั่งงานและคำอธิบาย",
+      "original_acceptance": "แยกสิ่งที่ AI ทราบกับคาดเดา",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 11,
+      "id": "F03.02",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F03.01"
+      ],
+      "original_task": "เปิดปิดโปรแกรมและดู process",
+      "original_artifact": "บันทึกผลสังเกต",
+      "original_acceptance": "อธิบายไฟล์โปรแกรมกับ process ต่างกัน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 12,
+      "id": "F04.02",
+      "group": "F04",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F04.01"
+      ],
+      "original_task": "สร้าง .gitignore และ .env.example",
+      "original_artifact": "config ที่ไม่มีค่าลับ",
+      "original_acceptance": "ตรวจไฟล์ที่ถูกยกเว้นและไม่มี secret จริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 13,
+      "id": "F05.02",
+      "group": "F05",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F05.01"
+      ],
+      "original_task": "เปรียบเทียบคำตอบ AI กับหลักฐานจริง",
+      "original_artifact": "decision note ใน brief",
+      "original_acceptance": "หาข้อขัดแย้งหนึ่งข้อและแก้ prompt ตามหลักฐาน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 14,
+      "id": "F03.03",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F03.02"
+      ],
+      "original_task": "ตรวจ runtime และ PATH",
+      "original_artifact": "ผล version และ executable path",
+      "original_acceptance": "แยกไม่ติดตั้งกับ PATH ผิด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 15,
+      "id": "F04.03",
+      "group": "F04",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F04.02"
+      ],
+      "original_task": "ประเมินคำสั่งอ่าน/เขียน/ลบ/เครือข่าย",
+      "original_artifact": "task safety decision",
+      "original_acceptance": "ปฏิเสธคำสั่งทำลายนอก sandbox",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 16,
+      "id": "F03.04",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F03.03"
+      ],
+      "original_task": "รัน Hello ด้วย runtime ที่มี",
+      "original_artifact": "โปรแกรมและ output",
+      "original_acceptance": "แก้ข้อความแล้วรันใหม่; ไม่มี runtime ให้ BLOCKED",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 17,
+      "id": "F05.03",
+      "group": "F05",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F05.02",
+        "F04.03"
+      ],
+      "original_task": "กำหนดขอบเขตไฟล์และ acceptance ก่อนแก้",
+      "original_artifact": "task specification",
+      "original_acceptance": "ระบุ non-goal, permission, stop condition",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 18,
+      "id": "F06.01",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F02.04",
+        "F04.03"
+      ],
+      "original_task": "สร้าง repository และ commit ไฟล์ทดลอง",
+      "original_artifact": "commit แรก",
+      "original_acceptance": "status และ SHA ตรวจได้; เพิ่ม: แยก local Git/remote GitHub; repo ฝึก private เมื่ออนุญาต clone จริง ตรวจ remote/SHA",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 19,
+      "id": "F03.05",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F03.04"
+      ],
+      "original_task": "ตรวจ dependency จาก manifest",
+      "original_artifact": "รายการ dependency ของโปรแกรม",
+      "original_acceptance": "แยก runtime/library และ version ไม่รัน installer ไม่ทราบที่มา; เพิ่ม: แยก npm/pip/venv จาก manifest/executable จริง ไม่ติดตั้งอัตโนมัติ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 20,
+      "id": "F06.02",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F06.01"
+      ],
+      "original_task": "แก้ไฟล์แล้วอ่าน diff ก่อน commit",
+      "original_artifact": "reviewed commit",
+      "original_acceptance": "อธิบาย added/removed lines และผลที่ต้องการ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 21,
+      "id": "P06.01",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "F01.03",
+        "F05.03"
+      ],
+      "original_task": "เขียน user story และ functional requirement",
+      "original_artifact": "README requirements",
+      "original_acceptance": "ผูกกับ F01 และระบุหนึ่งเส้นทางผู้ใช้; เพิ่ม: แยก functional/nonfunctional requirement พร้อมเกณฑ์วัดได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 22,
+      "id": "F03.06",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F03.04",
+        "F04.03"
+      ],
+      "original_task": "รัน HTTP ขั้นแรก",
+      "original_artifact": "browser→local server→HTML/JSON trace",
+      "original_acceptance": "เปิด server จริง ตรวจ method/status/body, 200/404/500/connection failure; แยก API/DB ที่ยังไม่มี; bind loopback เท่านั้น ใช้ fixture ใน workspace แยก ตรวจสิทธิ์ก่อนรัน; หยุด server และตรวจ port ปิด; HTTP 500 ต้องใช้ handler ทดสอบที่ระบุ ไม่อ้างว่า static http.server สร้าง 500 เอง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 23,
+      "id": "F06.03",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F06.02"
+      ],
+      "original_task": "ทดลอง branch และกู้ไฟล์ใน sandbox",
+      "original_artifact": "branch/restore ที่ตรวจได้",
+      "original_acceptance": "ไฟล์ที่ไม่เกี่ยวข้องไม่เปลี่ยน; เพิ่ม: ตรวจ branch/upstream/remote; revert vs reset ในสำเนา ห้ามเขียนทับประวัติร่วม",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 24,
+      "id": "P06.02",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P06.01"
+      ],
+      "original_task": "จัด priority และ non-goals",
+      "original_artifact": "MVP scope",
+      "original_acceptance": "เลือกหนึ่งฟีเจอร์ที่เล็กที่สุดและอธิบายสิ่งที่ยังไม่ทำ; เพิ่ม: dependency/critical path/backlog ระบุงานที่พักได้และผลกระทบ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 25,
+      "id": "P06.03",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P06.02",
+        "F03.06"
+      ],
+      "original_task": "ร่างหน้าจอและ data flow",
+      "original_artifact": "wireframe/diagram",
+      "original_acceptance": "เส้นทาง input→output ครบและไม่เดา backend",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 26,
+      "id": "F06.05",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F06.03"
+      ],
+      "original_task": "รับส่ง Git อย่างปลอดภัย",
+      "original_artifact": "สองสำเนาฝึกและ remote history",
+      "original_acceptance": "fetch อ่าน diff/status ก่อน pull/push; dirty tree และ stop ก่อนเขียนทับ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 27,
+      "id": "F06.04",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "phase": "M02-foundations",
+      "required_prior_ids": [
+        "F06.03",
+        "F06.05"
+      ],
+      "original_task": "รับส่ง commit จากมือถือและคอม",
+      "original_artifact": "repo sync",
+      "original_acceptance": "SHA และเนื้อหาตรงกัน; ไม่แทนด้วยสอง clone ถ้าโจทย์ต้องสองอุปกรณ์",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 28,
+      "id": "P06.04",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P06.03"
+      ],
+      "original_task": "ให้ AI ทวน requirement แล้วแก้จุดคลุมเครือ",
+      "original_artifact": "accepted specification",
+      "original_acceptance": "ยืนยัน expected output และ test case ก่อน build",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 29,
+      "id": "P01.01",
+      "group": "P01",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "F01.03",
+        "F02.04",
+        "F05.03",
+        "P06.04"
+      ],
+      "original_task": "สร้าง index.html ที่แสดง product brief",
+      "original_artifact": "HTML page",
+      "original_acceptance": "เปิดจริงใน browser; เพิ่ม: เทียบ website/WebApp/app จากพฤติกรรมจริง ไม่ใช้ชื่อเครื่องมือแทนความหมาย",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 30,
+      "id": "P01.02",
+      "group": "P01",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P01.01"
+      ],
+      "original_task": "อ่าน tag/attribute และแก้ heading/link",
+      "original_artifact": "หน้าเว็บที่แก้ไข",
+      "original_acceptance": "อธิบายโค้ดที่เปลี่ยนและตรวจ link; เพิ่ม: ตรวจ id/class/href/alt ใน DOM; รูปไม่โหลดและ alt มีความหมาย",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 31,
+      "id": "P01.03",
+      "group": "P01",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P01.02"
+      ],
+      "original_task": "แก้ path asset ที่ผิด",
+      "original_artifact": "หน้าเว็บโหลดทรัพยากร",
+      "original_acceptance": "เห็น failure แล้ว fix โดยไม่แก้ไฟล์อื่น",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 32,
+      "id": "P02.01",
+      "group": "P02",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P01.03"
+      ],
+      "original_task": "จัด semantic structure และ selector",
+      "original_artifact": "HTML/CSS แยกไฟล์",
+      "original_acceptance": "selector ตรง element ที่ตั้งใจ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 33,
+      "id": "P03.01",
+      "group": "P03",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P01.03"
+      ],
+      "original_task": "สร้าง input label และปุ่ม",
+      "original_artifact": "form จริง",
+      "original_acceptance": "กรอกและใช้งาน keyboard ได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 34,
+      "id": "W02.01",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "P01.03",
+        "F03.05",
+        "F03.06"
+      ],
+      "original_task": "แยก URL DNS/IP port และ client/server",
+      "original_artifact": "network diagram จากสิ่งที่ตรวจได้",
+      "original_acceptance": "อธิบาย origin/path/port ไม่เดาข้อมูล",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 35,
+      "id": "P02.02",
+      "group": "P02",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P02.01"
+      ],
+      "original_task": "ทดลอง cascade และ box model",
+      "original_artifact": "หน้าเว็บที่จัดรูปแบบ",
+      "original_acceptance": "ทำนายผลเมื่อสอง rule ชนกัน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 36,
+      "id": "P03.02",
+      "group": "P03",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P03.01"
+      ],
+      "original_task": "ผูก event กับข้อความที่แสดง",
+      "original_artifact": "interactive form",
+      "original_acceptance": "ทำนาย output แล้วเปลี่ยนค่าจริง; guided micro-intro variable/string, element selection, event callback, input→output ก่อนแก้; ไม่ให้เครดิต mastery JavaScript ล่วงหน้า",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 37,
+      "id": "W02.02",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W02.01"
+      ],
+      "original_task": "รัน local HTTP endpoint และอ่าน headers",
+      "original_artifact": "request/response trace",
+      "original_acceptance": "200/404/500/connection failure แยกได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 38,
+      "id": "P02.03",
+      "group": "P02",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P02.02"
+      ],
+      "original_task": "ปรับ layout เบื้องต้นบนมือถือ",
+      "original_artifact": "responsive page",
+      "original_acceptance": "ไม่ overflow ที่ viewport ทดสอบ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 39,
+      "id": "P03.03",
+      "group": "P03",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P03.02"
+      ],
+      "original_task": "ทดลอง input ว่างและชนิดผิด",
+      "original_artifact": "ผลทดลอง failure",
+      "original_acceptance": "แยก bug กับ requirement ที่ยังไม่ระบุ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 40,
+      "id": "W02.03",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W02.02"
+      ],
+      "original_task": "เปรียบเทียบ HTML กับ JSON ใน Network",
+      "original_artifact": "response inspection",
+      "original_acceptance": "content-type/body และ method ตรงจริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 41,
+      "id": "P04.01",
+      "group": "P04",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P02.03",
+        "P03.03"
+      ],
+      "original_task": "สร้าง utility จากสูตรหรือรายการของตน",
+      "original_artifact": "calculator/search app",
+      "original_acceptance": "กรณีปกติตรง requirement; guided micro-intro number conversion, function/conditional ตามโจทย์; ใช้กรณีค่าที่คำนวณด้วยมือได้; ผู้เรียนเปลี่ยนค่าด้วยตนเอง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 42,
+      "id": "W02.04",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W02.03"
+      ],
+      "original_task": "ทดลอง GET/POST และ HTTPS concept",
+      "original_artifact": "HTTP contract example",
+      "original_acceptance": "ระบุ method, status, auth และขอบเขต transport",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 43,
+      "id": "P04.02",
+      "group": "P04",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P04.01"
+      ],
+      "original_task": "อ่านเส้นทาง input→function→output",
+      "original_artifact": "annotated code หรือคำอธิบายสั้น",
+      "original_acceptance": "ชี้จุดที่ AI แก้และทำนายผล",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 44,
+      "id": "D01.01",
+      "group": "D01",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "W02.04",
+        "F04.03"
+      ],
+      "original_task": "ตรวจนโยบายและสิทธิ์ source",
+      "original_artifact": "source permission record",
+      "original_acceptance": "ไม่ดึงเมื่อสิทธิ์ไม่ชัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 45,
+      "id": "P04.03",
+      "group": "P04",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P04.02"
+      ],
+      "original_task": "เปลี่ยนเงื่อนไขหนึ่งอย่างและรันซ้ำ",
+      "original_artifact": "utility รุ่นแก้ไข",
+      "original_acceptance": "กรณีเดิมยังทำงาน; เคสผิดปกติระบุชัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 46,
+      "id": "D01.02",
+      "group": "D01",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D01.01"
+      ],
+      "original_task": "สำรวจ HTML dynamic/Network/content type",
+      "original_artifact": "source map",
+      "original_acceptance": "observed/unknown แยก; ไม่เดา hidden API",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 47,
+      "id": "P05.01",
+      "group": "P05",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "F06.04",
+        "P04.03"
+      ],
+      "original_task": "เขียนวิธีเปิดโปรแกรมลง README",
+      "original_artifact": "run instructions",
+      "original_acceptance": "คนอื่นเปิดตามขั้นตอนได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 48,
+      "id": "D01.03",
+      "group": "D01",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D01.02"
+      ],
+      "original_task": "ตรวจ pagination และ rate policy",
+      "original_artifact": "collection plan",
+      "original_acceptance": "ขอบเขตและ stop/retry ชัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 49,
+      "id": "P05.02",
+      "group": "P05",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P05.01"
+      ],
+      "original_task": "commit และเปิด preview หรือ deploy ที่อนุญาต",
+      "original_artifact": "usable URL/local app",
+      "original_acceptance": "อ่านกลับ SHA และทดสอบจริง; แยก local/hosted",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 50,
+      "id": "P05.03",
+      "group": "P05",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P05.02"
+      ],
+      "original_task": "ทดลองใช้งานบนมือถือและแก้ข้อผิดพลาด",
+      "original_artifact": "release candidate ขนาดเล็ก",
+      "original_acceptance": "ผู้ใช้ทำงานหลักสำเร็จ; ระบุข้อจำกัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 51,
+      "id": "P07.01",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P05.03",
+        "P06.04"
+      ],
+      "original_task": "เขียน current state จาก Git และผลรัน",
+      "original_artifact": "SESSION_STATE/README section",
+      "original_acceptance": "ระบุ SHA, observed result, known issue, next",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 52,
+      "id": "P07.02",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P07.01"
+      ],
+      "original_task": "กำหนด AI rules และ context เท่าที่จำเป็น",
+      "original_artifact": "AGENTS/CONTEXT หรือส่วนใน README",
+      "original_acceptance": "ไม่มีไฟล์ซ้ำหน้าที่; ไม่ส่ง secret",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 53,
+      "id": "P07.03",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P07.02"
+      ],
+      "original_task": "ส่งต่อ AI อีกตัวด้วย task เดียว",
+      "original_artifact": "verified handoff",
+      "original_acceptance": "AI ระบุ baseline และแก้ในขอบเขตโดยไม่เริ่มใหม่",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 54,
+      "id": "C01.01",
+      "group": "C01",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "P03.03",
+        "P07.03"
+      ],
+      "original_task": "แก้ตัวแปร const/let และชนิดข้อมูล",
+      "original_artifact": "program snippet ใน utility",
+      "original_acceptance": "ทำนายผลและบอกชนิดก่อนรัน; เพิ่ม: ทดสอบ number/string/boolean/null/undefined และอธิบายค่า",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 55,
+      "id": "P07.04",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P07.03"
+      ],
+      "original_task": "แก้ไฟล์จาก github.dev และส่งต่อ",
+      "original_artifact": "diff/commit/handoff",
+      "original_acceptance": "editor ไม่ใช่ runtime; เปิด commit เดียวบนคอมจริง; ไม่มี secret",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 56,
+      "id": "P07.05",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "phase": "M03-interactive-web",
+      "required_prior_ids": [
+        "P07.03"
+      ],
+      "original_task": "ตรวจความจำเป็น framework",
+      "original_artifact": "decision note/diff",
+      "original_acceptance": "เทียบ requirement กับทางเลือกง่ายกว่า ปฏิเสธ dependency ไม่จำเป็น",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 57,
+      "id": "C01.02",
+      "group": "C01",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C01.01"
+      ],
+      "original_task": "ทดลอง operator และ string conversion",
+      "original_artifact": "formula tests",
+      "original_acceptance": "แยก number/string และผลผิดปกติ; เพิ่ม: string/template literal จาก input ตรวจผลก่อนหลัง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 58,
+      "id": "C01.03",
+      "group": "C01",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C01.02"
+      ],
+      "original_task": "แก้สูตรด้วย input ใหม่",
+      "original_artifact": "updated utility",
+      "original_acceptance": "ค่าปกติและขอบเขตตรง expected",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 59,
+      "id": "C02.01",
+      "group": "C02",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C01.03"
+      ],
+      "original_task": "ทดลอง comparison Boolean และ logical operator",
+      "original_artifact": "truth table ที่รันจริง",
+      "original_acceptance": "ผลทุกกรณีตรงเงื่อนไข",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 60,
+      "id": "C02.02",
+      "group": "C02",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C02.01"
+      ],
+      "original_task": "เขียน if/else หรือ switch สำหรับ business rule",
+      "original_artifact": "validation function",
+      "original_acceptance": "reject invalid/empty; normal ผ่าน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 61,
+      "id": "C02.03",
+      "group": "C02",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C02.02"
+      ],
+      "original_task": "เปลี่ยนขอบเขตและเขียน boundary test",
+      "original_artifact": "validation tests",
+      "original_acceptance": "ค่าขอบเขตสองฝั่งถูกต้อง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 62,
+      "id": "C03.01",
+      "group": "C03",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C02.03"
+      ],
+      "original_task": "สร้าง array/object จากข้อมูลทดลอง",
+      "original_artifact": "data list",
+      "original_acceptance": "อ่าน property และ index ถูกต้อง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 63,
+      "id": "W01.01",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "P02.03",
+        "C02.03"
+      ],
+      "original_task": "อ่าน DOM tree และ querySelector",
+      "original_artifact": "DOM inspection",
+      "original_acceptance": "selector เลือก element ถูกต้อง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 64,
+      "id": "C03.02",
+      "group": "C03",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C03.01"
+      ],
+      "original_task": "รัน loop/map/filter/reduce ตามโจทย์",
+      "original_artifact": "filtered list/total",
+      "original_acceptance": "ทำนายจำนวนผลและผลรวม",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 65,
+      "id": "W01.02",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W01.01"
+      ],
+      "original_task": "จัดการ form submit/event",
+      "original_artifact": "search form",
+      "original_acceptance": "หนึ่ง event ต่อการกระทำ; prevent unintended submit",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 66,
+      "id": "W01.04",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W01.01"
+      ],
+      "original_task": "ตรวจ HTML source/DOM/XPath",
+      "original_artifact": "ผลตรวจ node",
+      "original_acceptance": "เทียบ source กับ DOM หลัง JS; selector/XPath กรณีพบและไม่พบ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 67,
+      "id": "C03.03",
+      "group": "C03",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C03.02"
+      ],
+      "original_task": "เพิ่ม query ที่ไม่พบและข้อมูลซ้ำ",
+      "original_artifact": "search utility",
+      "original_acceptance": "empty/duplicate handling ตรงข้อกำหนด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 68,
+      "id": "W01.03",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W01.02",
+        "W01.04"
+      ],
+      "original_task": "render ผลจาก array",
+      "original_artifact": "dynamic list",
+      "original_acceptance": "normal/empty และแก้ stale UI",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 69,
+      "id": "C04.01",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C03.03"
+      ],
+      "original_task": "แยกสูตรเป็น function parameter/return",
+      "original_artifact": "reusable function",
+      "original_acceptance": "เรียกหลาย input ได้โดยไม่แก้ global",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 70,
+      "id": "C06.01",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C03.03",
+        "F03.05"
+      ],
+      "original_task": "รัน Python และแยก list/dict",
+      "original_artifact": "script จริง",
+      "original_acceptance": "อธิบายผล loop และ type; เพิ่ม: รัน Python indentation/print/comment, string/number/boolean; syntax failure แล้วแก้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 71,
+      "id": "W04.01",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "P02.03",
+        "W01.03"
+      ],
+      "original_task": "กำหนดสี ฟอนต์ spacing จากผู้ใช้จริง",
+      "original_artifact": "design tokens",
+      "original_acceptance": "อ่านภาษาไทยง่าย และ contrast ผ่านเกณฑ์ที่เลือก",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 72,
+      "id": "B03.01",
+      "group": "B03",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "C03.03"
+      ],
+      "original_task": "ออกแบบ entities และ PK/FK",
+      "original_artifact": "ERD",
+      "original_acceptance": "cardinality และ keys มีเหตุผล; เพิ่ม: ERD fixture source/document/version/section/judgment พร้อม cardinality/PK/FK",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 73,
+      "id": "C04.02",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C04.01"
+      ],
+      "original_task": "ทดลอง scope และ module import",
+      "original_artifact": "สองไฟล์ที่ทำงานร่วมกัน",
+      "original_acceptance": "แก้ import ผิดแล้วรันได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 74,
+      "id": "W04.02",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W04.01"
+      ],
+      "original_task": "สร้าง responsive layout ด้วย Flex/Grid",
+      "original_artifact": "responsive component",
+      "original_acceptance": "keyboard/focus และ viewport test",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 75,
+      "id": "B03.02",
+      "group": "B03",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B03.01"
+      ],
+      "original_task": "แยกข้อมูลซ้ำด้วย normalization",
+      "original_artifact": "schema draft",
+      "original_acceptance": "ป้องกัน orphan/duplicate ตาม requirement",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 76,
+      "id": "C06.04",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C06.01"
+      ],
+      "original_task": "แยก Python function",
+      "original_artifact": "สคริปต์ parameter/return",
+      "original_acceptance": "รันสอง input และเคสผิดชนิด; อธิบาย return และแก้เอง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 77,
+      "id": "C06.02",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C06.01",
+        "C06.04"
+      ],
+      "original_task": "อ่าน JSON ภาษาไทยและ serialize",
+      "original_artifact": "JSON output",
+      "original_acceptance": "เทียบข้อมูลอ่านกลับตรงต้นฉบับ; เพิ่ม: JS JSON.parse/stringify เทียบ Python json load/dump และ object/dict; malformed และ round trip ไทย",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 78,
+      "id": "W04.03",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W04.02"
+      ],
+      "original_task": "ตรวจ form error และ reduced motion",
+      "original_artifact": "accessible UI",
+      "original_acceptance": "ไม่ใช้สีอย่างเดียวสื่อ error; reduced motion ทำงาน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 79,
+      "id": "B03.03",
+      "group": "B03",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B03.02"
+      ],
+      "original_task": "สร้าง constraints ใน DB ทดลอง",
+      "original_artifact": "DDL + table",
+      "original_acceptance": "ทดสอบ unique/not null/FK fail จริง; เพิ่ม: CHECK/unique/not null/FK; negative insert/update ต้องถูกปฏิเสธ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 80,
+      "id": "C04.04",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C04.02"
+      ],
+      "original_task": "เทียบ algorithm เบื้องต้น",
+      "original_artifact": "สองวิธีค้นรายการและผลนับงาน",
+      "original_acceptance": "อธิบายขั้นตอน/Big-O จากขนาด input ไม่เดา benchmark",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 81,
+      "id": "C04.03",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C04.02",
+        "C04.04"
+      ],
+      "original_task": "แยก logic จาก UI",
+      "original_artifact": "refactored utility",
+      "original_acceptance": "behavior เดิมผ่าน tests",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 82,
+      "id": "C06.03",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C06.02"
+      ],
+      "original_task": "จัดการ path/encoding/exception",
+      "original_artifact": "file reader",
+      "original_acceptance": "missing/invalid JSON แสดง error โดยไม่ทับ source",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 83,
+      "id": "W04.04",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W04.03"
+      ],
+      "original_task": "ทำ UI audit แล้วแก้เฉพาะจุด",
+      "original_artifact": "refined design",
+      "original_acceptance": "เปรียบเทียบก่อนหลังตาม task ไม่ใช่ความสวยลอยๆ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 84,
+      "id": "B04.01",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B03.03"
+      ],
+      "original_task": "รัน SELECT/WHERE/ORDER",
+      "original_artifact": "query set",
+      "original_acceptance": "ผลอ่านตรง expected records",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 85,
+      "id": "C05.01",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C04.03",
+        "F06.04"
+      ],
+      "original_task": "ทำให้ bug ที่ทราบเกิดซ้ำ",
+      "original_artifact": "failing reproduction",
+      "original_acceptance": "expected/actual และ stack trace ตรวจได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 86,
+      "id": "W03.01",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W01.03",
+        "W02.04",
+        "C04.03"
+      ],
+      "original_task": "รัน Promise/async/await จาก endpoint ทดลอง",
+      "original_artifact": "async reader",
+      "original_acceptance": "ทำนายลำดับ pending และ resolved",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 87,
+      "id": "W05.01",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "C04.03"
+      ],
+      "original_task": "เพิ่ม primitive/interface ให้ model",
+      "original_artifact": "typed model",
+      "original_acceptance": "type checker ปฏิเสธ input ผิด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 88,
+      "id": "B01.01",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "W02.04",
+        "C04.03"
+      ],
+      "original_task": "ตรวจ Node/npm และ dependency lock",
+      "original_artifact": "backend workspace",
+      "original_acceptance": "version/lockfile และ script ที่ใช้จริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 89,
+      "id": "B04.02",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B04.01"
+      ],
+      "original_task": "ทำ INSERT UPDATE DELETE ใน sandbox",
+      "original_artifact": "CRUD records",
+      "original_acceptance": "อ่านกลับและจำกัด WHERE ถูกต้อง; เพิ่ม: preview SELECT/WHERE และ transaction/rollback ก่อน UPDATE/DELETE disposable DB",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 90,
+      "id": "X05.01",
+      "group": "X05",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "W04.04",
+        "P05.03"
+      ],
+      "original_task": "เลือกชิ้นงานและสร้าง diagram จาก code จริง",
+      "original_artifact": "SVG/diagram",
+      "original_acceptance": "ความสัมพันธ์ตรง source",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 91,
+      "id": "W04.05",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W04.04",
+        "W02.04"
+      ],
+      "original_task": "ตรวจ SEO และโหลดเว็บ",
+      "original_artifact": "metadata/ผลวัดโหลดจริง",
+      "original_acceptance": "title/meta/semantic/Network ก่อนหลังสภาพเดียวกัน ไม่อ้าง ranking",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 92,
+      "id": "C05.02",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C05.01"
+      ],
+      "original_task": "ตั้ง breakpoint/console เพื่อหาต้นเหตุ",
+      "original_artifact": "debug trace",
+      "original_acceptance": "อธิบายค่าที่ผิดและตำแหน่ง ไม่แก้สุ่ม",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 93,
+      "id": "W03.02",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W03.01"
+      ],
+      "original_task": "สร้าง fetch client พร้อม error handling",
+      "original_artifact": "connected UI",
+      "original_acceptance": "loading/success/empty/error แยกจริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 94,
+      "id": "W05.02",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W05.01"
+      ],
+      "original_task": "ทดลอง union/optional/narrowing",
+      "original_artifact": "typed parser",
+      "original_acceptance": "ครอบคลุม unknown และ missing value",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 95,
+      "id": "B01.02",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B01.01"
+      ],
+      "original_task": "สร้าง server endpoint และ port",
+      "original_artifact": "local API",
+      "original_acceptance": "เรียกจาก client ได้จริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 96,
+      "id": "B04.03",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B04.02"
+      ],
+      "original_task": "ใช้ JOIN/aggregate/subquery/CTE",
+      "original_artifact": "report query",
+      "original_acceptance": "จำนวนแถว/ผลรวมถูก; อธิบาย intermediate",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 97,
+      "id": "X05.02",
+      "group": "X05",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X05.01"
+      ],
+      "original_task": "สร้าง explainer หรือ video เมื่อมีเหตุผล",
+      "original_artifact": "digital media",
+      "original_acceptance": "ตรวจข้อเท็จจริง ลิขสิทธิ์ accessibility/cost",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 98,
+      "id": "C05.03",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C05.02"
+      ],
+      "original_task": "สร้าง assertion/test ก่อนแก้",
+      "original_artifact": "failing test",
+      "original_acceptance": "test ล้มเพราะ bug ที่ตั้งใจ ไม่ใช่ syntax ผิด; เพิ่ม: test จับพฤติกรรมผิดจริง; แสดง false pass แล้วแก้ assertion ให้ fail ก่อน fix",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 99,
+      "id": "W03.03",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W03.02"
+      ],
+      "original_task": "ทดลอง request ช้าและเปลี่ยน query",
+      "original_artifact": "stale-response fix",
+      "original_acceptance": "ผลเก่าไม่ทับคำค้นล่าสุด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 100,
+      "id": "W05.03",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W05.02"
+      ],
+      "original_task": "เพิ่ม runtime validation ที่ API boundary",
+      "original_artifact": "type + validator",
+      "original_acceptance": "JSON ผิดรูปไม่ผ่านแม้ compile ผ่าน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 101,
+      "id": "B01.03",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B01.02"
+      ],
+      "original_task": "กำหนด REST method/status/response schema",
+      "original_artifact": "API contract",
+      "original_acceptance": "success/error ตัวอย่างตรงสัญญา",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 102,
+      "id": "B04.04",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B04.03"
+      ],
+      "original_task": "ใช้ parameterized query และ index",
+      "original_artifact": "safe query/plan",
+      "original_acceptance": "input เป็นข้อมูลไม่ใช่ SQL; วัด plan ก่อนหลัง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 103,
+      "id": "C05.04",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "phase": "M04-programming",
+      "required_prior_ids": [
+        "C05.03"
+      ],
+      "original_task": "แก้เฉพาะจุดและทดสอบโจทย์ใหม่",
+      "original_artifact": "bug fix + regression",
+      "original_acceptance": "test เดิมและใหม่ผ่าน; ผู้เรียนอธิบาย diff",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 104,
+      "id": "W03.04",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W03.03"
+      ],
+      "original_task": "ทดสอบ cancellation และ timeout",
+      "original_artifact": "async regression",
+      "original_acceptance": "ไม่แสดง success เมื่อ request fail",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 105,
+      "id": "B01.04",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B01.03"
+      ],
+      "original_task": "เพิ่ม route/middleware ตามขอบเขต",
+      "original_artifact": "API module",
+      "original_acceptance": "ทดสอบ route ไม่พบและ input ผิด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 106,
+      "id": "B05.01",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B04.04",
+        "F06.04"
+      ],
+      "original_task": "อ่าน schema/migration history ก่อนเปลี่ยน",
+      "original_artifact": "migration decision",
+      "original_acceptance": "ระบุ existing column และ impact",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 107,
+      "id": "W05.04",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W05.03"
+      ],
+      "original_task": "ออกแบบ type เอกสารหลายฉบับ",
+      "original_artifact": "typed fixture Law/Section/Judgment/Version",
+      "original_acceptance": "type/JSON validation; สมมติไม่อ้างกฎหมายจริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 108,
+      "id": "B02.01",
+      "group": "B02",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B01.04",
+        "C02.03"
+      ],
+      "original_task": "validate input ฝั่ง server",
+      "original_artifact": "validation middleware",
+      "original_acceptance": "client ข้าม validation ก็ยัง reject",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 109,
+      "id": "B05.02",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B05.01"
+      ],
+      "original_task": "สร้าง migration เพิ่ม field ใน DB ทดลอง",
+      "original_artifact": "migration version",
+      "original_acceptance": "fresh install และ upgrade สำเร็จ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 110,
+      "id": "B06.01",
+      "group": "B06",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "F03.05",
+        "B01.04"
+      ],
+      "original_task": "สร้างและรัน image/container",
+      "original_artifact": "Dockerfile + running container",
+      "original_acceptance": "inspect port/process และ stop ได้; เพิ่ม: Dockerfile/build context; build/run actual port ใน sandbox ไม่เผย secret",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 111,
+      "id": "A01.01",
+      "group": "A01",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "W03.04",
+        "F05.03"
+      ],
+      "original_task": "ทดลอง LLM output และ context ด้วยข้อมูลสมมติ",
+      "original_artifact": "model experiment",
+      "original_acceptance": "แยก deterministic จาก probabilistic",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 112,
+      "id": "W03.05",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W03.04",
+        "C06.03"
+      ],
+      "original_task": "อ่านเอกสาร HTTP ด้วย Python Requests และเว็บ",
+      "original_artifact": "reader หนึ่งรายการ/raw response",
+      "original_acceptance": "status/encoding/URL/text; authorized source แยก local fixture; failure ไม่อ้างสำเร็จ; ใช้ local fixture เป็น default; source ภายนอกต้องตรวจสิทธิ์และขอบเขต/stop ก่อน request, ไม่ข้ามการจำกัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 113,
+      "id": "D02.05",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D01.03",
+        "C06.03",
+        "W03.04"
+      ],
+      "original_task": "HTTP client/raw response",
+      "original_artifact": "Requests bytes/URL/status; HTTPX ทางเลือก",
+      "original_acceptance": "byte/hash/metadata ก่อน parse; timeout/error ไม่เลี่ยง policy",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 114,
+      "id": "W06.01",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W03.04",
+        "W05.03",
+        "W03.05"
+      ],
+      "original_task": "สร้าง JSX component พร้อม props",
+      "original_artifact": "reader component",
+      "original_acceptance": "แสดงข้อมูลสองชุดโดยไม่ copy logic",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 115,
+      "id": "B02.02",
+      "group": "B02",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B02.01"
+      ],
+      "original_task": "สร้าง error response ที่ไม่เปิด secret",
+      "original_artifact": "error handler",
+      "original_acceptance": "status เหมาะสมและ stack ไม่รั่ว",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 116,
+      "id": "B05.03",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B05.02"
+      ],
+      "original_task": "ทดลอง transaction rollback และ upsert",
+      "original_artifact": "transaction tests",
+      "original_acceptance": "fail ไม่ทิ้งข้อมูลครึ่งหนึ่ง; import ซ้ำไม่ซ้ำ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 117,
+      "id": "B06.02",
+      "group": "B06",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B06.01"
+      ],
+      "original_task": "เชื่อม container กับ local DB ผ่าน network",
+      "original_artifact": "network config",
+      "original_acceptance": "อธิบาย localhost กับ service name",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 118,
+      "id": "D02.01",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D01.03",
+        "C06.03",
+        "W03.04",
+        "D02.05"
+      ],
+      "original_task": "ดึง response ที่อนุญาตหนึ่งรายการหรือ fixture",
+      "original_artifact": "raw response + hash",
+      "original_acceptance": "เก็บ bytes ไม่เปลี่ยน; ระบุ mode",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 119,
+      "id": "A01.02",
+      "group": "A01",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A01.01"
+      ],
+      "original_task": "เปรียบเทียบ prompt ที่มี/ไม่มีหลักฐาน",
+      "original_artifact": "prompt test",
+      "original_acceptance": "ระบุ hallucination/uncertainty ไม่สรุปจากตัวอย่างเดียว",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 120,
+      "id": "W06.02",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W06.01"
+      ],
+      "original_task": "ใช้ list rendering และ key",
+      "original_artifact": "result cards",
+      "original_acceptance": "เพิ่ม/ลบ/สลับโดย state ไม่เพี้ยน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 121,
+      "id": "B02.03",
+      "group": "B02",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B02.02"
+      ],
+      "original_task": "ทดลอง log กับ invalid request",
+      "original_artifact": "diagnostic evidence",
+      "original_acceptance": "สัมพันธ์ error กับ request เดียว",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 122,
+      "id": "B05.04",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B05.03"
+      ],
+      "original_task": "กู้ schema/data จากสำรองและตรวจ readback",
+      "original_artifact": "recovery evidence",
+      "original_acceptance": "ไม่อ้าง rollback ที่ยังไม่ทดสอบ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 123,
+      "id": "B06.03",
+      "group": "B06",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B06.02"
+      ],
+      "original_task": "ทดลอง volume และ restart",
+      "original_artifact": "persisted data",
+      "original_acceptance": "readback ก่อนหลังตรง; ไม่ลบ volume จริง; เพิ่ม: named volume vs bind mount/path/permission; restart/readback",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 124,
+      "id": "A01.03",
+      "group": "A01",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A01.02"
+      ],
+      "original_task": "ตรวจ token/cost/privacy และ structured response",
+      "original_artifact": "provider decision",
+      "original_acceptance": "ข้อมูลจริงไม่ส่งโดยพลการ; cost unknown เมื่อวัดไม่ได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 125,
+      "id": "D02.06",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D02.01"
+      ],
+      "original_task": "BeautifulSoup/regex fixture",
+      "original_artifact": "parser/expected fields",
+      "original_acceptance": "เทียบ DOM/text; regex เฉพาะ pattern; missing/error รายงาน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 126,
+      "id": "W06.03",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W06.02"
+      ],
+      "original_task": "สร้าง useState และ derived state",
+      "original_artifact": "filter UI",
+      "original_acceptance": "เปลี่ยน query แล้วผลตรง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 127,
+      "id": "B07.01",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B06.03",
+        "B05.04"
+      ],
+      "original_task": "เขียน Compose ให้ app+db",
+      "original_artifact": "compose.yaml",
+      "original_acceptance": "บริการขึ้นตาม dependency และ health",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 128,
+      "id": "D02.02",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D02.01",
+        "D02.06"
+      ],
+      "original_task": "ใช้ DOM selector/XPath/JSON parser",
+      "original_artifact": "extractor output",
+      "original_acceptance": "เทียบ fields กับ source จริงหรือ fixture",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 129,
+      "id": "W06.04",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W06.03"
+      ],
+      "original_task": "ตรวจ effect/dependency และ event",
+      "original_artifact": "React integration fix",
+      "original_acceptance": "ไม่เกิด request ซ้ำจาก effect ที่ควบคุมผิด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 130,
+      "id": "B07.02",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B07.01"
+      ],
+      "original_task": "ดู logs/config และแก้ connection error",
+      "original_artifact": "running stack",
+      "original_acceptance": "แยก readiness จาก process running",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 131,
+      "id": "D02.03",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D02.02"
+      ],
+      "original_task": "ทดลอง malformed response และ encoding",
+      "original_artifact": "parser errors",
+      "original_acceptance": "reject/quarantine ไม่แต่งข้อความ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 132,
+      "id": "D02.04",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D02.03"
+      ],
+      "original_task": "ทดลอง dynamic page ด้วย Playwright หากจำเป็น",
+      "original_artifact": "observed extraction",
+      "original_acceptance": "รันจริงตามสิทธิ์; ไม่ bypass",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 133,
+      "id": "W06.05",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W06.04"
+      ],
+      "original_task": "ประกอบ SearchBar ResultCard Reader",
+      "original_artifact": "component tree/ผลค้น",
+      "original_acceptance": "query ปกติ/ว่าง/ไม่พบ; props ถูกต้อง stale state ไม่ทับ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 134,
+      "id": "B07.04",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B07.02"
+      ],
+      "original_task": "ตรวจ Compose readiness/health check",
+      "original_artifact": "Compose config/service logs",
+      "original_acceptance": "เริ่ม app เมื่อ DB พร้อม; ทำ service ไม่พร้อม สังเกต failure/recovery",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 135,
+      "id": "B07.03",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B07.02",
+        "B07.04"
+      ],
+      "original_task": "restart stack แล้วตรวจข้อมูล",
+      "original_artifact": "persistent stack",
+      "original_acceptance": "ข้อมูลไม่หายและ config ไม่มี secret",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 136,
+      "id": "D03.01",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D02.04"
+      ],
+      "original_task": "สำรวจ OCS catalog และ native record",
+      "original_artifact": "authorized source record",
+      "original_acceptance": "source ID URL version ตรงต้นทาง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 137,
+      "id": "D04.01",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D02.04"
+      ],
+      "original_task": "สำรวจ Deka catalog และข้อความสั้น/ยาว",
+      "original_artifact": "source record",
+      "original_acceptance": "เลขฎีกา ปี metadata และสิทธิ์ถูก",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 138,
+      "id": "D05.01",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D02.04",
+        "B05.04"
+      ],
+      "original_task": "สร้าง parser/normalization แยก raw derived",
+      "original_artifact": "versioned parser",
+      "original_acceptance": "offset/lineage/hash อ่านกลับได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 139,
+      "id": "W06.06",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W06.05",
+        "W05.04"
+      ],
+      "original_task": "reader แสดงลำดับข้อความและอ้างอิง",
+      "original_artifact": "มาตรา/วรรค/เชิงอรรถ/source/version fixture",
+      "original_acceptance": "เปิด citation ตรง record/ฉบับ; original/derived แยก; missing ระบุข้อจำกัด ไม่ต้อง LLM",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 140,
+      "id": "W07.01",
+      "group": "W07",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W06.04",
+        "W04.04",
+        "W06.06",
+        "W04.05",
+        "P07.04",
+        "P07.05"
+      ],
+      "original_task": "สร้าง route index/list/detail",
+      "original_artifact": "Next app หรือ framework ที่ตกลง",
+      "original_acceptance": "direct URL/reload/404 ถูกต้อง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 141,
+      "id": "B08.01",
+      "group": "B08",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B02.03",
+        "B04.04",
+        "W03.04",
+        "B07.03"
+      ],
+      "original_task": "เชื่อม UI→API→DB",
+      "original_artifact": "full-stack vertical slice",
+      "original_acceptance": "บันทึกแล้วอ่านกลับจริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 142,
+      "id": "D04.02",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D04.01"
+      ],
+      "original_task": "แยกข้อความต้นฉบับกับ issue สรุป",
+      "original_artifact": "Deka adapter",
+      "original_acceptance": "ไม่แต่งข้อความที่หาย; raw hash ตรง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 143,
+      "id": "D03.04",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D03.01"
+      ],
+      "original_task": "OCS native metadata/hierarchy/version",
+      "original_artifact": "raw→structured record/source map",
+      "original_acceptance": "URL/ID/ฉบับ/วันที่/ภาคลักษณะหมวดส่วน/เชิงอรรถบทเฉพาะกาลแนบท้าย; unknown; no PDF/OCR",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 144,
+      "id": "D05.05",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D05.01"
+      ],
+      "original_task": "versioned parser/source offsets",
+      "original_artifact": "raw/derived mapping/parser version",
+      "original_acceptance": "regex pattern มาตรา/เลขฎีกา; offsets ย้อน raw; unsupported รายงาน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 145,
+      "id": "W07.02",
+      "group": "W07",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W07.01"
+      ],
+      "original_task": "แยก server/client component และข้อมูล",
+      "original_artifact": "routing demo",
+      "original_acceptance": "ไม่ส่ง secret ไป browser",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 146,
+      "id": "B08.02",
+      "group": "B08",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B08.01"
+      ],
+      "original_task": "ทดสอบ input ผิดและ DB unavailable",
+      "original_artifact": "integration tests",
+      "original_acceptance": "UI ไม่รายงาน success เท็จ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 147,
+      "id": "D03.02",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D03.01",
+        "D03.04"
+      ],
+      "original_task": "แยกมาตรา/วรรค/เชิงอรรถ/ฉบับโดยรักษา raw",
+      "original_artifact": "OCS adapter",
+      "original_acceptance": "เทียบทุก block ของตัวอย่างและ offsets",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 148,
+      "id": "D04.03",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D04.02"
+      ],
+      "original_task": "ตรวจ coverage และ provenance",
+      "original_artifact": "coverage report",
+      "original_acceptance": "ไม่อ้างครบทุกปีจากตัวอย่าง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 149,
+      "id": "D05.02",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D05.01",
+        "D05.05"
+      ],
+      "original_task": "นำเข้าด้วย dedup/upsert transaction",
+      "original_artifact": "ETL pipeline",
+      "original_acceptance": "rerun ไม่สร้างซ้ำ; partial fail rollback",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 150,
+      "id": "W07.03",
+      "group": "W07",
+      "level": 4,
+      "track": "WEB",
+      "phase": "M05-frontend",
+      "required_prior_ids": [
+        "W07.02"
+      ],
+      "original_task": "build และรัน preview",
+      "original_artifact": "frontend release",
+      "original_acceptance": "build และ user journey จริง; ไม่ถือ dev เป็น production",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 151,
+      "id": "B08.03",
+      "group": "B08",
+      "level": 5,
+      "track": "WEB",
+      "phase": "M06-backend",
+      "required_prior_ids": [
+        "B08.02"
+      ],
+      "original_task": "อ่าน architecture/data flow จาก runtime",
+      "original_artifact": "as-built map",
+      "original_acceptance": "ชี้ไฟล์และ boundaries ตามจริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 152,
+      "id": "D03.03",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D03.02"
+      ],
+      "original_task": "ตรวจ coverage/missingness",
+      "original_artifact": "integrity evidence",
+      "original_acceptance": "ไม่ใช้ PDF/OCR; ข้อมูลขาดระบุ unknown",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 153,
+      "id": "D05.03",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D05.02"
+      ],
+      "original_task": "สร้าง checkpoint/retry/backoff ตาม policy",
+      "original_artifact": "recoverable import",
+      "original_acceptance": "interrupt/resume ทดสอบจริง; เพิ่ม: crawler ขอบเขตเล็ก authorized pagination/dedup/checkpoint หยุด rate limit/permission block",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 154,
+      "id": "D04.04",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D04.03"
+      ],
+      "original_task": "Deka short/long/provenance",
+      "original_artifact": "raw URL/date/ID/comparison",
+      "original_acceptance": "readback ทั้งสองชนิดตามต้นทาง; missing/blocked ไม่แต่ง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 155,
+      "id": "S01.01",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "B08.03",
+        "F04.03"
+      ],
+      "original_task": "สำรวจ Supabase local/hosted และ project config",
+      "original_artifact": "environment map",
+      "original_acceptance": "ระบุ target และ cost/permission ก่อน write",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 156,
+      "id": "D05.04",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D05.03"
+      ],
+      "original_task": "ตรวจ incremental update และ quarantine",
+      "original_artifact": "validated dataset",
+      "original_acceptance": "missing/changed version แยก; ไม่ทับ source",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 157,
+      "id": "R01.01",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "B08.03",
+        "C05.04"
+      ],
+      "original_task": "อ่าน as-built modules/dependencies จาก repo",
+      "original_artifact": "architecture map",
+      "original_acceptance": "ไฟล์และ boundaries ตรง runtime",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 158,
+      "id": "D03.05",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D03.03"
+      ],
+      "original_task": "OCS adapter source comparison",
+      "original_artifact": "native readback/section comparison",
+      "original_acceptance": "ข้อความ/โครงสร้างตรง authorized source; fixture ไม่แทนจริง; legal review แยก",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 159,
+      "id": "S01.02",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S01.01"
+      ],
+      "original_task": "ใช้ Dashboard/SQL editor/CLI ที่ได้รับอนุญาต",
+      "original_artifact": "local schema inspection",
+      "original_acceptance": "ตรวจ schema จริงและ version",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 160,
+      "id": "D06.01",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D05.04",
+        "C06.03"
+      ],
+      "original_task": "ตรวจ Unicode และเลขไทย",
+      "original_artifact": "normalization test",
+      "original_acceptance": "raw ไม่ถูกแก้; derived mapping ย้อนกลับ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 161,
+      "id": "R01.02",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R01.01"
+      ],
+      "original_task": "เลือกปัญหาเดียวและเปรียบเทียบ last-known-good diff",
+      "original_artifact": "root cause hypothesis",
+      "original_acceptance": "observed vs unknown; ไม่เพิ่มระบบซ้อน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 162,
+      "id": "S01.03",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S01.02"
+      ],
+      "original_task": "เชื่อม client/server ด้วย key ถูกชนิด",
+      "original_artifact": "connection demo",
+      "original_acceptance": "publishable vs secret แยก; ไม่มี key ลับใน UI",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 163,
+      "id": "D06.02",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D06.01"
+      ],
+      "original_task": "ทดลอง word/sentence segmentation ภาษาไทย",
+      "original_artifact": "tokenizer output",
+      "original_acceptance": "เทียบ gold cases ไม่ใช่ความเห็น AI",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 164,
+      "id": "R01.03",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R01.02"
+      ],
+      "original_task": "แยก module และแก้เฉพาะจุด",
+      "original_artifact": "refactor patch",
+      "original_acceptance": "behavior equivalence และ regression",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 165,
+      "id": "S02.01",
+      "group": "S02",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S01.03",
+        "B02.03"
+      ],
+      "original_task": "สร้าง login/logout ผ่าน Auth ที่รองรับ",
+      "original_artifact": "authentication flow",
+      "original_acceptance": "valid/invalid credentials แยก; เพิ่ม: signup/login/logout synthetic account ที่อนุญาต; provisioning policy/session expiry",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 166,
+      "id": "D06.03",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D06.02"
+      ],
+      "original_task": "เพิ่ม custom dictionary พร้อม provenance",
+      "original_artifact": "dictionary version",
+      "original_acceptance": "วัดผลก่อนหลังและแยกคำผิด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 167,
+      "id": "R01.04",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R01.03"
+      ],
+      "original_task": "บันทึก tradeoff/ADR เมื่อมีการตัดสินใจสำคัญ",
+      "original_artifact": "decision record",
+      "original_acceptance": "เหตุผลและทางเลือกตรวจย้อนกลับได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 168,
+      "id": "S01.04",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S01.03"
+      ],
+      "original_task": "ทดลอง Supabase Edge Function",
+      "original_artifact": "local function/request log",
+      "original_acceptance": "valid/invalid/auth ตาม scope; AI จริงเฉพาะอนุญาต ไม่เผย key",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 169,
+      "id": "S02.02",
+      "group": "S02",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S02.01"
+      ],
+      "original_task": "อ่าน session/token expiry",
+      "original_artifact": "session lab",
+      "original_acceptance": "expired token denied; ไม่บันทึก token ลง log",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 170,
+      "id": "D06.04",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D06.03"
+      ],
+      "original_task": "PyThaiNLP และบริบทไทย",
+      "original_artifact": "word/sentence cases/dictionary provenance",
+      "original_acceptance": "เทียบ engine/custom dictionary; กลุ่มคำ/ความหมายตามบริบท/แหล่งนิยามฉบับ; ไม่เหมารวมคำพ้อง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 171,
+      "id": "S02.03",
+      "group": "S02",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S02.02"
+      ],
+      "original_task": "ทดสอบ signout และ account switch",
+      "original_artifact": "auth regression",
+      "original_acceptance": "ข้อมูลบัญชีเดิมไม่ปรากฏผิดคน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 172,
+      "id": "D07.01",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D06.03",
+        "B04.04",
+        "D06.04"
+      ],
+      "original_task": "สร้าง exact ID search",
+      "original_artifact": "exact query",
+      "original_acceptance": "มาตรา/เลขอ้างอิงตรง ไม่เดาผล",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 173,
+      "id": "S03.01",
+      "group": "S03",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S02.03",
+        "B03.03"
+      ],
+      "original_task": "กำหนด roles และ permissions",
+      "original_artifact": "access matrix",
+      "original_acceptance": "user/reviewer/admin ไม่ได้สิทธิ์เกินงาน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 174,
+      "id": "D07.02",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D07.01"
+      ],
+      "original_task": "สร้าง keyword search พร้อม pagination",
+      "original_artifact": "lexical search",
+      "original_acceptance": "normal/no hit/duplicate expected",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 175,
+      "id": "S03.02",
+      "group": "S03",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S03.01"
+      ],
+      "original_task": "เขียน RLS policy ใน sandbox",
+      "original_artifact": "policy migration",
+      "original_acceptance": "A อ่านของ B ไม่ได้; anonymous denied",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 176,
+      "id": "D07.04",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D07.02"
+      ],
+      "original_task": "keyword/lexical BM25",
+      "original_artifact": "query/ranking comparison",
+      "original_acceptance": "คะแนนระดับแนวคิด same relevance labels; ไม่อ้างดีที่สุดโดยไม่วัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 177,
+      "id": "S03.03",
+      "group": "S03",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S03.02"
+      ],
+      "original_task": "ทดสอบ direct API และ privilege escalation",
+      "original_artifact": "negative access tests",
+      "original_acceptance": "เปลี่ยน role จาก client ไม่ได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 178,
+      "id": "D07.03",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D07.02",
+        "D07.04"
+      ],
+      "original_task": "เทียบ ranking กับชุด query คงที่",
+      "original_artifact": "search evaluation",
+      "original_acceptance": "ระบุ coverage และ error cases",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 179,
+      "id": "S04.01",
+      "group": "S04",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S03.03",
+        "B05.04"
+      ],
+      "original_task": "ออกแบบ CRUD workflow และ business rules",
+      "original_artifact": "business service",
+      "original_acceptance": "server validates ค่าที่ client ส่ง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 180,
+      "id": "S06.01",
+      "group": "S06",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S03.03",
+        "B07.03"
+      ],
+      "original_task": "แยก public/private storage",
+      "original_artifact": "private file flow",
+      "original_acceptance": "A อ่าน B attachment ไม่ได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 181,
+      "id": "D08.01",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D05.04",
+        "D07.03",
+        "S03.03"
+      ],
+      "original_task": "รวม source→raw→DB→search→reader",
+      "original_artifact": "data vertical slice",
+      "original_acceptance": "ย้อนกลับ source/version และ hash ได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 182,
+      "id": "A02.01",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "D07.03",
+        "A01.03"
+      ],
+      "original_task": "อ่าน model card/license และทดสอบ tokenizer",
+      "original_artifact": "model selection note",
+      "original_acceptance": "ระบุภาษา/dimension/limits",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 183,
+      "id": "A06.01",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A01.03",
+        "B02.03",
+        "S03.03"
+      ],
+      "original_task": "นิยาม tool schema และ allowlist",
+      "original_artifact": "bounded tool contract",
+      "original_acceptance": "invalid argument และ denied action rejected",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 184,
+      "id": "X06.01",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "W07.03",
+        "S03.03"
+      ],
+      "original_task": "เลือก PWA/native/desktop จาก requirement",
+      "original_artifact": "platform decision",
+      "original_acceptance": "เทียบข้อจำกัด/maintenance ไม่บังคับทุก stack",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 185,
+      "id": "S04.02",
+      "group": "S04",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S04.01"
+      ],
+      "original_task": "สร้างรายการสินค้า/ลูกค้า พร้อม filter/pagination",
+      "original_artifact": "business UI",
+      "original_acceptance": "sorting/filter/readback ถูกต้อง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 186,
+      "id": "S06.02",
+      "group": "S06",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S06.01"
+      ],
+      "original_task": "จำกัด file type/size/path และ secret",
+      "original_artifact": "storage policy",
+      "original_acceptance": "reject invalid path; ไม่เปิด key ลับ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 187,
+      "id": "D08.02",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D08.01"
+      ],
+      "original_task": "ทดสอบ parser/DB readback และ missingness",
+      "original_artifact": "data quality tests",
+      "original_acceptance": "ข้อมูลผิดถูก quarantine; no silent alteration",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 188,
+      "id": "A06.02",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A06.01"
+      ],
+      "original_task": "สร้าง workflow แบบจำกัด retries/stop",
+      "original_artifact": "agent prototype",
+      "original_acceptance": "timeout/loop bound ตรวจได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 189,
+      "id": "X06.02",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.01"
+      ],
+      "original_task": "สร้าง manifest/service worker หรือ prototype native",
+      "original_artifact": "working prototype",
+      "original_acceptance": "device/installation/offline test จริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 190,
+      "id": "X06.04",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.01"
+      ],
+      "original_task": "PWA manifest/installability",
+      "original_artifact": "manifest/icons/display/device observation",
+      "original_acceptance": "ตรวจ browser/platform จริง แยก unsupported",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 191,
+      "id": "X06.06",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.01"
+      ],
+      "original_task": "React Native/Expo search-detail",
+      "original_artifact": "View/Text/Pressable/navigation",
+      "original_acceptance": "เปิดจริงบน device/runtime; DOM/native/unsupported แยก no forced install",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 192,
+      "id": "X06.08",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.01"
+      ],
+      "original_task": "Electron main/renderer prototype",
+      "original_artifact": "sandbox desktop window",
+      "original_acceptance": "อธิบาย process boundary actual runtime เปิด fixture เท่านั้น",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 193,
+      "id": "A02.04",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A02.01"
+      ],
+      "original_task": "Hugging Face model/dataset/tokenizer",
+      "original_artifact": "model card/version/license/Transformers input-output/token IDs",
+      "original_acceptance": "identity/attention concept/Thai sample; no download ถ้า quota/permission ไม่พร้อม",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 194,
+      "id": "S04.03",
+      "group": "S04",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S04.02"
+      ],
+      "original_task": "เพิ่มการคำนวณเงินด้วยหน่วยที่กำหนด",
+      "original_artifact": "quotation calculator",
+      "original_acceptance": "rounding และ validation ตาม requirement",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 195,
+      "id": "S06.03",
+      "group": "S06",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S06.02"
+      ],
+      "original_task": "ทดสอบ download/deletion permission",
+      "original_artifact": "storage tests",
+      "original_acceptance": "authorized only; ไม่ลบข้อมูลจริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 196,
+      "id": "A02.02",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A02.01",
+        "A02.04"
+      ],
+      "original_task": "สร้าง embedding จากข้อมูลทดลอง",
+      "original_artifact": "embedding dataset",
+      "original_acceptance": "ตรวจ dimension และ input identity",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 197,
+      "id": "A06.03",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A06.02"
+      ],
+      "original_task": "ทดสอบ prompt injection จากข้อมูลสมมติ",
+      "original_artifact": "security fixture",
+      "original_acceptance": "untrusted input ไม่ขยายสิทธิ์",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 198,
+      "id": "X06.03",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.02"
+      ],
+      "original_task": "ตรวจ API/storage/permissions และ update",
+      "original_artifact": "platform regression",
+      "original_acceptance": "ไม่เก็บ secret ผิดที่; cache freshness ชัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 199,
+      "id": "X06.05",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.04"
+      ],
+      "original_task": "service worker/offline reader",
+      "original_artifact": "cache/version/offline fallback",
+      "original_acceptance": "install/activate/fetch/offline/reconnect/update ไม่อ้างข้อมูลเก่าเป็นปัจจุบัน",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 200,
+      "id": "X06.07",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.06"
+      ],
+      "original_task": "native network/storage",
+      "original_artifact": "connected reader/bookmark",
+      "original_acceptance": "offline/error/local nonsecret/secure storage/permissions; no plaintext secret",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 201,
+      "id": "X06.09",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.08"
+      ],
+      "original_task": "preload/IPC จำกัด",
+      "original_artifact": "desktop reader เปิดไฟล์ sandbox",
+      "original_acceptance": "context isolation/allowed IPC/denied path; no unrestricted access",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 202,
+      "id": "D08.04",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D08.02"
+      ],
+      "original_task": "SHA-256/verbatim fidelity",
+      "original_artifact": "hash/readback/text/footnote comparison",
+      "original_acceptance": "hash ไม่รับรองตีความกฎหมาย; text/structure/ legal verification แยก; quarantine mismatch",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 203,
+      "id": "S05.01",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S04.03",
+        "B05.04"
+      ],
+      "original_task": "สร้าง immutable simulated credit ledger",
+      "original_artifact": "ledger schema",
+      "original_acceptance": "ยอดคงเหลือ reconcile จากรายการ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 204,
+      "id": "D08.03",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "phase": "M09-data",
+      "required_prior_ids": [
+        "D08.02",
+        "D08.04"
+      ],
+      "original_task": "ตรวจ coverage และส่งตรวจ domain",
+      "original_artifact": "data acceptance record",
+      "original_acceptance": "legal expert แยกจาก software pass; fixture ไม่แทน real source",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 205,
+      "id": "A06.04",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A06.03"
+      ],
+      "original_task": "เพิ่ม human confirmation ก่อนผลกระทบสำคัญ",
+      "original_artifact": "approval step",
+      "original_acceptance": "ไม่ทำ action ก่อนผู้ใช้อนุมัติ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 206,
+      "id": "S07.06",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S04.03"
+      ],
+      "original_task": "Sheets automation bound/standalone",
+      "original_artifact": "SpreadsheetApp/Range script",
+      "original_acceptance": "array batch/readback/type/required; authorized test account",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 207,
+      "id": "X06.10",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X06.03"
+      ],
+      "original_task": "เทียบ prototype ตาม route",
+      "original_artifact": "platform decision/demo",
+      "original_acceptance": "actual/blocked/maintenance; ไม่อ้างครบทุก platform",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 208,
+      "id": "A02.05",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A02.02"
+      ],
+      "original_task": "Sentence Transformers embedding",
+      "original_artifact": "vector metadata/dimension tests",
+      "original_acceptance": "version/dimension ตรง mismatch reject; cosine/ranking fixed dataset",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 209,
+      "id": "S05.02",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S05.01"
+      ],
+      "original_task": "กำหนด request ID และ idempotency",
+      "original_artifact": "transaction endpoint",
+      "original_acceptance": "same ID replay ไม่หักซ้ำ; payload conflict denied",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 210,
+      "id": "S07.01",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S04.03",
+        "S07.06"
+      ],
+      "original_task": "สร้าง GAS sheet/form workflow ด้วยข้อมูลทดลอง",
+      "original_artifact": "form→sheet",
+      "original_acceptance": "จำนวน record ตรงและ scope ชัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 211,
+      "id": "A02.03",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A02.02",
+        "A02.05"
+      ],
+      "original_task": "เก็บ vector ใน pgvector และเปรียบเทียบ baseline",
+      "original_artifact": "semantic search",
+      "original_acceptance": "exact/lexical baseline ยังตรวจได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 212,
+      "id": "S05.03",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S05.02"
+      ],
+      "original_task": "ทดลอง concurrent requests และ insufficient balance",
+      "original_artifact": "transaction test suite",
+      "original_acceptance": "atomic debit, no negative balance ตามกฎ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 213,
+      "id": "A03.01",
+      "group": "A03",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A02.03",
+        "B04.04"
+      ],
+      "original_task": "แบ่ง chunk พร้อม metadata/offset",
+      "original_artifact": "chunk store",
+      "original_acceptance": "ย้อนกลับ source/version และไม่ตัดหัวข้อสำคัญ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 214,
+      "id": "S07.07",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.01"
+      ],
+      "original_task": "FormApp/event payload",
+      "original_artifact": "ฟอร์มทดลอง/field mapping",
+      "original_acceptance": "test response; missing/invalid field ไม่เขียนผิด; no PII",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 215,
+      "id": "S05.04",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S05.03"
+      ],
+      "original_task": "ทดลอง fail/refund/settle ใน sandbox",
+      "original_artifact": "credit state machine",
+      "original_acceptance": "สถานะและ audit ตรง policy; ไม่ใช้เงินจริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 216,
+      "id": "A03.02",
+      "group": "A03",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A03.01"
+      ],
+      "original_task": "รวม lexical/vector retrieval",
+      "original_artifact": "hybrid results",
+      "original_acceptance": "ชุด query เดิมเปรียบเทียบ top-k",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 217,
+      "id": "S07.08",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.07"
+      ],
+      "original_task": "Docs/Drive template",
+      "original_artifact": "ใบเสนอราคา/ไฟล์ sandbox",
+      "original_acceptance": "placeholder/ยอด/file ID/permission; PDF เฉพาะชิ้นงานใบเสนอราคา",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 218,
+      "id": "S07.02",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.01",
+        "S07.08"
+      ],
+      "original_task": "สร้างใบเสนอราคาจาก template และ export เมื่อจำเป็น",
+      "original_artifact": "digital quotation",
+      "original_acceptance": "ยอดตรง test case; ใช้ PDF เฉพาะผลผลิต",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 219,
+      "id": "S08.01",
+      "group": "S08",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S03.03",
+        "S05.04",
+        "S06.03",
+        "W07.03",
+        "S01.04"
+      ],
+      "original_task": "รวมระบบสมาชิก CRUD และสิทธิ์",
+      "original_artifact": "business webapp",
+      "original_acceptance": "สองบัญชีผ่าน user journey ตามสิทธิ์",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 220,
+      "id": "A03.03",
+      "group": "A03",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A03.02"
+      ],
+      "original_task": "ทดลอง rank fusion/rerank เมื่อจำเป็น",
+      "original_artifact": "retrieval benchmark",
+      "original_acceptance": "ผลก่อนหลังและ cost observed; ไม่บังคับ reranker",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 221,
+      "id": "S08.02",
+      "group": "S08",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S08.01"
+      ],
+      "original_task": "ทดสอบ ledger/storage/error ตาม scope",
+      "original_artifact": "acceptance evidence",
+      "original_acceptance": "negative case ไม่หลุดสิทธิ์และข้อมูลคงอยู่",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 222,
+      "id": "A04.01",
+      "group": "A04",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A03.03",
+        "D08.03"
+      ],
+      "original_task": "สร้าง context จาก evidence ที่ค้นได้",
+      "original_artifact": "context builder",
+      "original_acceptance": "source ID/version ตรงกับ passage",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 223,
+      "id": "S07.09",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.02"
+      ],
+      "original_task": "simple/installable/time trigger และ lock",
+      "original_artifact": "event log/dedup",
+      "original_acceptance": "identity/scope/quota; one submission one record เมื่อส่งซ้ำ; ปิด trigger หลังฝึก",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 224,
+      "id": "S07.03",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.02",
+        "S07.09"
+      ],
+      "original_task": "ทดลอง triggers/lock/quota ด้วยบัญชีอนุญาต",
+      "original_artifact": "automation workflow",
+      "original_acceptance": "duplicate denied และปิด trigger ได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 225,
+      "id": "S08.03",
+      "group": "S08",
+      "level": 6,
+      "track": "WEB",
+      "phase": "M07-business",
+      "required_prior_ids": [
+        "S08.02"
+      ],
+      "original_task": "ส่ง UAT ให้คนอื่นใช้และแก้ issue",
+      "original_artifact": "reviewed release",
+      "original_acceptance": "ผู้ตรวจแยก software pass จาก learner mastery; เพิ่ม: actual/local/hosted/mock แยกสิ่งสาธิตกับสิ่งยังไม่ทดสอบ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 226,
+      "id": "A04.02",
+      "group": "A04",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A04.01"
+      ],
+      "original_task": "เรียก model ให้ตอบพร้อม citation/abstain",
+      "original_artifact": "grounded answer",
+      "original_acceptance": "ไม่มีหลักฐานให้ไม่ตอบ; citation ย้อนกลับได้; เพิ่ม: prompt grounding แยก instruction/untrusted source; unsupported abstain/citation ตรงแหล่ง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 227,
+      "id": "A04.03",
+      "group": "A04",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A04.02"
+      ],
+      "original_task": "แยก retrieval miss กับ generation error",
+      "original_artifact": "failure cases",
+      "original_acceptance": "พิสูจน์ตำแหน่งที่ผิดจาก trace",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 228,
+      "id": "R02.01",
+      "group": "R02",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "S08.03",
+        "R01.04"
+      ],
+      "original_task": "เพิ่ม request correlation และ redacted logs",
+      "original_artifact": "traceable request",
+      "original_acceptance": "ตาม request ผ่าน UI/API/DB ได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 229,
+      "id": "R04.01",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "C05.04",
+        "S08.03"
+      ],
+      "original_task": "จำแนก unit integration E2E จากงานจริง",
+      "original_artifact": "test suite",
+      "original_acceptance": "ทดสอบ boundary และ negative ไม่ใช่ mock อย่างเดียว; เพิ่ม: fixture labels/risk-based matrix จริง/จำลอง/ไม่ทดสอบ; failure boundary",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 230,
+      "id": "S07.10",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.03"
+      ],
+      "original_task": "PropertiesService/CacheService",
+      "original_artifact": "config/state/cache observation",
+      "original_acceptance": "scope/expiry/cache miss ไม่ทำงานซ้ำ; no secret",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 231,
+      "id": "A05.01",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A04.03",
+        "C05.04"
+      ],
+      "original_task": "สร้าง labeled evaluation set และ holdout",
+      "original_artifact": "eval dataset",
+      "original_acceptance": "separate dev/holdout; ไม่ปรับตาม holdout",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 232,
+      "id": "A07.01",
+      "group": "A07",
+      "level": 8,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "A04.03",
+        "A06.04"
+      ],
+      "original_task": "สร้าง visual workflow บน local sandbox",
+      "original_artifact": "Dify หรือทางเลือก",
+      "original_acceptance": "ตรวจ license/model cost ก่อนใช้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 233,
+      "id": "R02.02",
+      "group": "R02",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R02.01"
+      ],
+      "original_task": "ทำซ้ำ failure และวิเคราะห์ log",
+      "original_artifact": "root-cause trace",
+      "original_acceptance": "แยก retry/duplicate UI/model variation",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 234,
+      "id": "R04.02",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R04.01"
+      ],
+      "original_task": "สร้าง Playwright journey พร้อม locator/assertion",
+      "original_artifact": "browser regression",
+      "original_acceptance": "user flow จริงใน environment ที่ระบุ; เพิ่ม: Playwright fixture/Given When Then journey; actual assertion ไม่ใช่ข้อความสถานะ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 235,
+      "id": "S07.11",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.10"
+      ],
+      "original_task": "GAS WebApp กรอก/ค้นใบเสนอราคา",
+      "original_artifact": "HTML Service prototype/version/access",
+      "original_acceptance": "doGet/doPost/google.script.run; execution identity/denied access/version; deploy sandbox เฉพาะอนุญาต",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 236,
+      "id": "S07.04",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.03",
+        "S07.11"
+      ],
+      "original_task": "สร้าง GAS WebApp/Workspace integration แบบเลือกหนึ่ง",
+      "original_artifact": "automation app",
+      "original_acceptance": "execution identity และ OAuth scopes ถูกต้อง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 237,
+      "id": "A05.02",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A05.01"
+      ],
+      "original_task": "วัด recall/precision และ citation accuracy",
+      "original_artifact": "evaluation result",
+      "original_acceptance": "metric นิยามชัดและใช้ชุดเดิม",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 238,
+      "id": "A07.02",
+      "group": "A07",
+      "level": 8,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "A07.01"
+      ],
+      "original_task": "เปรียบเทียบผลกับ code workflow เดิม",
+      "original_artifact": "comparison",
+      "original_acceptance": "same task/eval set; ไม่เพิ่มระบบโดยไม่มีเหตุผล",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 239,
+      "id": "R02.03",
+      "group": "R02",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R02.02"
+      ],
+      "original_task": "สร้าง health/metrics ที่มีความหมาย",
+      "original_artifact": "observability view",
+      "original_acceptance": "ตรวจ failure จริงและไม่เก็บ PII/secret เกินจำเป็น",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 240,
+      "id": "R04.03",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R04.02"
+      ],
+      "original_task": "สร้าง GitHub Actions workflow",
+      "original_artifact": "CI run",
+      "original_acceptance": "ตั้งใจให้ fail แล้วแก้จน pass; อ่าน logs; เพิ่ม: runner OS/runtime/version จาก logs; local/hosted/quota แยก",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 241,
+      "id": "A05.03",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A05.02"
+      ],
+      "original_task": "ตรวจ groundedness/safety/cost ด้วย human rubric",
+      "original_artifact": "evaluation report",
+      "original_acceptance": "AI judge ไม่ใช่ ground truth; ข้อกฎหมายต้องตรวจโดยผู้มีความรู้; เพิ่ม: ตรวจชื่อ/มาตรา/เลขฎีกา/ฉบับ/ตำแหน่งจาก source; entity mismatch แยก groundedness",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 242,
+      "id": "R03.01",
+      "group": "R03",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R02.03",
+        "S05.04"
+      ],
+      "original_task": "สร้าง background job/state ที่จำกัด retries",
+      "original_artifact": "queue worker",
+      "original_acceptance": "restart แล้วไม่สูญงานหรือทำผลข้างเคียงซ้ำ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 243,
+      "id": "R04.04",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R04.03"
+      ],
+      "original_task": "ทดสอบ PR/merge/conflict/review ใน sandbox",
+      "original_artifact": "reviewed change",
+      "original_acceptance": "อธิบาย diff และกู้จาก conflict โดยไม่ทำลายงาน; เพิ่ม: merge/rebase sandbox/conflict recovery; history/shared branch risk",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 244,
+      "id": "S07.12",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.04",
+        "S07.11"
+      ],
+      "original_task": "MailApp/GmailApp attachment",
+      "original_artifact": "test preview/send ledger",
+      "original_acceptance": "recipient authorized/one send/retry/error; no unauthorized real send",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 245,
+      "id": "S07.13",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.04"
+      ],
+      "original_task": "API ผ่าน UrlFetchApp",
+      "original_artifact": "request/response/error trace",
+      "original_acceptance": "allowed endpoint/fixture status/timeout; no key exposure",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 246,
+      "id": "S07.05",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "phase": "M08-automation",
+      "required_prior_ids": [
+        "S07.04",
+        "S07.12",
+        "S07.13"
+      ],
+      "original_task": "ทดสอบ email/webhook แบบอนุมัติก่อนส่ง",
+      "original_artifact": "test delivery",
+      "original_acceptance": "ไม่ส่งจริงนอกบัญชีทดลอง; error/retry bounded",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 247,
+      "id": "A05.04",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A05.03"
+      ],
+      "original_task": "เปรียบเทียบ model/setting แล้วตัดสินใจ",
+      "original_artifact": "measured decision",
+      "original_acceptance": "รายงาน tradeoff และ unknown",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 248,
+      "id": "R03.02",
+      "group": "R03",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R03.01"
+      ],
+      "original_task": "ทดลอง concurrent updates และ lock",
+      "original_artifact": "concurrency tests",
+      "original_acceptance": "invariant ไม่แตกภายใต้ load ที่กำหนด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 249,
+      "id": "R05.01",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R04.04",
+        "S03.03",
+        "F04.03"
+      ],
+      "original_task": "สร้าง threat model และ permission review",
+      "original_artifact": "risk map",
+      "original_acceptance": "จัดลำดับตาม data/action impact",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 250,
+      "id": "R06.01",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R02.03",
+        "R04.04"
+      ],
+      "original_task": "กำหนด workload และวัด baseline",
+      "original_artifact": "benchmark baseline",
+      "original_acceptance": "p50/p95 throughput/error และ environment ระบุ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 251,
+      "id": "R07.01",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "B07.03",
+        "B05.04",
+        "R04.04"
+      ],
+      "original_task": "สำรอง Git/DB/raw/volume ตาม scope",
+      "original_artifact": "backup set",
+      "original_acceptance": "hash และ version ตรวจได้; secret encrypted",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 252,
+      "id": "R03.03",
+      "group": "R03",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R03.02"
+      ],
+      "original_task": "เพิ่ม cache และ invalidation",
+      "original_artifact": "cache behavior tests",
+      "original_acceptance": "stale/fresh แยกและไม่ข้ามสิทธิ์",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 253,
+      "id": "R05.02",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R05.01"
+      ],
+      "original_task": "ทดสอบ SQL injection/XSS/CSRF กับ sandbox",
+      "original_artifact": "negative security tests",
+      "original_acceptance": "ใช้ fixture ที่อนุญาต; ตรวจ mitigation",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 254,
+      "id": "R06.02",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R06.01"
+      ],
+      "original_task": "ใช้ profiling/log/EXPLAIN หา bottleneck",
+      "original_artifact": "measured hypothesis",
+      "original_acceptance": "ไม่ rewrite เพราะ AI คาดเดา",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 255,
+      "id": "A08.04",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A05.04",
+        "A06.04"
+      ],
+      "original_task": "แยก model adapter/business logic",
+      "original_artifact": "provider contract/config/fixture tests",
+      "original_acceptance": "เปลี่ยน adapter ไม่แก้ business rules; error/timeout/invalid schema; API เฉพาะสิทธิ์",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 256,
+      "id": "R07.05",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R07.01"
+      ],
+      "original_task": "สำรอง repo/DB และ recovery",
+      "original_artifact": "git bundle/pg_dump/encrypted manifest",
+      "original_acceptance": "refs/hash/restore sandbox; วัด RPO/RTO จริง; backup key แยก",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 257,
+      "id": "A08.01",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A05.04",
+        "A06.04",
+        "S05.04",
+        "A08.04"
+      ],
+      "original_task": "สร้าง request lifecycle UI→retrieval→model→response",
+      "original_artifact": "AI application slice",
+      "original_acceptance": "หนึ่ง logical request trace ได้ครบ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 258,
+      "id": "R05.03",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R05.02"
+      ],
+      "original_task": "ตรวจ dependencies/secret/skill provenance",
+      "original_artifact": "security decision",
+      "original_acceptance": "ไม่ install unreviewed hook หรือเผย secret",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 259,
+      "id": "R06.03",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R06.02"
+      ],
+      "original_task": "แก้ index/batch/cache เฉพาะส่วนที่มีหลักฐาน",
+      "original_artifact": "optimized patch",
+      "original_acceptance": "ผลเหมือนเดิมและ benchmark ก่อนหลัง; เพิ่ม: model cache/load เมื่ออยู่ใน scope; same workload ก่อนหลัง ไม่ cache private ข้าม actor",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 260,
+      "id": "R07.02",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R07.01",
+        "R07.05"
+      ],
+      "original_task": "กู้คืนไป sandbox และตรวจ readback",
+      "original_artifact": "restore proof",
+      "original_acceptance": "RPO/RTO วัดหรือระบุ unknown; ไม่ถือไฟล์ backup เป็นผลกู้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 261,
+      "id": "A08.02",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A08.01"
+      ],
+      "original_task": "เชื่อม simulated ledger กับ request status",
+      "original_artifact": "AI credit workflow",
+      "original_acceptance": "reserve/settle/retry/refund ตามกฎไม่ซ้ำ",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 262,
+      "id": "R05.04",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R05.03"
+      ],
+      "original_task": "ฝึก incident response/rotate/revoke แบบจำลอง",
+      "original_artifact": "incident runbook",
+      "original_acceptance": "containment และ evidence preservation ชัด",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 263,
+      "id": "R06.04",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R06.03"
+      ],
+      "original_task": "วัด resource/quota/cost ต่อ accepted task",
+      "original_artifact": "cost result",
+      "original_acceptance": "แยก metered cost จาก estimate/unknown; เพิ่ม: embedding/cache/repeat cost actual token/resource/quota; unknown ไม่เป็น observed",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 264,
+      "id": "R07.03",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R07.02"
+      ],
+      "original_task": "เตรียม staging deploy/DNS/TLS/health",
+      "original_artifact": "deployment config",
+      "original_acceptance": "permission/cost gate; local alternative ระบุ; เพิ่ม: reverse proxy request path/route/health local sandbox; no production/DNS change",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 265,
+      "id": "A08.03",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "phase": "M10-ai",
+      "required_prior_ids": [
+        "A08.02"
+      ],
+      "original_task": "ทดสอบ model failure และ concurrent request",
+      "original_artifact": "AI integration tests",
+      "original_acceptance": "ไม่ส่งหลายผลสุดท้ายโดยไม่ตั้งใจ; no double charge",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 266,
+      "id": "R07.04",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R07.03"
+      ],
+      "original_task": "ทดสอบ rollback และ migration recovery",
+      "original_artifact": "release recovery",
+      "original_acceptance": "กลับสู่รุ่นที่ใช้งานได้ตามเกณฑ์จริง; เพิ่ม: tag/release candidate อ้าง commit readback/rollback",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 267,
+      "id": "X01.01",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "P07.03",
+        "R04.04",
+        "R05.04"
+      ],
+      "original_task": "แยก planner/builder/reviewer และ context",
+      "original_artifact": "multi-AI task",
+      "original_acceptance": "reviewer ตรวจหลักฐานไม่ใช่เชื่อ builder; เพิ่ม: เลือก A0–A4 ตามงาน/evidence; ไม่บังคับซื้อ Agent",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 268,
+      "id": "R08.01",
+      "group": "R08",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R05.04",
+        "R06.04",
+        "R07.04",
+        "R03.03"
+      ],
+      "original_task": "กำหนด SLO/capacity ตาม requirement",
+      "original_artifact": "readiness criteria",
+      "original_acceptance": "ไม่ตั้งผู้ใช้ 1000 คนเท่ากับ concurrent 1000",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 269,
+      "id": "X01.02",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X01.01"
+      ],
+      "original_task": "ค้น Skill/MCP และตรวจ provenance/permissions",
+      "original_artifact": "Reuse First decision",
+      "original_acceptance": "เลือกไม่ติดตั้งได้; untrusted instructions ไม่ใช่ authority",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 270,
+      "id": "R08.02",
+      "group": "R08",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R08.01"
+      ],
+      "original_task": "รัน integrated security/performance/recovery checks",
+      "original_artifact": "release evidence",
+      "original_acceptance": "pass ตาม workload เท่านั้น",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 271,
+      "id": "X01.03",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X01.02"
+      ],
+      "original_task": "ทดลอง bounded workflow และส่งต่อข้าม AI",
+      "original_artifact": "verified handoff",
+      "original_acceptance": "HEAD/readback/stop criteria จริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 272,
+      "id": "R08.03",
+      "group": "R08",
+      "level": 9,
+      "track": "WEB",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R08.02"
+      ],
+      "original_task": "ให้ผู้ใช้ทดสอบและบันทึก known limits",
+      "original_artifact": "release candidate",
+      "original_acceptance": "ไม่มีการรับรอง production ที่ยังไม่ผ่าน audit",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 273,
+      "id": "X01.04",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X01.03"
+      ],
+      "original_task": "เปรียบเทียบงานเดียวกันกับ/ไม่มี helper",
+      "original_artifact": "benchmark",
+      "original_acceptance": "quality/time/cost ที่วัดได้จริง",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 274,
+      "id": "R09.01",
+      "group": "R09",
+      "level": 9,
+      "track": "ELECTIVE",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R08.03"
+      ],
+      "original_task": "รัน local cluster หากจำเป็น",
+      "original_artifact": "Kubernetes sandbox",
+      "original_acceptance": "อธิบาย pod/service/deployment และ resource",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 275,
+      "id": "X02.01",
+      "group": "X02",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "R08.03",
+        "X01.04"
+      ],
+      "original_task": "กำหนดโจทย์ใหม่และ architecture ด้วยตนเอง",
+      "original_artifact": "capstone specification",
+      "original_acceptance": "อธิบาย tradeoff และ non-goals",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 276,
+      "id": "R09.02",
+      "group": "R09",
+      "level": 9,
+      "track": "ELECTIVE",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R09.01"
+      ],
+      "original_task": "ทดลอง reconcile operator ที่มีอยู่",
+      "original_artifact": "controller experiment",
+      "original_acceptance": "desired vs observed state; no paid infra",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 277,
+      "id": "X02.02",
+      "group": "X02",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X02.01"
+      ],
+      "original_task": "สร้าง vertical slice ทีละงาน",
+      "original_artifact": "working product",
+      "original_acceptance": "ทุก change มี test และ diff ที่อธิบายได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 278,
+      "id": "R09.03",
+      "group": "R09",
+      "level": 9,
+      "track": "ELECTIVE",
+      "phase": "M11-reliability",
+      "required_prior_ids": [
+        "R09.02"
+      ],
+      "original_task": "วัดเหตุผลการใช้ orchestration เทียบ Compose",
+      "original_artifact": "architecture decision",
+      "original_acceptance": "เลือกไม่ใช้ได้เมื่อไม่คุ้ม",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 279,
+      "id": "X02.03",
+      "group": "X02",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X02.02"
+      ],
+      "original_task": "ตรวจ dependency/security/data ตาม scope",
+      "original_artifact": "reviewed product",
+      "original_acceptance": "เลือกไม่ใช้ AI/credit ถ้าไม่จำเป็น",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 280,
+      "id": "X03.01",
+      "group": "X03",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X02.03"
+      ],
+      "original_task": "รับ unseen bug และวิเคราะห์ก่อนถาม AI",
+      "original_artifact": "diagnosis",
+      "original_acceptance": "ทำนาย root cause พร้อม evidence",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 281,
+      "id": "X03.02",
+      "group": "X03",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X03.01"
+      ],
+      "original_task": "เพิ่มฟีเจอร์ใหม่ในระบบเดิม",
+      "original_artifact": "maintenance release",
+      "original_acceptance": "regression และ minimal patch",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 282,
+      "id": "X03.03",
+      "group": "X03",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X03.02"
+      ],
+      "original_task": "ฝึก rollback และโต้แย้ง AI ข้อเสนอผิด",
+      "original_artifact": "recovery/challenge proof",
+      "original_acceptance": "พิสูจน์การแก้และอธิบายเหตุผล",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 283,
+      "id": "X04.01",
+      "group": "X04",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X03.03"
+      ],
+      "original_task": "ทำ UAT และสาธิตงานให้ผู้ตรวจ",
+      "original_artifact": "capstone demo",
+      "original_acceptance": "ผู้ตรวจทดสอบจริงและถาม code trace",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 284,
+      "id": "X04.02",
+      "group": "X04",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X04.01"
+      ],
+      "original_task": "จัด portfolio จาก artifact เดิม",
+      "original_artifact": "README/runbook/user guide",
+      "original_acceptance": "ไม่สร้างรายงานซ้ำ; ผู้ใช้เปิดตามได้",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "sequence": 285,
+      "id": "X04.03",
+      "group": "X04",
+      "level": 10,
+      "track": "WEB",
+      "phase": "M12-independent",
+      "required_prior_ids": [
+        "X04.02"
+      ],
+      "original_task": "ส่งต่องานพร้อม status และ rollback path",
+      "original_artifact": "verified handoff",
+      "original_acceptance": "reviewer ยืนยันตามเกณฑ์ ไม่ self-certify",
+      "adaptation": "PENDING_OBJECTIVE_LEVEL_REVIEW",
+      "credit": "NONE_BY_MAPPING",
+      "status": "DESIGN_ONLY"
+    }
+  ]
+}
