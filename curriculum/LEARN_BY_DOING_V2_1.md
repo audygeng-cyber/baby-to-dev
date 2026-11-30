@@ -36,3 +36,6 @@ All 52 Week01 practice panels now follow existing concept rather than preceding 
 
 ## Verification
 Commit 14a09f82ea9ad7c6a103846bd8eff4b385e01b6a CI 46347920941 SUCCESS: 34 browser + 2 Windows + 3 HTTP + 3 Git + 2 live groups; 20 exact deployed files; Pages 46347920402 SUCCESS. D004.08 fixed-case baseline 1/5, changed rule 5/5 in tested viewports; fixture only. Source files not republished.
+
+## ECC optional extension
+See [ECC Agent Harness reference](ECC_AGENT_HARNESS_EXTENSION.md). D007 optional concept; D073/075/080/081/082 planned skill selection, safety, measured benchmark and memory/handoff. No installation required and no additional rubric.

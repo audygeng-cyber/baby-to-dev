@@ -210,7 +210,8 @@ window.BTD_DAY = {
       "type": "CORE",
       "task": [
         "สร้าง handoff ที่มี repo/branch/SHA, objective, changed files, evidence, blocker, next, acceptance",
-        "ส่งให้ AI อีกตัวตามสิทธิ์ ตรวจคำตอบเองและไม่ให้สอง AI แก้ branch พร้อมกัน"
+        "ส่งให้ AI อีกตัวตามสิทธิ์ ตรวจคำตอบเองและไม่ให้สอง AI แก้ branch พร้อมกัน",
+        "ความรู้เสริม ECC (ไม่บังคับติดตั้ง): เปิด README ต้นทางในแหล่งอ้างอิง อ่าน Skill, Agent, Memory และ Hook แล้วเลือกหนึ่งอย่างที่ช่วยงานส่งต่อของคุณ เช่น unified-memory หรือ strategic-compact เปรียบเทียบกับ CURRENT/SESSION_STATE เดิม; ยังใช้ GitHub เป็นแหล่งสถานะงานหลัก ไม่ส่ง secret หรือข้อมูลส่วนตัวให้ Agent"
       ]
     },
     {
@@ -310,6 +311,18 @@ window.BTD_DAY = {
     [
       "NIST SSDF",
       "https://csrc.nist.gov/projects/ssdf"
+    ],
+    [
+      "ECC — README ต้นทาง (ตรวจ 30 พ.ย. 2569; ไม่ต้องติดตั้ง)",
+      "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md"
+    ],
+    [
+      "ECC — unified-memory (อ่านแนวคิด/ข้อกำหนดก่อนรัน)",
+      "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/unified-memory/SKILL.md"
+    ],
+    [
+      "ECC — strategic-compact",
+      "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/strategic-compact/SKILL.md"
     ]
   ]
 };

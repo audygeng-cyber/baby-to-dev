@@ -20,3 +20,6 @@ Keep current D001 localStorage key/schema/import compatibility. Build a common s
 
 ## Delivery refinement (2026-11-30)
 Apply [Learn-by-Doing & Communication V2.1](LEARN_BY_DOING_V2_1.md): short plain-language goal, define terms, choice/predict, real task, compare and communicate. No additional reporting requirement; original gate/IDs remain.
+
+## ECC reference
+Apply optional [ECC Agent Harness extension](ECC_AGENT_HARNESS_EXTENSION.md) inside existing IDs only. Read reviewed skill guidance before any runtime installation; evidence, Free Tier and safety remain mandatory.
