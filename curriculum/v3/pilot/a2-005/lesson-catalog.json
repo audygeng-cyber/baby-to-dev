@@ -1,0 +1,214 @@
+{
+  "schema": "BTD-A2-PILOT-1",
+  "status": "AUTHORED_DRAFT_NOT_RELEASED",
+  "revision": 1,
+  "baseline": "bf6c9e7232f7418c7dc72066198b2ee0d59ec71e",
+  "lessons": [
+    {
+      "id": "F06.02",
+      "pre": [
+        "F06.01"
+      ],
+      "title": "ตรวจ Diff ก่อนสร้าง Commit ใหม่",
+      "mode": "EXTERNAL REAL — Git ใน repo ฝึกเดิมหรือสำเนาฝึกที่ได้รับอนุญาต",
+      "goal": "แก้ Requirement หนึ่งข้อ แล้วพิสูจน์ว่าการแก้และ Commit ตรงกับงานที่อนุญาต",
+      "terms": "Diff = ความต่างของเนื้อหา; working tree = ไฟล์ที่แก้; index/staging = ชุดเตรียม commit; HEAD = ตำแหน่ง commit ปัจจุบัน; + และ - ใน diff แสดงบรรทัดเพิ่ม/ลบ",
+      "example": "Quote Lab เดิมกำหนดจำนวนสูงสุด 10 ชิ้น; ฝึกเสนอเปลี่ยนเป็น 8 ชิ้นบนสำเนาฝึกเท่านั้น ผลที่ต้องการคือ requirement เปลี่ยนหนึ่งข้อ ไม่ได้หมายความว่าโปรแกรมคำนวณเปลี่ยนแล้ว",
+      "predict": "เมื่อแก้ brief.txt แต่ยังไม่ add หรือ commit ค่า HEAD จะเปลี่ยนหรือไม่? diff แสดงอะไร?",
+      "guided": [
+        "ตรวจ CWD, Git root, branch และ git status --short; ต้องเป็น repo ฝึกที่รู้ที่มาและไม่มีงานเดิมค้าง (รวม staged/untracked ที่ไม่ได้อนุญาต). บันทึก git rev-parse HEAD. ถ้ามีข้อมูลจริงหรือ secret หยุดก่อนใช้ Git",
+        "เปิด brief.txt ด้วย editor; แก้เฉพาะ requirement ที่กำหนดจาก 10 เป็น 8 หรือเปลี่ยนเงื่อนไขหนึ่งข้อที่มีอยู่จริง; อัปเดต expected case ของข้อนั้นในไฟล์เดียวกันให้สอดคล้อง. หาก brief มีหลายตำแหน่งอ้างถึงขอบเขตเดิมให้ตรวจและอย่าปล่อยให้ขัดกัน; ไม่อ้างว่า runtime เปลี่ยน",
+        "รัน git diff -- brief.txt แล้วอธิบายบรรทัดลบ/เพิ่ม; รัน git rev-parse HEAD ยืนยันยังเป็น commit เดิม. ตรวจว่าการแก้ไม่มีข้อมูลส่วนตัว",
+        "รัน git add -- brief.txt; ตรวจ git diff --cached --name-only และ git diff --cached; ต้องมีเฉพาะไฟล์ที่อนุญาต. ถ้าพบไฟล์อื่นหยุด ไม่ใช้ git add . หรือ force; ไม่ commit จนกว่าจะตรวจได้",
+        "รัน git commit -m \"Update Quote Lab requirement\" เมื่อ staged diff ถูกต้องและ identity/hook/signing อนุญาต; หาก fail ไม่เลี่ยง policy. ตรวจ git status --short, git rev-parse HEAD และ git show HEAD:brief.txt; commit ใหม่ต้องอ่านกลับได้",
+        "บันทึก SHA ก่อน/หลังและเหตุผลที่แก้ไว้ใน evidence เดิม ไม่ต้องสร้างรายงานซ้ำ. ตัวอย่าง 8 เป็นข้อเสนอฝึก ไม่แก้ requirement ผลิตภัณฑ์จริงโดยไม่อนุมัติ"
+      ],
+      "negative": "หาก git diff ว่างหลัง staging อย่าสรุปว่าไม่มีการแก้ ให้ตรวจ git diff --cached ด้วย. หาก staged file อยู่นอก allowlist หยุดและให้ผู้เรียนอธิบาย ไม่เขียนทับหรือลบงานคนอื่น",
+      "ai": "ให้ AI ตรวจ diff ที่ตัดข้อมูลส่วนตัวแล้วว่าตรง spec หรือไม่; ผู้เรียนอ่านบรรทัดที่เปลี่ยนเองก่อนส่ง",
+      "independent": "เลือกอีก requirement ที่อนุญาตในสำเนาฝึก (เช่น ข้อความ error) ปรับ expected case ที่เกี่ยวข้อง อ่าน diff/staged diff และ commit เอง พร้อมอธิบายผลที่ยังไม่ได้ implement",
+      "artifact": "reviewed commit + SHA ก่อน/หลัง + diff และ brief.txt ที่แก้; ใช้ repo ฝึกเดิม",
+      "accept": [
+        "diff ตรง requirement และไฟล์ที่อนุญาต; expected cases สอดคล้อง",
+        "มี SHA ก่อน/หลังและ readback จริง; ไม่ปะปน staged กับ unstaged",
+        "ผู้เรียนอธิบายการแก้และทำอีกหนึ่ง change เองได้; ไม่มี secret หรือการ bypass"
+      ],
+      "source": [
+        "https://git-scm.com/docs/git-diff",
+        "https://git-scm.com/docs/git-status",
+        "https://git-scm.com/docs/git-commit",
+        "https://git-scm.com/docs/git"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts, not all linked pages; local Git tested, physical device/GitHub learner remote not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F06.03",
+      "pre": [
+        "F06.02"
+      ],
+      "title": "Branch, Restore และ Revert อย่างปลอดภัย",
+      "mode": "EXTERNAL REAL — repo ฝึกแยก, branch ใหม่เท่านั้น",
+      "goal": "แยก branch ทดลองจากงานเดิม คืนไฟล์ที่ตั้งใจทำผิด และย้อน commit ด้วย commit ใหม่โดยไม่เปลี่ยนประวัติร่วม",
+      "terms": "Branch = ตัวชี้ commit ที่เคลื่อนเมื่อ commit; restore = คืนเนื้อหาไฟล์จากแหล่งที่เลือก; revert = สร้าง commit ย้อนผล commit ก่อนหน้า; reset = เปลี่ยนสถานะ index/branch ตามรูปแบบ อาจทำข้อมูลหาย; upstream = branch ที่ตั้งให้ติดตาม",
+      "example": "notes.txt ใน repo ฝึกเก็บข้อความสมมติ; ทำข้อความผิดเฉพาะสำเนา แล้ว restore จาก HEAD; เมื่อ commit การทดลองไปแล้วจึงใช้ revert ใน branch ทดลอง ไม่ใช้ reset เพื่อเขียนทับประวัติ",
+      "predict": "restore ไฟล์ที่ยังไม่ commit กับ revert commit ที่มีแล้ว ทำให้ HEAD เปลี่ยนเหมือนกันหรือไม่?",
+      "guided": [
+        "ใช้ repo ฝึกที่มี commit จาก F06.02 และ clean status; ตรวจ git rev-parse --show-toplevel, git branch --show-current, git branch -vv, git remote (ไม่ส่ง URL/credential), git rev-parse HEAD. จดชื่อ branch เดิมและ SHA; หาก detached/งานค้าง/remote ไม่รู้ที่มา หยุด",
+        "สร้าง branch ใหม่ชื่อ lab-restore ด้วย git switch -c lab-restore เฉพาะเมื่อยังไม่มีชื่อนี้. หาก Git รุ่นไม่รองรับให้ BLOCKED หรือใช้วิธีที่ตรวจเอกสารตามรุ่น ไม่เปลี่ยน branch อื่นโดยพลการ",
+        "ถ้า notes.txt ยังไม่ tracked ให้สร้างไฟล์สมมติใหม่ใน branch นี้ ตรวจ diff และ stage/commit เฉพาะไฟล์นั้นก่อนทดลอง. ตรวจ clean แล้วแก้ notes.txt เป็นข้อความผิดที่ตั้งใจทิ้งได้; ตรวจ git diff -- notes.txt และยืนยันไม่มี staged change",
+        "รัน git restore --source=HEAD --worktree -- notes.txt เฉพาะไฟล์ทดลองที่ยืนยันว่าทิ้งการแก้ได้แล้ว; คำสั่งทับ unstaged content จึงห้ามใช้กับงานจริง. ตรวจเนื้อหาเดิม, git status --short และ git diff -- brief.txt; brief ไม่เปลี่ยน",
+        "ใน branch lab-restore เท่านั้น แก้ notes.txt เป็นข้อความทดลองอีกครั้ง, stage เฉพาะไฟล์, ตรวจ staged diff, commit; บันทึก SHA. ตรวจ clean และ HEAD เป็น commit ทดลองล่าสุดจริง แล้ว git revert --no-edit HEAD; ตรวจ SHA ใหม่, git log -3 --oneline และเนื้อหาที่คืนแล้ว. หาก conflict ให้หยุด ไม่ force หรือ reset",
+        "เมื่อ clean ให้กลับ branch เดิมที่จดไว้ด้วย git switch ชื่อ branch จริง; ตรวจ SHA เดิมและไฟล์ที่ไม่เกี่ยวข้อง. เปรียบเทียบ restore/revert/reset จาก Git docs; reset เป็นความรู้เชิงแนวคิด ไม่ให้รันในบทนี้"
+      ],
+      "negative": "restore สามารถทิ้งงานที่ยังไม่ได้ commit; ห้ามใช้ถ้าไม่ยืนยันว่าคืนจาก SHA/HEAD ที่ต้องการ. revert อาจ conflict; ถ้าเกิดขึ้นไม่แก้สุ่มและไม่ rewrite history",
+      "ai": "ให้ AI อธิบายว่าจะเลือก restore หรือ revert ในสถานการณ์ที่ต่างกัน โดยไม่เสนอ destructive command; ตรวจจากผลและเอกสาร",
+      "independent": "เลือกไฟล์สมมติใหม่ใน branch ฝึกของตน ทำการทดลองที่ reversible โดยระบุแหล่งคืนและผลที่คาด ตรวจไฟล์อื่นไม่เปลี่ยน และอธิบายเมื่อใดต้องหยุด",
+      "artifact": "branch ทดลอง + SHA commit/revert + actual restore readback และ SHA branch เดิม",
+      "accept": [
+        "สร้าง branch แยกและคืนเฉพาะไฟล์ที่ตั้งใจทิ้งได้",
+        "revert เพิ่ม commit ใหม่และเนื้อหากลับ; branch เดิมคง SHA",
+        "อธิบาย restore/revert/reset, upstream และข้อห้ามการเขียนทับประวัติร่วม"
+      ],
+      "source": [
+        "https://git-scm.com/docs/git",
+        "https://git-scm.com/docs/git-restore",
+        "https://git-scm.com/docs/git-revert",
+        "https://git-scm.com/docs/git-switch",
+        "https://git-scm.com/docs/git-reset"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts, not all linked pages; local Git tested, physical device/GitHub learner remote not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F06.05",
+      "pre": [
+        "F06.03"
+      ],
+      "title": "Fetch, Pull และ Push โดยไม่ทำประวัติหาย",
+      "mode": "EXTERNAL REAL — สอง clone และ local bare remote; GitHub private remote แยกเมื่อได้รับอนุญาต",
+      "goal": "รับส่ง commit จริงโดยตรวจ remote/branch/dirty tree และหยุดเมื่อประวัติแตกแขนง",
+      "terms": "Remote = repo ปลายทาง; bare repo = repo เก็บประวัติโดยไม่มี working tree; fetch = รับข้อมูล remote และอัปเดต ref ที่เกี่ยวข้องโดยไม่รวมเข้า branch ปัจจุบัน; pull = fetch แล้ว integrate; fast-forward = เลื่อน branch ไป descendant; diverged = สองฝั่งมี commit ของตน; push = ส่ง refs/objects ไป remote",
+      "example": "สองสำเนาฝึก A และ B ใช้ bare repo ในเครื่องเป็น origin; เป็น Git remote จริงแต่ไม่ใช่ GitHub network หรือสองอุปกรณ์จริง",
+      "predict": "หลัง A push และ B fetch แล้ว SHA ของ HEAD ใน B ต้องเปลี่ยนทันทีหรือไม่? ถ้า A/B มี commit คนละชุดจะ pull --ff-only สำเร็จหรือไม่?",
+      "guided": [
+        "ใช้สำเนาฝึก A ที่มีประวัติและ clean จาก F06.03; ตรวจ root/branch/status/remote. หากยังมี remote จริงอยู่ให้หยุดและสร้างสำเนา local ใหม่ในพื้นที่ฝึก ไม่เปลี่ยน origin ของงานจริง. สร้าง branch ชื่อ practice ในสำเนาที่อนุญาตและบันทึก SHA; ถ้ามีชื่อนี้แล้วเลือกชื่อใหม่และใช้ชื่อเดียวตลอด (คำสั่งตัวอย่างใช้ practice)",
+        "ที่ parent ของพื้นที่ฝึกซึ่งตรวจแล้ว ให้สร้าง bare repo ชื่อใหม่ที่ไม่ซ้ำด้วย git init --bare -b practice ./remote.git; ต้องไม่มี repo ที่ใช้ร่วมกันในตำแหน่งนี้. กลับ A ตรวจ root แล้ว git remote add origin ../remote.git เฉพาะเมื่อ origin ไม่มีจริงและ path ตรง; ตรวจ URL ในเครื่อง ไม่แชร์ absolute path/credential; ตรวจ git remote -v",
+        "เมื่อ A clean และ branch practice ถูกต้อง รัน git push -u origin practice เฉพาะ local bare remote ที่เพิ่งสร้าง. กลับ parent และ git clone -- ./remote.git ./clone-b เมื่อชื่อปลายทางยังไม่มี; ตรวจ B branch/HEAD/readback ให้ตรง A. ห้ามทำกับ remote จริงโดยไม่ได้อนุญาต",
+        "ใน A ทำการแก้ไฟล์สมมติหนึ่งอย่าง ตรวจ diff/stage/commit ตาม F06.02 แล้ว push origin practice. ใน B ตรวจ root, branch, upstream ด้วย git branch -vv, remote ในเครื่อง, status --porcelain และ HEAD ก่อน fetch. หาก dirty ให้หยุดก่อน integrate/push ไม่สั่ง stash/reset อัตโนมัติ",
+        "รัน git fetch origin ใน B ที่ clean; ตรวจ git rev-parse HEAD และ git rev-parse origin/practice, git log --oneline HEAD..origin/practice, git diff --stat HEAD origin/practice และ git diff HEAD origin/practice. ตรวจว่า incoming diff อยู่ใน scope; fetch อัปเดต remote-tracking ref แต่ไม่ได้รวมเข้า branch ปัจจุบัน",
+        "ตรวจสถานะอีกครั้งและ git rev-list --left-right --count HEAD...origin/practice. ซ้าย=commit ที่มีเฉพาะ local; ขวา=เฉพาะ remote. ถ้าซ้ายเป็น 0 และ diff ถูกต้องจึง git pull --ff-only origin practice; ถ้าทั้งคู่มากกว่า 0 ให้หยุดและรายงาน divergence; หาก local ahead เท่านั้นให้ตรวจว่าทุก commit อนุญาตก่อน push (ไม่ใช่ขั้นตอนบังคับ). ตรวจ SHA และเนื้อหา A/B เทียบ remote",
+        "negative lab ในสำเนาฝึกแยก: สร้างการแก้ uncommitted ที่ตั้งใจทิ้งได้ แล้วตรวจ preflight ว่า dirty → หยุด ไม่ลอง pull ทับงาน. สร้าง divergence ด้วย commit สมมติคนละฝั่งบน local remote แยกจากงานที่ต้องเก็บ; ตรวจผล count แล้วหยุด. ผู้ตรวจอาจทดสอบ git pull --ff-only ใน fixture ที่ clean เท่านั้นเพื่อดูการปฏิเสธ; ไม่ใช้ force push หรือ reset เพื่อแก้ divergence",
+        "เมื่อได้รับอนุญาตแยกต่างหาก สามารถนำ workflow ไปใช้ private GitHub repo ฝึกที่ตรวจชื่อ/สิทธิ์/branch/quota แล้ว; ไม่ใช้ repo จริงหรือ token ใน URL. หากยังไม่มีหลักฐาน GitHub remote ให้ระบุ BLOCKED เฉพาะส่วนนั้น"
+      ],
+      "negative": "--ff-only ปฏิเสธ integration เมื่อ diverged แต่ไม่ใช่ตัวแทนการตรวจ dirty tree ทุกกรณี; git fetch ไม่ใช่คำสั่ง read-only ทั้งหมดเพราะเขียน ref/object ใน repo. ไม่ force push, merge/rebase หรือ reset เมื่อไม่เข้าใจสาเหตุ",
+      "ai": "ขอ AI อธิบายสถานะ ahead/behind จากตัวเลขและ diff ที่ตัดข้อมูลแล้ว ไม่ให้รันคำสั่งเอง; ผู้เรียนตัดสิน stop/continue",
+      "independent": "ใน fixture ใหม่ ทำ commit หนึ่งรายการจากฝั่งที่เลือกและ sync ให้อีกฝั่ง ตรวจก่อน/หลัง HEAD และอ่านไฟล์จริง พร้อมอธิบายกรณี dirty หรือ diverged ที่ต้องหยุด",
+      "artifact": "SHA ของ A/B/local remote, incoming diff, actual fetch/pull/push และ stop decision; GitHub proof แยกหากอนุญาต",
+      "accept": [
+        "มี local remote จริงและ readback SHA/เนื้อหาตรงหลัง sync",
+        "ตรวจ dirty tree/branch/remote/diff ก่อน integrate; divergence ต้องหยุด",
+        "แยก local remote จาก GitHub remote และสองอุปกรณ์จริง; ไม่ force หรือทำข้อมูลหาย"
+      ],
+      "source": [
+        "https://git-scm.com/docs/git",
+        "https://git-scm.com/docs/git-pull",
+        "https://git-scm.com/docs/git-fetch",
+        "https://git-scm.com/docs/git-push",
+        "https://git-scm.com/docs/git-rev-list"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts, not all linked pages; local Git tested, physical device/GitHub learner remote not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F06.04",
+      "pre": [
+        "F06.03",
+        "F06.05"
+      ],
+      "title": "ทำงานต่อจากมือถือไปคอมด้วย GitHub เป็นแหล่งกลาง",
+      "mode": "EXTERNAL REAL — physical mobile + physical PC + authorized private GitHub practice repo; BLOCKED if missing",
+      "goal": "ส่ง commit จากมือถือผ่าน GitHub ให้คอมรับและตรวจจริง จากนั้นตรวจงานที่คอมส่งกลับ โดยไม่เริ่มโปรเจกต์ใหม่",
+      "terms": "Source of truth = แหล่งอ้างอิงหลัก; handoff = ส่งสถานะงานที่ตรวจได้; browser editor = เครื่องมือแก้ไฟล์ในเว็บ ไม่ใช่ runtime ของ PC; commit SHA = ตัวระบุ revision เดียวกัน",
+      "example": "มือถือแก้ brief หรือ notes ที่ตัดข้อมูลแล้วผ่าน GitHub web editor ใน branch ฝึก; PC ใช้ Git fetch/pull --ff-only และอ่าน SHA; PC แก้ข้อความอีกหนึ่งครั้งและ push ให้มือถือเปิด commit นั้นตรวจ",
+      "predict": "มือถือแสดงไฟล์ใหม่แล้ว แต่ PC ยังอยู่ SHA เดิม หมายความว่า PC ใช้เวอร์ชันล่าสุดแล้วหรือไม่?",
+      "guided": [
+        "ต้องมีมือถือจริง คอมจริง Git ที่คอม และ private repo/branch ฝึกที่เจ้าของอนุญาตแล้ว. ตรวจ repo/branch และสิทธิ์ทั้งสองอุปกรณ์. ถ้าขาดอย่างใดให้ BLOCKED พร้อมระบุสิ่งที่ขาด; สอง clone ในเครื่องเดียวไม่ผ่าน F06.04",
+        "ตั้ง baseline จาก GitHub UI ของ branch ฝึกที่มี commit แล้ว; ที่คอม clone ลงโฟลเดอร์ใหม่หรือใช้ clone ฝึกเดิมที่ตรวจ root/remote/branch/clean; ตรวจ git rev-parse HEAD ตรง SHA ใน GitHub. ถ้า branch divergence หรือ dirty หยุด",
+        "ที่มือถือเปิด GitHub web UI ใน browser จริง ใช้หน้า edit file ของ notes.txt หรือ brief.txt ที่ได้รับอนุญาตและไม่มี secret; ตรวจว่า branch ถูกต้อง ไม่ใช่ main งานจริง. แก้บรรทัดสั้น ๆ ที่ผู้เรียนเลือก ตรวจ preview/diff ก่อน commit. หาก UI ไม่รองรับบนมือถือให้ BLOCKED ไม่แทนด้วย desktop viewport",
+        "อ่าน SHA ของ commit ใหม่จากหน้า commit บน GitHub (ใช้ full SHA หากแสดงสั้นให้เปิดรายละเอียด) และตรวจเนื้อหา; บันทึก time/device category/branch และ SHA โดยไม่เผยชื่อบัญชีหรือ URL private เกินจำเป็น",
+        "ที่ PC ตรวจ status/branch/remote แล้ว fetch, อ่าน incoming diff และ ahead/behind ตาม F06.05; เมื่อ local ไม่ ahead และ diff ตรง scope ให้ pull --ff-only origin ชื่อ branch จริง. ตรวจ HEAD และ git show HEAD:notes.txt ให้ตรงมือถือ. หากมีความขัดแย้งหยุด",
+        "ที่ PC แก้ข้อมูลสมมติอีกหนึ่งบรรทัด ตรวจ diff/commit และ fetch preflight ก่อน push ปกติไป branch ฝึกที่อนุญาต; ที่มือถือ refresh หน้า GitHub branch และเปิด commit ใหม่ ตรวจ full SHA และข้อความตรง PC. ไม่ต้องเปิด Codespaces หรือซื้อบริการเพิ่ม",
+        "เพิ่ม handoff สั้นใน brief หรือ evidence เดิม: SHA ล่าสุด, งานที่ทำ, observed result, next task, known blocker. ไม่จำเป็นต้อง commit หลักฐานส่วนตัว; ส่งเฉพาะ reference ที่ผู้ตรวจได้รับอนุญาต"
+      ],
+      "negative": "browser editor ไม่ใช่ terminal/runtime; SHA จากสอง clone เครื่องเดียวหรือการจำลองหน้าจอมือถือไม่ใช่หลักฐานสองอุปกรณ์; ถ้าไม่มี GitHub permission/physical device ให้คง BLOCKED ห้าม auto-pass G01",
+      "ai": "ให้ AI รับ handoff ที่ตัดข้อมูลแล้วและระบุ baseline/next task โดยไม่แก้ repo; ตรวจว่าคำตอบไม่เริ่มงานใหม่. ข้าม provider จริงจะตรวจ P07.03 แยก",
+      "independent": "เลือกงานแก้ข้อความคนละจุดหนึ่งรายการจากมือถือไป PC หรือกลับกัน ทำรอบใหม่โดยอธิบายการตรวจ SHA/branch ก่อน sync ด้วยตนเอง",
+      "artifact": "actual two-device handoff และ commit SHA/เนื้อหาที่ตรวจตรงทั้งสองฝั่ง (เก็บหลักฐานส่วนตัวตามสิทธิ์)",
+      "accept": [
+        "พิสูจน์การรับส่ง commit บนอุปกรณ์จริงสองเครื่องและ repo/branch เดียวกัน",
+        "ตรวจ SHA และเนื้อหาตรงหลังทั้งสองทิศทาง; ไม่แทนด้วย fixture",
+        "มี handoff ที่ต่อจากงานเดิมได้จริง; อุปกรณ์/permission ขาด = BLOCKED"
+      ],
+      "source": [
+        "https://docs.github.com/en/get-started/using-github/connecting-to-github",
+        "https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files",
+        "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor",
+        "https://git-scm.com/docs/git-pull"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts, not all linked pages; local Git tested, physical device/GitHub learner remote not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "P06.01",
+      "pre": [
+        "F01.03",
+        "F05.03"
+      ],
+      "title": "User Story และ Requirement ที่ตรวจรับได้",
+      "mode": "CONCEPTUAL — actual product specification, no new runtime",
+      "goal": "นำ brief, journey, acceptance และ AI task เดิมมาจัดเป็น Requirement ของ Quote Lab ที่นำไปพัฒนา HTML และ JavaScript ต่อได้",
+      "terms": "User Story = ระบุผู้ใช้ ความต้องการ และเหตุผล; Functional Requirement = พฤติกรรมที่ระบบต้องทำ; Nonfunctional Requirement = คุณสมบัติ/ข้อจำกัดด้านคุณภาพ; Acceptance Criteria = ผลที่ตรวจรับได้; Traceability = เชื่อมข้อกำหนดกลับไปยังความต้องการและการทดสอบ",
+      "example": "ในฐานะเจ้าหน้าที่ขาย ฉันต้องการคำนวณยอดจากจำนวนและราคาต่อชิ้น เพื่อทราบยอดก่อนทำใบเสนอราคา. FR-01 คำนวณยอดตามช่วงที่ผู้เรียนกำหนด; FR-02 ปฏิเสธค่าว่าง/นอกช่วง; NFR-01 ฟอร์มต้องไม่เกิด horizontal overflow ที่ viewport 360px; เป็นเป้าหมาย ไม่ใช่ผลทดสอบจริงของแอปผู้เรียน",
+      "predict": "ข้อกำหนด 'ใช้ React และสวย' บอกความต้องการผู้ใช้หรือพฤติกรรมที่ทดสอบได้แล้วหรือไม่?",
+      "guided": [
+        "อ่าน brief จาก F01.01–03, F05.03 และถ้ามี commit ล่าสุดให้ตรวจ readback ก่อนใช้; P06.01 ไม่บังคับ F06.04 เป็น prerequisite ตาม graph แต่จะไม่ให้ผ่าน G01 หาก two-device proof ยังขาด",
+        "เพิ่มหัวข้อ Requirements ใน brief หรือ README เดิม (ถ้ายังไม่มี README ให้ใช้ brief จนพร้อม ไม่ทำรายงานซ้ำ). เขียน User Story หนึ่งเรื่องแบบ ในฐานะ...ต้องการ...เพื่อ... และระบุแหล่งความต้องการหรือสมมติฐาน",
+        "กำหนด FR อย่างน้อยสองข้อ โดยระบุ input, output, ขอบเขต และ error behavior. ใช้ requirement ล่าสุดที่ผู้เรียนยืนยันแล้ว ไม่สลับจำนวนสูงสุด 8/10 โดยไม่ตั้งใจ; ถ้ายังไม่ตัดสินให้ UNKNOWN และไม่เริ่ม build",
+        "กำหนด NFR อย่างน้อยหนึ่งข้อที่วัดได้ เช่น viewport 360px ไม่มี horizontal overflow และผู้ใช้ใช้ keyboard เข้าถึง input/button ได้; แยกวิธีตรวจจากผลจริงที่ยัง NOT_RUN; ไม่กำหนดความเร็วที่ไม่มี baseline",
+        "ผูก FR/NFR กับกรณีทดสอบที่คำนวณมือและ Journey; เพิ่มตาราง ID → user need → expected case → status. ระบุ non-goal เช่น ไม่มี payment/VAT/login ในรุ่นแรก ถ้ายังไม่มี requirement เหล่านั้น",
+        "ตรวจ spec กับ task scope F05.03; หากมีข้อขัดแย้งให้แก้เพียงส่วนที่จำเป็นและบันทึกเหตุผล. หากใช้ Git ที่พร้อม ให้ตรวจ diff แล้ว commit ตาม F06.02; ไม่บังคับสร้าง remote หรือ public file"
+      ],
+      "negative": "คำว่าเร็ว/สวย/ใช้ง่ายยังตรวจรับไม่ได้จนกว่าจะมีเงื่อนไขวัดได้; acceptance ของ prototype ไม่ใช่ evidence ว่า learner WebApp ทำงานแล้ว; ไม่เพิ่มเทคโนโลยีโดยไม่มีเหตุผล",
+      "ai": "ให้ AI ตรวจเฉพาะความคลุมเครือและเสนอ test ที่ขาด ไม่ให้เพิ่ม feature; ผู้เรียนยืนยัน FR/NFR และ expected เอง",
+      "independent": "เลือกความต้องการใหม่ที่เกี่ยวข้องกับ Quote Lab (เช่น การแก้ข้อมูลผิด) เขียน story, FR, NFR และกรณีตรวจรับใหม่เอง พร้อมอธิบาย non-goal",
+      "artifact": "Requirements section ของ brief/README เดิม + traceability และ expected tests; commit เมื่อเครื่องมือพร้อมและได้รับอนุญาต",
+      "accept": [
+        "User Story เชื่อมกับปัญหาและ journey จริง/ระบุสมมติฐาน",
+        "FR/NFR แยกกันและมีเงื่อนไขวัดได้; ขอบเขตล่าสุดไม่ขัดกัน",
+        "ผู้เรียนเพิ่ม requirement ใหม่เองและไม่อ้างผลทดสอบที่ยังไม่รัน"
+      ],
+      "source": [
+        "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+        "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+        "https://www.gov.uk/service-manual/agile-delivery/core-principles-agile"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts, not all linked pages; local Git tested, physical device/GitHub learner remote not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    }
+  ]
+}
