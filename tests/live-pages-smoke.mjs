@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const origin='https://audygeng-cyber.github.io/baby-to-dev/';
-const files=['index.html','roadmap.html','assets/day.js','assets/day.css',...Array.from({length:6},(_,i)=>'d'+String(i+2).padStart(3,'0')+'.html'),...Array.from({length:6},(_,i)=>'days/d'+String(i+2).padStart(3,'0')+'.js')];
+const files=['week01-uat.html','assets/week01-uat.js','index.html','roadmap.html','assets/day.js','assets/day.css',...Array.from({length:6},(_,i)=>'d'+String(i+2).padStart(3,'0')+'.html'),...Array.from({length:6},(_,i)=>'days/d'+String(i+2).padStart(3,'0')+'.js')];
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const expected=new Map(await Promise.all(files.map(async f=>[f,sha(await readFile(f))])));
 let pending=files.slice();
@@ -19,5 +19,5 @@ const browser=await chromium.launch();
 try{for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
  const context=await browser.newContext({viewport});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  for(let i=1;i<=7;i++){const day='D'+String(i).padStart(3,'0'),url=origin+(i===1?'index.html':day.toLowerCase()+'.html')+'#'+day+'.01';const res=await page.goto(url);assert(res?.ok());assert(await page.locator('[data-go="'+day+'.01"]').isVisible());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));}
- await page.goto(origin+'roadmap.html');await page.locator('#roadSearch').fill('D004.07');await page.locator('[id="D004.07"] a').click();assert.match(await page.locator('#content h2').textContent(),/Network/);assert.deepEqual(errors,[]);await context.close();console.log('LIVE_BROWSER_PASS viewport='+viewport.width);
+ await page.goto(origin+'roadmap.html');await page.locator('#roadSearch').fill('D004.07');await page.locator('[id="D004.07"] a').click();assert.match(await page.locator('#content h2').textContent(),/Network/);await page.goto(origin+'week01-uat.html');assert.equal(await page.locator('.day-card').count(),7);assert(await page.locator('#export').isDisabled());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));assert.deepEqual(errors,[]);await context.close();console.log('LIVE_BROWSER_PASS viewport='+viewport.width);
 }console.log('LIVE_PAGES_SMOKE_PASS=2; actual public Pages URL and matching checkout files; not physical device or learner evidence')}finally{await browser.close()}

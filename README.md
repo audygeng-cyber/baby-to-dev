@@ -2,3 +2,5 @@
 WebApp-first learning and real execution, Curriculum V1.2 R2. [Learn D001](https://audygeng-cyber.github.io/baby-to-dev/) · [84-day plan](https://audygeng-cyber.github.io/baby-to-dev/roadmap.html). Plans are not completed lessons. See [delivery standard](curriculum/WEBAPP_FIRST_STANDARD.md), [day plan](curriculum/PLAN_D001_D084.md), [D001 audit](curriculum/D001_WEBAPP_AUDIT.md), [current work](tickets/CURRENT.md). No routine PDF production; preserve original learning requirements and evidence.
 
 [Week 1 quality audit](curriculum/WEEK01_FINAL_QUALITY_AUDIT.md) · [D007 / G01](https://audygeng-cyber.github.io/baby-to-dev/d007.html). G01 learner acceptance remains NOT VERIFIED.
+
+[Week 1 UAT & G01 Evidence Desk](https://audygeng-cyber.github.io/baby-to-dev/week01-uat.html) — collect private learner evidence and real UAT observations; no certification.

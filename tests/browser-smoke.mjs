@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js','/d007.html':'d007.html','/days/d007.js':'days/d007.js'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js','/d007.html':'d007.html','/days/d007.js':'days/d007.js','/week01-uat.html':'week01-uat.html','/assets/week01-uat.js':'assets/week01-uat.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
   try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
@@ -250,6 +250,24 @@ try{
     await page.locator('#handoff-validate').click();assert.match(await page.locator('#handoff-check').textContent(),/ยังขาด/);
     assert.deepEqual(errors,[]);
     ok('Week1 audit search, deep links, assessment warning and initial handoff '+viewport.width);
+    await page.goto(url+'week01-uat.html');
+    assert.equal(await page.locator('.day-card').count(),7);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    const saved=await page.evaluate(()=>localStorage.getItem('BTD-D002-Web-R1'));
+    await page.locator('#status-D002').locator('..').getByRole('button',{name:'อ่านจาก Browser นี้',exact:true}).click();
+    assert.match(await page.locator('#summary').textContent(),/1\/7/);
+    await page.locator('#import-D003').setInputFiles({name:'wrong.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:1,day:'D002',fields:{}}))});
+    await page.waitForFunction(()=>document.getElementById('message').textContent.includes('ปฏิเสธ'));
+    assert.match(await page.locator('#summary').textContent(),/1\/7/);
+    await page.locator('#import-D003').setInputFiles({name:'D003_evidence.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:1,day:'D003',fields:{'q0':'synthetic review'}}))});
+    await page.waitForFunction(()=>document.getElementById('summary').textContent.includes('2/7'));
+    assert(await page.locator('#export').isDisabled());
+    await page.locator('#consent').check();
+    const pack=page.waitForEvent('download');await page.locator('#export').click();const pf=await pack;
+    const uatPack=JSON.parse(await readFile(await pf.path(),'utf8'));assert.equal(uatPack.status,'NOT VERIFIED');assert.equal(uatPack.days.length,2);assert.equal(uatPack.days[1].data.fields.q0,'synthetic review');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('BTD-D002-Web-R1')),saved);
+    assert.deepEqual(errors,[]);
+    ok('Week1 UAT read-only collection, wrong-day rejection, consent and export '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');

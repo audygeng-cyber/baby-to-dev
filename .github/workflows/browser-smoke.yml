@@ -4,6 +4,7 @@ on:
     paths:
       - 'index.html'
       - 'roadmap.html'
+      - 'week01-uat.html'
       - 'd002.html'
       - 'd003.html'
       - 'd004.html'
