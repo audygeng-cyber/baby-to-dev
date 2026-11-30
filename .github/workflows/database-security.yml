@@ -1,0 +1,36 @@
+name: V2 database security
+on:
+  push:
+    paths:
+      - 'supabase/migrations/**'
+      - 'supabase/tests/**'
+      - '.github/workflows/database-security.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres-rls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: btd_ci_fixture_only
+          POSTGRES_DB: btd_ci
+        options: >-
+          --health-cmd "pg_isready -U postgres -d btd_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute migration and isolation assertions in disposable PostgreSQL
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 -c 'select version();'
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 < supabase/tests/auth_fixture.sql
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 < supabase/migrations/202611300001_btd_v2_base.sql
+          docker exec -i "$PG_CONTAINER" psql -U postgres -d btd_ci -v ON_ERROR_STOP=1 < supabase/tests/rls_isolation.sql

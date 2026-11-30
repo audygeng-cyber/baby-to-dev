@@ -1,2 +1,2 @@
-# BTD-V2-001 — integrated choice practice and shared assessment architecture
-OPEN. Verify current head, CI/Pages and 52 question coverage, correction, reload, mobile; practice NOT official exam. Next implement schema + local RLS tests (no production project or credentials yet), then same WebApp Auth/autosave/assigned reviewer/secure grading pilot. Preserve legacy data and original G01 mandatory. Owner-reported learning not independently verified; no learner pass or D008. See UNIFIED_LEARNING_V2.md.
+# BTD-V2-002 — database schema and RLS verification
+OPEN. Check current HEAD and database-security workflow jobs/logs. 38 designed assertions, not yet verified. Stock PostgreSQL with auth shim is not Supabase end-to-end. Fix actual failures, test concurrency and real Auth/PostgREST before linking project. No production provisioning or private keys. Next V2-003 login integration after baseline security. Preserve G01 and original evidence; no D008.

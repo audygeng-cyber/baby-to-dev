@@ -6,3 +6,5 @@ WebApp-first learning and real execution, Curriculum V1.2 R2. [Learn D001](https
 [Week 1 UAT & G01 Evidence Desk](https://audygeng-cyber.github.io/baby-to-dev/week01-uat.html) — collect private learner evidence and real UAT observations; no certification.
 
 [V2.0 implementation contract](curriculum/UNIFIED_LEARNING_V2.md) — choice-first practice in all Week 1 lessons; shared accounts and assessment planned, not live.
+
+[Database security baseline V2-002](curriculum/BTD_V2_DATABASE_SECURITY.md) — migration and disposable PostgreSQL tests, not connected to production.
