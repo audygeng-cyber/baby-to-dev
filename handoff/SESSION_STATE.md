@@ -1,3 +1,8 @@
+# Active handoff — R4-04.03 artifact/practice design complete (2026-11-30)
+
+Current ticket is authority. 30-ID artifact/practice matrix at design commit bb3b18d68edf7f32db24a04ac6387df2bba56fb7, blob 093cd84928b122562a2654360c01d92d205a92fd; exact 39 prerequisites and retained original outcomes verified, 52 proposed reuse references not graph changes. All design only; next R4-04.04 media plan, then .05/.06. Approved R4-03C root Pages remains unchanged, previous verified 2210e466. No learner evidence/G01 credit or expansion before remaining gates and approval. Free Tier; no Thai Legal edits.
+
+## Earlier handoff
 # Active handoff — R4 main entry verified; R4-04.02 design complete (2026-11-30)
 
 Current ticket is authority. Pages main entry source 2210e466d69e1e0f5846f52d38fc1e0f483ed469; actual browser/live 46465583713 and Pages 46465583421 SUCCESS, root redirects to seven-unit approved R4, archive preserved. R4-04.01 audit design commit 472181470d8988f5abf066a0457840ad222b3db7, R4-04.02 continuity design commit 0daa650d879537d8009a3746e4a14f32b94d778e; next R4-04.03 artifact/independent practice matrix of existing 30 IDs. No implementation/expansion or learner/G01 acceptance inferred. WebM muted CI, MP4 playback unverified there. No paid services, Thai Legal changes or new lessons. See tickets/CURRENT.md for exact evidence and limits.
