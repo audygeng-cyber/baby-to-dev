@@ -1,34 +1,21 @@
-name: Learning WebApp browser smoke
+name: V3 practical learning browser smoke
 on:
   push:
     paths:
       - 'index.html'
       - 'v3-preview/**'
-      - 'tests/v3-learning-smoke.mjs'
+      - 'd00*.html'
       - 'roadmap.html'
       - 'account.html'
       - 'week01-uat.html'
-      - 'd002.html'
-      - 'd003.html'
-      - 'd004.html'
-      - 'd005.html'
-      - 'd006.html'
-      - 'd007.html'
-      - 'tests/git-lab-smoke.mjs'
-      - 'labs/day-004/**'
-      - 'tests/http-lab-smoke.mjs'
-      - 'tests/windows-lab-smoke.ps1'
-      - 'assets/**'
-      - 'days/**'
-      - 'tests/browser-smoke.mjs'
-      - 'tests/live-pages-smoke.mjs'
+      - 'labs/v3/**'
+      - 'tests/v3-learning-smoke.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   chromium:
-    # Playwright 1.56.1 cannot install Chromium on Ubuntu 26.04 (run 46270491917).
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -38,18 +25,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - name: Test single current V3 learning experience
-        run: node tests/v3-learning-smoke.mjs
-      - name: Check out frozen legacy source for archival regression only
-        uses: actions/checkout@v4
-        with:
-          ref: '8033f825b988c0c62a453ce9c3ff66411cb2110c'
-          path: _legacy-ci
-      - name: Legacy archive regression (not active learning UI)
-        working-directory: _legacy-ci
-        run: node tests/browser-smoke.mjs
-      - run: node tests/http-lab-smoke.mjs
-      - run: node tests/git-lab-smoke.mjs
+      - run: node tests/v3-learning-smoke.mjs
   live-pages:
     runs-on: ubuntu-24.04
     timeout-minutes: 9
@@ -61,13 +37,3 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/v3-learning-smoke.mjs --live
-  windows-labs:
-    runs-on: windows-2025
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - shell: pwsh
-        run: ./tests/windows-lab-smoke.ps1

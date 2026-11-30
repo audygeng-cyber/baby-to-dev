@@ -1,5 +1,0 @@
-# D005 Web R1 source map
-Canonical DAY-005 in Baby_to_Dev_V1.2_R2_Week01_Lessons.md. 7 CORE + 1 LAB (D005.07). Preserve original Q1–3 and mandatory two-device SHA/readback criteria. Adapted commands with unique workspace, clean HTTPS URL, named repo denylist, origin/branch/dirty/staged checks and user confirmation. URL guard does not prove privacy/authorization; learner must verify in GitHub. No user repo created or modified. Local Git CI uses bare remote and two clones, tests commit/clone/push/pull/divergence, not actual GitHub auth, devices or exact PowerShell lab commands. Full-day LDQS assessment not located; canonical criteria and Q1–3 only. Official references inherited, not rechecked live. Browser and Git CI pending. Learner NOT ASSESSED, G01 NOT VERIFIED.
-
-## Iteration 009
-Run 46312566867: Chromium job 141502076031 BROWSER_SMOKE_PASS=22, D004_HTTP_SMOKE_PASS=3, D005_GIT_SMOKE_PASS=3; Windows job 141502075765 WINDOWS_LAB_SMOKE_PASS=2. Pages 46312566252 success on 99be510f50c05486d91d0310d395e9d4128e1d16. Actual logs inspected; local Git fixture not GitHub cross-device evidence.

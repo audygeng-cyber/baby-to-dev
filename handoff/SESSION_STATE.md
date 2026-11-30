@@ -23,3 +23,6 @@ Owner requests source collection/analysis before system-wide redesign; explicitl
 
 ## Current owner decision: V3 single learning route
 See v3-preview/RELEASE_SCOPE.md; canonical root V3, 30 authored lessons. Legacy source pinned 8033f825b988c0c62a453ce9c3ff66411cb2110c; no automatic G01 pass or deletion of learner storage. Verify Pages and active V3 local/live CI for this change before claim. Continue design branch A2-007 after feedback.
+
+## Current V3 practice-first revision
+All 30 authored units rewritten in concise practice format; old D001–007 payload/UI removed from main, recoverable from 3504ba2956b705adbfce2e61b37cab9674917fdd. V3 HTTP fixture reused. Verify actual local/live CI before claim. Next A2-007 with the same format. No G01 or learner mastery verified.

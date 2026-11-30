@@ -9,3 +9,6 @@ Owner phase override (2026-11-30): Knowledge Collection & Deep Analysis before V
 
 ## Owner learning-display override (2026-11-30)
 V3 is the sole active learner UI; legacy D001–D007 and roadmap retired from display, retained in pinned history 8033f825b988c0c62a453ce9c3ff66411cb2110c. Preserve legacy evidence and gate obligations, no score migration or automatic G01 pass. See v3-preview/RELEASE_SCOPE.md and design branch curriculum/v3/DESIGN_STATE.md. Publish only authored reviewed work; no paid services or Thai Legal edits.
+
+## Owner practice-first revision
+V3 lessons: one actual task, concise steps, selectable formative question with feedback, provider-neutral AI Browser prompt, actual PC/VS Code work, digital artifact and independent task. Details as optional references; never replace evidence with quiz. Retire obsolete D001–D007 payloads/UI from active main; preserve pinned history, SQL security infrastructure and gate obligations. See v3-preview/RELEASE_SCOPE.md. No personal storage deletion or history rewrite.
