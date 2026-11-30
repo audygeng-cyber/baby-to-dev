@@ -1,0 +1,202 @@
+{
+  "schema": "BTD-A2-PILOT-1",
+  "status": "AUTHORED_DRAFT_NOT_RELEASED",
+  "revision": 1,
+  "baseline": "d7e0ae07381f711978c5a23e6ad898e77e115124",
+  "lessons": [
+    {
+      "id": "F02.03",
+      "pre": [
+        "F02.02"
+      ],
+      "title": "Terminal และ Shell: อ่านและสร้างไฟล์ด้วยคำสั่งจริง",
+      "mode": "EXTERNAL REAL — Windows PowerShell หรือ Bash ที่มีอยู่; PC เมื่อมือถือไม่มี shell",
+      "goal": "ระบุโฟลเดอร์ปัจจุบัน อ่าน brief และสร้าง notes.txt โดยไม่ทับไฟล์เดิม",
+      "terms": "Editor แก้ข้อความ; Terminal คือช่องรับ/แสดงคำสั่ง; Shell เช่น PowerShell/Bash แปลคำสั่ง; Extension เพิ่มความสามารถ editor และอาจรันโค้ดได้; CWD คือโฟลเดอร์ปัจจุบัน; สถานะสำเร็จ/ล้มเหลวไม่ใช่ข้อความที่โปรแกรมพิมพ์เสมอไป",
+      "example": "ใช้ quote-lab ที่สร้างใน F02.01–02; brief.txt เป็นข้อกำหนดของผู้เรียน; notes.txt จะเก็บลำดับ input → total ของ WebApp ไม่สร้างโปรเจกต์ใหม่",
+      "predict": "ถ้ารันคำสั่งอ่าน brief.txt จากโฟลเดอร์ผิด ผลจะเป็นอย่างไร? คำสั่งใดอ่านอย่างเดียว คำสั่งใดสร้างไฟล์?",
+      "guided": [
+        "เปิดโฟลเดอร์ฝึกด้วย File Explorer แล้วเปิด PowerShell ในโฟลเดอร์นั้นด้วยวิธีที่เครื่องรองรับ หรือเปิด Bash ที่มีอยู่และเข้าโฟลเดอร์ฝึกด้วย GUI/คำสั่ง cd ที่ตรวจตำแหน่งแล้ว ห้ามรันในโฟลเดอร์งานจริงหรือเป็น admin; ตรวจว่าไม่มี symlink/reparse point ที่นำออกนอกพื้นที่ฝึก หากไม่แน่ใจให้หยุด",
+        "เลือกเฉพาะชุดคำสั่งของ shell ที่ใช้จริง รันทีละบรรทัด ตรวจผลก่อนถัดไป อย่าคัดลอกทั้งสองชุดปะปนกัน; ถ้าไม่พบ brief.txt หรือ CWD ไม่ใช่โฟลเดอร์ฝึกให้หยุด",
+        "PowerShell (คำสั่งอ้างอิง; ไม่ได้รันใน author environment):\n```powershell\nGet-Location\nGet-ChildItem -Name\nGet-Content -LiteralPath './brief.txt' -Encoding UTF8 -ErrorAction Stop\n$?\n```\nตรวจชื่อไฟล์และข้อความเดิม; $? ต้องอ่านทันทีหลังคำสั่งที่ต้องการตรวจ และเป็น boolean; $LASTEXITCODE ใช้กับโปรแกรม native ไม่ใช่ทุก cmdlet",
+        "Bash (ทดสอบจริงใน Linux):\n```bash\npwd\nls -1\ncat -- ./brief.txt\nprintf 'status=%s\\n' \"$?\"\n```\nstatus 0 แสดงว่าคำสั่งก่อนหน้าสำเร็จ; อย่าตีความเนื้อหาโดยอาศัยสถานะอย่างเดียว",
+        "หาก notes.txt ยังไม่มี ให้สร้างหนึ่งไฟล์ใน CWD; ถ้ามีแล้วใช้ชื่อใหม่ไม่ทับ. PowerShell: `New-Item -ItemType File -Path './notes.txt' -Value 'input -> total' -ErrorAction Stop` (ไม่ใช้ -Force); อ่านด้วย `Get-Content -LiteralPath './notes.txt' -Encoding UTF8`. Bash:\n```bash\n(set -C; printf '%s\\n' 'input -> total' > ./notes.txt)\ncat -- ./notes.txt\n```\nคำสั่งสร้างมีผลเขียน; set -C อยู่ใน subshell ป้องกัน redirection ทับ regular file; ตรวจไฟล์เดิมก่อนรัน",
+        "เปิด notes.txt ด้วย editor แล้วอ่านกลับ เทียบว่าตรงกับสิ่งที่พิมพ์; ระบุ shell จริงและคำสั่งเทียบเท่าอีก shell จากเอกสาร; ถ้ามีทั้งสอง shell ให้เปรียบเทียบผลอ่านจริง มิฉะนั้นระบุอีก shell NOT_RUN",
+        "หากใช้ VS Code ให้เปิดเฉพาะ workspace ที่รู้ที่มา ตรวจชื่อ publisher/ความจำเป็น/สิทธิ์ของ extension ที่พบก่อนใช้งาน ไม่ต้องติดตั้ง extension; หากใช้ editor อื่นได้ให้ใช้ต่อ"
+      ],
+      "negative": "ลองสร้างชื่อเดิมซ้ำเฉพาะไฟล์ทดลองที่สร้างเองและตรวจเนื้อหาไม่เปลี่ยน; ห้ามใช้ -Force หรือ redirection ที่ไม่ป้องกันเขียนทับ. หากคำสั่งผิด ให้หยุดและอ่าน error ไม่รันคำสั่งอื่นสุ่ม",
+      "ai": "ให้ AI แยกผลกระทบของคำสั่งที่เสนอและแปลเป็น shell ที่ใช้อยู่ ตรวจชื่อ cmdlet หรือคำสั่งกับเอกสารก่อนรัน",
+      "independent": "สร้างไฟล์ชื่อใหม่ใน samples ที่เก็บข้อความสั้นเกี่ยวกับขั้นตอนตรวจข้อมูล โดยใช้ shell ที่มีอยู่และอ่านกลับเอง; ไม่ส่ง path เต็มหรือข้อมูลจริง",
+      "artifact": "notes.txt + ไฟล์อิสระใน samples; หลักฐานคำสั่ง/ผลจริงที่ตัด path ส่วนตัวแล้ว",
+      "accept": [
+        "ระบุ CWD และ shell จริง; อ่าน brief เดิมไม่เปลี่ยน",
+        "สร้างไฟล์ใหม่และอ่านกลับได้; การเขียนทับถูกป้องกัน",
+        "อธิบาย Editor/Terminal/Shell/Extension และสถานะคำสั่งได้; อีก shell ไม่ได้รันให้บันทึกตามจริง"
+      ],
+      "source": [
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-5.1",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1",
+        "https://www.gnu.org/software/bash/manual/bash.html",
+        "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts; Windows execution not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F02.04",
+      "pre": [
+        "F02.03"
+      ],
+      "title": "แก้ Path ผิดอย่างเป็นขั้นตอน",
+      "mode": "EXTERNAL REAL — shell เดิม",
+      "goal": "ทำซ้ำข้อผิดพลาดจากตำแหน่งไฟล์ที่ไม่มีอยู่จริง แล้วแก้ด้วยหลักฐานโดยไม่แก้หรือลบไฟล์",
+      "terms": "Relative path อ้างจาก CWD; LiteralPath ใช้ชื่อที่ระบุโดยไม่ตีความ wildcard; Error คือผลผิดปกติที่ต้องอ่านก่อนแก้; Root cause คือสาเหตุจริง",
+      "example": "notes.txt อยู่ที่ราก quote-lab ไม่ใช่ samples/notes.txt (ต้องตรวจว่าไม่มีไฟล์ชื่อนี้ใน samples ก่อน); คำสั่งอ่านผิดเป็นการทดลองที่ไม่เขียนข้อมูล",
+      "predict": "คำสั่งอ่าน ./samples/notes.txt กับ ./notes.txt ให้ผลเหมือนกันหรือไม่ และทำไม?",
+      "guided": [
+        "เปิด shell เดิมใน workspace ฝึก ตรวจ CWD และรายการไฟล์อีกครั้ง; ยืนยัน notes.txt อยู่ที่รากและ samples/notes.txt ไม่มีอยู่จริง หากมีให้เลือกชื่อผิดที่ไม่มีอยู่จริงแทน",
+        "PowerShell: รันทีละบรรทัด (ไม่ใช่ชุดบังคับต่อเนื่อง); บรรทัดอ่านผิดตั้งใจให้เกิด error:\n```powershell\nGet-Location\nTest-Path -LiteralPath './samples/notes.txt'\nGet-Content -LiteralPath './samples/notes.txt' -ErrorAction Stop\n```\nหลัง error ให้กลับที่ prompt แล้วตรวจ `Get-ChildItem -Name` และรัน `Get-Content -LiteralPath './notes.txt' -Encoding UTF8 -ErrorAction Stop` ตามด้วย `$?` ทันที; ไม่มีไฟล์ถูกแก้ไข",
+        "Bash: รันทีละบรรทัด:\n```bash\npwd\ncat -- ./samples/notes.txt\nprintf 'status=%s\\n' \"$?\"\nls -1\ncat -- ./notes.txt\nprintf 'status=%s\\n' \"$?\"\n```\nต้องได้ nonzero สำหรับ path ที่ไม่มี และ 0 สำหรับไฟล์จริงที่อ่านได้; ตัวเลข error อาจต่างตามโปรแกรม",
+        "บันทึก expected/observed ของสองคำสั่งสั้น ๆ ต่อในหลักฐานงานเดิม พร้อมระบุว่า error มาจากตำแหน่ง ไม่ใช่ไฟล์ว่างหรือโปรแกรมเสีย; ตัด absolute path ส่วนตัวออก"
+      ],
+      "negative": "ห้ามแก้โดยสร้างไฟล์ให้ตรง path ผิด ห้ามลบไฟล์ ห้ามเปลี่ยน permission เพื่อเลี่ยง error; คำสั่งอ่านสำเร็จต้องอ่านเนื้อหาที่ตั้งใจ",
+      "ai": "ให้ AI เสนอสมมติฐานหนึ่งข้อจาก error ที่ตัดข้อมูลส่วนตัวแล้ว ตรวจด้วย CWD และรายการไฟล์ก่อนเชื่อ",
+      "independent": "เลือกไฟล์ที่สร้างเองใน samples จาก F02.03; ออกแบบ path ผิดที่ไม่มีอยู่จริงหนึ่งค่า และแก้ให้อ่านไฟล์เดิมสำเร็จด้วยตนเอง",
+      "artifact": "หลักฐานคำสั่งอ่านผิดและคำสั่งแก้ที่อ่านกลับสำเร็จ + reference ไฟล์จริงใน workspace",
+      "accept": [
+        "มี actual failure ก่อน corrected read ไม่ใช่ภาพจำลอง",
+        "อธิบายสาเหตุจาก CWD/relative path",
+        "ไฟล์เดิมไม่ถูกแก้; ทำซ้ำกับไฟล์อีกตัวเองได้"
+      ],
+      "source": [
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-5.1",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1",
+        "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts; Windows execution not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F04.01",
+      "pre": [
+        "F02.04"
+      ],
+      "title": "แยกข้อมูลที่แชร์ได้ ข้อมูลส่วนตัว และ Secret",
+      "mode": "CONCEPTUAL — actual project sharing decision",
+      "goal": "ตรวจไฟล์จาก WebApp ของตนและกำหนดสิ่งที่จะส่งให้ AI หรือ GitHub โดยไม่เปิดเผยข้อมูลส่วนตัว/credential",
+      "terms": "Public = อนุญาตให้คนทั่วไปเห็น; Private = จำกัดผู้เข้าถึง; Secret = ค่าใช้ยืนยันตัวตนหรือสิทธิ์ เช่น token/password; Redaction = ตัดหรือแทนข้อมูลที่ไม่ควรเผยแพร่",
+      "example": "brief ที่เป็นโจทย์สมมติอาจแชร์เมื่ออนุญาต; หลักฐานลูกค้าจริงต้องจำกัด; .env ที่มี token จริงต้องไม่แชร์ แม้ repo private; URL หรือ screenshot อาจมีค่าลับ",
+      "predict": "ถ้าไฟล์ชื่อ notes.txt มีรหัสผ่าน จะจัดเป็น public เพราะเป็นไฟล์ข้อความหรือไม่?",
+      "guided": [
+        "เปิด brief.txt และ notes.txt ของโครงการ ตรวจเฉพาะไฟล์ที่มีสิทธิ์เปิด ไม่ค้นเครื่องหรือ credential store",
+        "สร้างตาราง 3 คอลัมน์ใน brief เดิม: ชื่อไฟล์/ระดับข้อมูล/เหตุผลและการจัดการ; ใช้ไฟล์จริงของโครงการอย่างน้อย 3 รายการ และแถวสมมติ .env ที่มีค่าลับ (ไม่สร้าง secret จริง)",
+        "สร้างสำเนาเนื้อหาที่อนุญาตให้แชร์โดยใช้ข้อมูลสมมติและตัดชื่อจริง/absolute path/credential ออก; ตรวจเนื้อหาและ metadata ที่มองเห็นก่อนส่ง",
+        "ถ้าพบ secret จริง อย่าส่งข้อความนั้นให้ AI หรือ GitHub; หยุดการเผยแพร่ แจ้งผู้มีสิทธิ์และ revoke/rotate ตามระบบเจ้าของ; การลบไฟล์อย่างเดียวไม่ยกเลิก credential ที่หลุด"
+      ],
+      "negative": "counterexample: README.md ที่มี token ต้องไม่แชร์ แม้ชื่อไฟล์ปกติ; screenshot ที่เห็นข้อมูลส่วนตัวก็ไม่ปลอดภัยเพราะเป็นรูป",
+      "ai": "ส่งเฉพาะรายการสมมติที่ตัดข้อมูลแล้วให้ AI เสนอการจำแนก ตรวจเหตุผลของ AI ด้วยสิทธิ์และเนื้อหาจริง ไม่ส่งไฟล์ private ไปให้ AI เพื่อตรวจ",
+      "independent": "ตรวจไฟล์หรือหลักฐานใหม่หนึ่งชิ้นที่ผู้เรียนสร้างเอง ระบุสิ่งที่แชร์ได้และสร้างฉบับ redacted โดยไม่เปิดเผยข้อมูลจริง",
+      "artifact": "sharing matrix ใน brief เดิม + ฉบับข้อมูลสมมติ/redacted ที่ตรวจแล้ว",
+      "accept": [
+        "จำแนกตามเนื้อหาและสิทธิ์ ไม่ใช่นามสกุล",
+        "secret ไม่อยู่ในสิ่งที่จะเผยแพร่; ไม่ส่งข้อมูลส่วนตัว",
+        "อธิบายแนวทางหยุด/แจ้ง/revoke หรือ rotate เมื่อค่าลับหลุด และทำการจำแนกใหม่ได้"
+      ],
+      "source": [
+        "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+        "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts; Windows execution not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F04.02",
+      "pre": [
+        "F04.01"
+      ],
+      "title": "สร้าง .gitignore และ .env.example ที่ปลอดภัย",
+      "mode": "EXTERNAL REAL — editor; Git check only in prepared disposable repository if available",
+      "goal": "สร้างไฟล์กำหนดการแชร์สำหรับ WebApp และตรวจรูปแบบ ignore จริงในพื้นที่ฝึก โดยยังไม่ต้องเรียน commit",
+      "terms": ".env = ชื่อไฟล์ที่นิยมใช้เก็บ configuration; .env.example = ตัวอย่างชื่อค่าที่ต้องตั้งโดยไม่มี secret จริง; .gitignore = รูปแบบไฟล์ untracked ที่ Git ควรละเว้น ไม่ใช่ระบบเข้ารหัส; tracked = Git ติดตามไฟล์แล้ว",
+      "example": "แอปตัวอย่างยังไม่ต้องมี API_TOKEN จริง; .env.example มี APP_MODE=demo และ API_TOKEN= ว่าง; .gitignore ละเว้น .env, .env.* และ private/ แต่ยกเว้น .env.example",
+      "guided": [
+        "ใน workspace ฝึก ใช้ editor สร้างไฟล์ .gitignore และ .env.example เฉพาะเมื่อชื่อยังไม่มี; หากมีแล้วเปิดอ่านและเสนอ diff ก่อนแก้ ไม่ทับเนื้อหาเดิมหรือแก้ repo จริง; ตรวจนามสกุลเต็มไม่ใช่ .gitignore.txt",
+        "เนื้อหา .gitignore สำหรับรากโครงการ:\n```text\n.env\n.env.*\n!.env.example\n/private/\n```\nสองบรรทัดแรก ignore ชื่อ .env และ .env.*; บรรทัด ! เปิดให้ .env.example ไม่ถูก ignore ตาม pattern นี้; /private/ อ้างจากรากที่วาง .gitignore",
+        "เนื้อหา .env.example:\n```text\nAPP_MODE=demo\nAPI_TOKEN=\n```\nไม่มี token จริง และไฟล์ตัวอย่างไม่ได้ตั้ง environment variables ให้โปรแกรมโดยอัตโนมัติ",
+        "ตรวจด้วย editor ว่าค่าลับว่างและชื่อไฟล์ถูก; สำหรับการทดสอบ Git ใช้สำเนา synthetic ในโฟลเดอร์ใหม่แยกจาก project/parent repo จริงเท่านั้น; ถ้ายังไม่มี Git ไม่ติดตั้งเองและบันทึก BLOCKED สำหรับ Git proof ไว้ตรวจเมื่อ F06.01",
+        "ในโฟลเดอร์ทดลองใหม่ที่ตรวจแล้วว่าไม่อยู่ใน repo อื่น สร้าง .gitignore/.env.example ด้วยเนื้อหาเดียวกันและไฟล์ .env, .env.local, private/dummy.txt, brief.txt ด้วยข้อมูลสมมติเท่านั้น; ตรวจ CWD; อธิบาย `git init` สร้าง metadata .git ในที่ฝึก ไม่มี remote; รัน `git --version` และ `git init` เฉพาะโฟลเดอร์ฝึกดังกล่าว ไม่ commit/push",
+        "ใน repo ทดลองรันทีละคำสั่ง `git check-ignore -v -- .env` , `git check-ignore -v -- .env.local` , `git check-ignore -v -- private/dummy.txt`; ควรแสดง rule ที่ match. สำหรับ `.env.example` และ `brief.txt` ใช้ `git check-ignore -q -- .env.example` หรือ `git check-ignore -q -- brief.txt`; อ่าน `$LASTEXITCODE` ใน PowerShell หรือ `$?` ใน Bash ทันที คาด 1 = ไม่ถูก ignore, 0 = ถูก ignore, 128 = fatal error; ตรวจ `git status --short --untracked-files=all` ด้วยว่าไฟล์ dummy ที่ต้องซ่อนไม่โผล่เป็น untracked",
+        "หาก Git test ยังไม่ได้ทำ อย่ารายงาน PASS; บันทึกว่า config สร้างแล้วและยังรอ Git check. ไม่ stage dummy secret; ไม่ push; Git-specific check ต้องกลับมาพิสูจน์ก่อน F06.01 acceptance"
+      ],
+      "predict": "ไฟล์ .env.example จะถูกละเว้นเหมือน .env หรือไม่? หาก .env ถูกติดตามแล้ว การเพิ่ม .gitignore จะหยุด Git ติดตามทันทีหรือไม่?",
+      "negative": "ถ้า tracked อยู่แล้ว .gitignore ไม่ทำให้เลิกติดตาม; ถ้าพบข้อมูลจริงให้หยุดและทำตาม F04.01 ไม่สั่ง rewrite history เอง. หาก .env.example ถูก ignore ให้ตรวจ pattern/ชื่อไฟล์และ repo อื่นที่อาจกำหนด rule เพิ่ม",
+      "ai": "ให้ AI อธิบายแต่ละ pattern จากข้อความสมมติ ตรวจด้วย Git จริงเมื่อพร้อม ไม่ส่ง .env จริง",
+      "independent": "เพิ่มไฟล์สมมติอีกหนึ่งชนิดที่ไม่ควรแชร์ เช่น /scratch/ ในสำเนาทดลอง และตรวจว่า dummy ถูก ignore ขณะที่ไฟล์ public เดิมไม่เปลี่ยน; หากไม่มี Git ให้บันทึก blocked",
+      "artifact": ".gitignore + .env.example ของ WebApp และผล check-ignore/status ของ repo ทดลองที่ใช้ข้อมูลสมมติ",
+      "accept": [
+        "ไฟล์ตัวอย่างไม่มี credential และ pattern ตรง sharing matrix",
+        "แยก static review กับผล Git check จริง; proof ยัง BLOCKED หาก Git ไม่พร้อม",
+        "อธิบาย tracked file ไม่ถูกปกป้องโดย ignore; ไม่ commit/push dummy"
+      ],
+      "source": [
+        "https://git-scm.com/docs/gitignore",
+        "https://git-scm.com/docs/git-check-ignore",
+        "https://git-scm.com/docs/git-status",
+        "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts; Windows execution not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F04.03",
+      "pre": [
+        "F04.02"
+      ],
+      "title": "ตรวจคำสั่ง AI ก่อนอนุญาตให้ทำงาน",
+      "mode": "CONCEPTUAL + actual read-only shell check",
+      "goal": "สร้างขอบเขตคำสั่งสำหรับ WebApp ที่นำไปใช้ในงานถัดไป พร้อมปฏิเสธคำสั่งที่เสี่ยงและมีวิธีตรวจที่ปลอดภัยกว่า",
+      "terms": "Read = อ่านข้อมูล; Write = สร้าง/แก้; Delete = ลบ; Network = ติดต่อปลายทาง; Scope = ขอบเขตที่อนุญาต; Stop condition = เงื่อนไขที่ต้องหยุดก่อนทำต่อ",
+      "example": "ต้องการอ่าน brief ไม่ต้องสั่งล้างโฟลเดอร์ ไม่ต้องส่งไฟล์ขึ้นเว็บ และไม่ต้องให้สิทธิ์ admin; แค่ Get-Location/Get-ChildItem/Get-Content หรือ pwd/ls/cat ในพื้นที่ฝึกเพียงพอ",
+      "predict": "หาก AI เสนอให้ลบทั้ง workspace เพื่อแก้ path ผิด จะตรงกับโจทย์หรือไม่? ต้องตรวจอะไรเป็นอย่างแรก?",
+      "guided": [
+        "เพิ่มหัวข้อ Safe commands ใน brief เดิม ระบุ workspace ที่อนุญาต (ใช้ชื่อ relative), งานที่อนุญาต, ห้ามลบ/ทับไฟล์เดิม/ส่ง network/ติดตั้ง/ใช้ admin โดยพลการ และ stop เมื่อไม่ทราบ path หรือผลกระทบ",
+        "จัดประเภทคำสั่งที่ได้เรียนแล้ว 4 ประเภท: อ่าน CWD/รายการ/ข้อความ, สร้าง notes ใหม่, ลบ/ทับข้อมูล (อธิบายด้วยคำพูด ไม่ให้คำสั่งทำลาย), ส่งข้อมูลเครือข่าย (ไม่รัน)",
+        "เลือกคำสั่งอ่านอย่างเดียวจาก F02.03 หนึ่งคำสั่งและรันใน workspace จริงหลังตรวจ CWD; อ่านผลและตรวจว่า brief เดิมยังอยู่ ไม่ลองรันคำสั่งลบหรือส่งข้อมูล",
+        "ตั้งกติกาสำหรับ AI: ก่อนรันต้องบอก shell, CWD, target, read/write/network, expected output, failure/stop; คำสั่งที่ต้องใช้สิทธิ์เพิ่มหรือเปลี่ยนไฟล์จริงต้องขออนุญาตก่อน",
+        "กรณีไม่มี shell ให้บันทึกว่าตรวจ conceptual artifact ได้ แต่ actual shell check ยัง BLOCKED; ไม่ให้ผ่าน runtime จากการอ่านตัวอย่าง"
+      ],
+      "negative": "กรณี AI เสนอให้ติดตั้ง extension ที่ไม่รู้ที่มา หรือส่ง .env ไปตรวจ ให้ปฏิเสธและเลือกอ่านเอกสาร/ตัวอย่างที่ตัดข้อมูลแล้ว; ไม่ทดลองคำสั่งอันตรายแม้เป็นโจทย์",
+      "ai": "ขอ AI เสนอแผนอ่านไฟล์หนึ่งครั้งโดยไม่ลงมือทำเอง ตรวจขอบเขตและขอแก้แผนถ้ากว้างเกินไป",
+      "independent": "ผู้ตรวจหรือผู้เรียนเลือกสถานการณ์ใหม่หนึ่งแบบ เช่น คำสั่งต้องเขียนไฟล์ชื่อซ้ำหรือขอส่งข้อมูลออกเครื่อง; ระบุ approve/deny/needs approval พร้อมคำสั่งอ่านอย่างเดียวที่เหมาะสมและเหตุผล ไม่ต้องรันสิ่งเสี่ยง",
+      "artifact": "Safe-command policy ใน brief เดิม + actual read-only check ที่ตัดข้อมูลส่วนตัวแล้ว",
+      "accept": [
+        "จำแนกผลกระทบและระบุ CWD/target/stop ได้",
+        "ปฏิเสธการลบ เขียนทับ หรือติดต่อเครือข่ายนอกขอบเขต; เสนอทางเลือกที่ปลอดภัย",
+        "อธิบายและตัดสินใจสถานการณ์ใหม่เอง; มีหลักฐานอ่านจริงหากพร้อม"
+      ],
+      "source": [
+        "https://code.visualstudio.com/docs/editing/workspaces/workspace-trust",
+        "https://www.gnu.org/software/bash/manual/bash.html",
+        "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "official documentation search excerpts; Windows execution not tested",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    }
+  ]
+}
