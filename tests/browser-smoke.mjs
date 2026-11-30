@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;
-  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js','/d007.html':'d007.html','/days/d007.js':'days/d007.js','/week01-uat.html':'week01-uat.html','/assets/week01-uat.js':'assets/week01-uat.js'})[path];
+  const file=({'/':'index.html','/index.html':'index.html','/roadmap.html':'roadmap.html','/d002.html':'d002.html','/assets/day.js':'assets/day.js','/assets/practice.js':'assets/practice.js','/assets/practice.css':'assets/practice.css','/assets/day.css':'assets/day.css','/days/d002.js':'days/d002.js','/d003.html':'d003.html','/days/d003.js':'days/d003.js','/d004.html':'d004.html','/days/d004.js':'days/d004.js','/d005.html':'d005.html','/days/d005.js':'days/d005.js','/d006.html':'d006.html','/days/d006.js':'days/d006.js','/d007.html':'d007.html','/days/d007.js':'days/d007.js','/week01-uat.html':'week01-uat.html','/assets/week01-uat.js':'assets/week01-uat.js'})[path];
   if(!file){res.writeHead(404);res.end();return;}
   try{const body=await readFile(resolve(file));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(body);}
   catch{res.writeHead(500);res.end();}
@@ -268,6 +268,22 @@ try{
     assert.equal(await page.evaluate(()=>localStorage.getItem('BTD-D002-Web-R1')),saved);
     assert.deepEqual(errors,[]);
     ok('Week1 UAT read-only collection, wrong-day rejection, consent and export '+viewport.width);
+    await page.goto(url+'index.html#D001.01');
+    assert.equal(await page.locator('#btd-practice').count(),1);
+    assert(await page.locator('#practice-check').isDisabled());
+    await page.locator('#btd-practice label').filter({hasText:'รายการผลค้นหา'}).click();
+    await page.locator('#practice-check').click();assert.match(await page.locator('#practice-result').textContent(),/ยังไม่ถูกครบ/);
+    await page.locator('#btd-practice label').filter({hasText:'เลขเอกสารที่พิมพ์'}).click();
+    await page.locator('#practice-check').click();assert.match(await page.locator('#practice-result').textContent(),/^ถูกต้อง/);
+    await page.reload();assert.match(await page.locator('#practice-result').textContent(),/^ถูกต้อง/);
+    await page.goto(url+'d002.html#D002.05');
+    await page.locator('#btd-practice label').filter({hasText:'CWD อยู่ใน sandbox'}).click();
+    await page.locator('#practice-check').click();assert.match(await page.locator('#practice-result').textContent(),/ยังไม่ถูกครบ/);
+    await page.locator('#btd-practice label').filter({hasText:'ไฟล์เป้าหมายยังไม่ชน'}).click();
+    await page.locator('#practice-check').click();assert.match(await page.locator('#practice-result').textContent(),/^ถูกต้อง/);
+    for(const id of ["D001.01","D001.02","D001.03","D001.04","D001.05","D001.06","D001.07","D001.08","D002.01","D002.02","D002.03","D002.04","D002.05","D002.06","D002.07","D003.01","D003.02","D003.03","D003.04","D003.05","D003.06","D003.07","D004.01","D004.02","D004.03","D004.04","D004.05","D004.06","D004.07","D004.08","D005.01","D005.02","D005.03","D005.04","D005.05","D005.06","D005.07","D005.08","D006.01","D006.02","D006.03","D006.04","D006.05","D006.06","D006.07","D007.01","D007.02","D007.03","D007.04","D007.05","D007.06","D007.07"]){await page.goto(url+(id.startsWith('D001')?'index.html':id.slice(0,4).toLowerCase()+'.html')+'#'+id);assert.equal(await page.locator('#btd-practice').count(),1);assert.match(await page.locator('#btd-practice').textContent(),/ไม่ใช่ข้อสอบ G01/);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));}
+    assert.deepEqual(errors,[]);
+    ok('Week1 52 formative choice questions, stable option persistence and multiple-choice exact set '+viewport.width);
     await context.close();
   }
   console.log('BROWSER_SMOKE_PASS='+checks+'; synthetic evidence only; local source, not deployed URL or learner assessment');

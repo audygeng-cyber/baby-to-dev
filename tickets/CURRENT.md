@@ -1,2 +1,2 @@
-# BTD-84-G01-013 — UAT evidence intake
-OPEN. Verify latest commit and CI/Pages; Evidence Desk is a collection tool only. Real user to complete D001–007, record physical UAT, send private evidence and separate artifacts, obtain reviewer decision on original G01 rubric and mandatory conditions. Independent assessment key review remains open. No G01 PASS or D008 before verified learner acceptance. No paid services or routine PDF.
+# BTD-V2-001 — integrated choice practice and shared assessment architecture
+OPEN. Verify current head, CI/Pages and 52 question coverage, correction, reload, mobile; practice NOT official exam. Next implement schema + local RLS tests (no production project or credentials yet), then same WebApp Auth/autosave/assigned reviewer/secure grading pilot. Preserve legacy data and original G01 mandatory. Owner-reported learning not independently verified; no learner pass or D008. See UNIFIED_LEARNING_V2.md.

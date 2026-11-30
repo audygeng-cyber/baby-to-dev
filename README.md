@@ -4,3 +4,5 @@ WebApp-first learning and real execution, Curriculum V1.2 R2. [Learn D001](https
 [Week 1 quality audit](curriculum/WEEK01_FINAL_QUALITY_AUDIT.md) · [D007 / G01](https://audygeng-cyber.github.io/baby-to-dev/d007.html). G01 learner acceptance remains NOT VERIFIED.
 
 [Week 1 UAT & G01 Evidence Desk](https://audygeng-cyber.github.io/baby-to-dev/week01-uat.html) — collect private learner evidence and real UAT observations; no certification.
+
+[V2.0 implementation contract](curriculum/UNIFIED_LEARNING_V2.md) — choice-first practice in all Week 1 lessons; shared accounts and assessment planned, not live.
