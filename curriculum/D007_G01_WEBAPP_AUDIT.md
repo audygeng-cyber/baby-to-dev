@@ -3,3 +3,6 @@ Canonical DAY-007 in Week01 source. 5 CORE, 2 LAB; all seven independent questio
 
 ## Iteration 011
 Baseline 46328534812: browser 26/26, Windows 2/2, HTTP 3/3, Git 3/3. Pages 46328534100 success. See WEEK01_FINAL_QUALITY_AUDIT.md for new corrections and open gates.
+
+## Correction verification
+Run 46329327170 success at d1f3777deaf2e6be4b83ed8bfb7e37ec28fa4b8b: 28 browser + 2 Windows + 3 HTTP + 3 Git + 2 live groups. 16 live files exact; Pages 46329326326 success. Initial handoff export fixed and tested. G01 learner NOT VERIFIED. See WEEK01_FINAL_QUALITY_AUDIT.md.
