@@ -1,0 +1,199 @@
+{
+  "schema": "BTD-A2-PILOT-1",
+  "status": "AUTHORED_DRAFT_NOT_RELEASED",
+  "revision": 1,
+  "baseline": "1e0cd41bd00b6a4a874cd4c525e3420447270c41",
+  "lessons": [
+    {
+      "id": "F03.01",
+      "pre": [
+        "F02.04"
+      ],
+      "title": "รู้จักเครื่องที่ใช้สร้าง WebApp",
+      "mode": "EXTERNAL REAL — settings/task manager หรือ shell ที่มีอยู่",
+      "goal": "สำรวจทรัพยากรเครื่องจริงและอธิบายหน้าที่ CPU, RAM, Storage, GPU, OS โดยเชื่อมกับ Quote Lab",
+      "terms": "CPU ประมวลผลคำสั่ง; RAM เก็บข้อมูลที่กำลังใช้งานชั่วคราว; Storage เก็บไฟล์ระยะยาว; GPU ประมวลผลงานกราฟิก/งานขนานที่รองรับ; OS จัดการทรัพยากรและให้โปรแกรมทำงาน; WSL ให้ใช้สภาพแวดล้อม Linux บน Windows ไม่ใช่สิ่งที่ต้องติดตั้งทุกเครื่อง",
+      "example": "จำนวนและราคาที่กรอกเป็น input; CPU และโปรแกรมประมวลผล; ยอดบนจอเป็น output; RAM ใช้ระหว่างทำงาน; brief.txt อยู่ใน storage; ยังไม่มีหลักฐานว่าแอปต้องใช้ GPU เฉพาะทาง",
+      "predict": "ถ้าปิดโปรแกรมโดยยังไม่ได้บันทึก กับปิดแล้วบันทึกไฟล์ไว้ จะต่างกันอย่างไร? การมี RAM มากขึ้นหมายถึงมีพื้นที่เก็บไฟล์มากขึ้นเสมอหรือไม่?",
+      "guided": [
+        "กลับไปเปิด brief.txt ของ Quote Lab เพิ่มหัวข้อ Environment และวาด input → processing → output เป็นข้อความหรือแผนภาพเล็ก ๆ ไม่สร้างรายงานซ้ำ",
+        "Windows: Settings > System > About ตรวจ OS/CPU/RAM; Task Manager > Performance ตรวจ CPU/Memory/Disk/GPU ที่มีแสดง; File Explorer > This PC ดูพื้นที่ว่างของไดรฟ์ที่เก็บ workspace. ถ้าเมนูต่างตามรุ่นให้ตรวจจากเครื่องจริง; ไม่เปิดเผยชื่อเครื่อง/serial/ชื่อผู้ใช้",
+        "Linux/Bash ที่มีอยู่: ตรวจด้วย uname -srm, lscpu, free -h, df -h . ทีละคำสั่ง (อ่านอย่างเดียว); ค่า GPU ให้ดูจากเครื่องมือที่มีอยู่จริง หรือ UNKNOWN. Container/WSL อาจเห็นทรัพยากร virtual หรือขอบเขตต่างจาก host; ระบุ environment ไม่อ้างว่าเป็นสเปกเครื่องจริงทั้งหมด",
+        "มือถือ: ใช้ Settings/About และ Storage ที่มี แยกสิ่งที่ตรวจไม่ได้เป็น UNKNOWN; ไม่ติดตั้ง app เพื่ออ่านฮาร์ดแวร์",
+        "เพิ่มตาราง OS/CPU/RAM/Storage/GPU, ค่าที่สังเกต, วิธีตรวจและข้อจำกัดใน brief. อธิบาย WSL จากเอกสาร ไม่ต้องเปิดใช้งานหรือติดตั้ง"
+      ],
+      "negative": "RAM utilization ไม่ใช่ disk usage; free storage ไม่ใช่ RAM. หาก AI สรุปค่า GPU หรือ RAM จากชื่อรุ่นโดยไม่มีหลักฐาน ให้แก้เป็น UNKNOWN",
+      "ai": "ให้ AI อธิบายทรัพยากรที่ตรวจได้ด้วยตัวเลขแบบตัดข้อมูลส่วนตัวแล้ว และระบุสิ่งที่ไม่ทราบ; ตรวจว่าคำอธิบายแยกหน่วยและ environment ถูกต้อง",
+      "independent": "เลือกอีกงานหนึ่งใน WebApp เช่น ค้นรายการสินค้า วาด input/process/output และระบุทรัพยากรที่เกี่ยวข้องโดยไม่เดาสเปก",
+      "artifact": "brief.txt หัวข้อ Environment + inventory จากเครื่องจริง + data flow ที่นำไปใช้ต่อ",
+      "accept": [
+        "มีค่าที่ตรวจจริงหรือ UNKNOWN สำหรับทุกหมวด OS/CPU/RAM/Storage/GPU",
+        "แยกหน้าที่ทรัพยากรและ WSL กับ host ได้",
+        "อธิบาย input→processing→output ของโจทย์ใหม่เองได้"
+      ],
+      "source": [
+        "https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-7.4",
+        "https://learn.microsoft.com/en-us/windows/wsl/about"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts; additional official reference links, exact platform/versions not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F03.02",
+      "pre": [
+        "F03.01"
+      ],
+      "title": "ไฟล์โปรแกรมกับ Process ต่างกันอย่างไร",
+      "mode": "EXTERNAL REAL — เปิด/ปิดแอปฝึกที่มีอยู่; ไม่ต้องมี Python ก่อนบท F03.03",
+      "goal": "สังเกตโปรแกรมที่เริ่มและจบการทำงานจริง โดยไม่ปิด process ของผู้อื่น",
+      "terms": "Program คือคำสั่งหรือโปรแกรมที่บันทึกไว้; Process คือ instance ที่กำลังทำงาน; PID เป็นตัวระบุ process ณ เวลานั้น อาจถูกนำกลับมาใช้; โปรแกรมหนึ่งอาจมีหลาย process",
+      "example": "เปิด editor เพื่ออ่านไฟล์ฝึก; ขณะทำงาน editor ใช้ process/RAM; ปิดหน้าต่างหลังบันทึกแล้วไฟล์ยังอยู่ แต่ process อาจคงอยู่ถ้ามี background service หรือหน้าต่างอื่น",
+      "predict": "ถ้าปิดหน้าต่าง โปรแกรมที่ติดตั้งและไฟล์ brief จะหายหรือไม่? ต้องสังเกตอะไรจึงบอกได้ว่า process จบจริง?",
+      "guided": [
+        "เลือกแอป local ที่รู้จักและไม่มีงานค้าง เช่น editor เปิดไฟล์สำเนาจาก samples; ห้ามทดลองกับโปรแกรมระบบหรือ session ทำงานจริง",
+        "เปิด Task Manager ใน Windows ดูรายการ Processes หรือ Details ของแอปที่เลือก ก่อนเปิดและหลังเปิด; ใน Linux ใช้ system monitor ที่มี หรือ ps -p PID -o pid=,comm= เมื่อทราบ PID ของ process ฝึกแล้ว; ไม่ต้องแสดงรายการ process ทั้งเครื่องให้ AI",
+        "บันทึกชื่อแอป สถานะก่อน/หลัง และ PID หากระบุได้ (ไม่ส่งชื่อเครื่อง/path ส่วนตัว). ถ้าแยก process ไม่ได้ให้ระบุ UNKNOWN ไม่เดา",
+        "ปิดเฉพาะหน้าต่างที่เปิดเองตามวิธีปกติ ไม่ใช้ End task/kill; ตรวจ process อีกครั้งและเปิดไฟล์ฝึกกลับด้วย editor",
+        "หาก process ยังอยู่ให้บันทึกตามจริงและอธิบายว่าการปิดหน้าต่างไม่รับประกัน process จบ. ถ้ายังพิสูจน์ไม่ได้ ให้รอกลับมาทดสอบ process_demo.py ในบท F03.04 เมื่อรู้ runtime แล้ว; ไม่ถือว่าได้หลักฐานจบ process ก่อนตรวจจริง"
+      ],
+      "negative": "การเห็นหน้าต่างปิดไม่ใช่หลักฐานว่า process หาย; ห้าม kill process ไม่ทราบที่มาเพื่อให้ผลตรง expected",
+      "ai": "ให้ AI อธิบายผลก่อน/หลังจากข้อมูลที่ตัดแล้ว และชี้ว่าสิ่งใดเป็นสมมติฐาน ไม่ให้ AI สั่งปิด process",
+      "independent": "เปิดไฟล์สำเนาอีกไฟล์ด้วยแอปฝึก สังเกต instance/process ตามจริงและปิดอย่างปกติ; เปรียบเทียบไฟล์ก่อนและหลัง",
+      "artifact": "brief.txt หัวข้อ Process trace พร้อม actual before/after และไฟล์ที่ยังอ่านกลับได้",
+      "accept": [
+        "แยกไฟล์โปรแกรมกับ process ได้",
+        "มีหลักฐานสังเกตจริงก่อน/หลัง ไม่อ้างว่าจบหากยังอยู่",
+        "ปิดเฉพาะแอปตนเองและรักษาไฟล์เดิม"
+      ],
+      "source": [
+        "https://learn.microsoft.com/en-us/powershell/scripting/samples/getting-wmi-objects--get-ciminstance-",
+        "https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers?view=powershell-7.4"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts; additional official reference links, exact platform/versions not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F03.03",
+      "pre": [
+        "F03.02"
+      ],
+      "title": "ตรวจ Runtime, Version และ PATH ก่อนรันโปรแกรม",
+      "mode": "EXTERNAL REAL — shell ที่มีอยู่; ไม่แก้ PATH/ติดตั้ง",
+      "goal": "ตรวจว่า Python/Node.js ที่จะใช้จริงอยู่ที่ไหนและเป็นรุ่นใด พร้อมแยก command not found จากข้อสรุปว่าไม่ได้ติดตั้ง",
+      "terms": "Runtime คือสภาพแวดล้อมที่รันคำสั่งภาษา; executable คือไฟล์/คำสั่งที่เริ่มโปรแกรม; PATH คือรายการตำแหน่งที่ shell/OS ใช้ค้น executable ตามกติกาของมัน; version คือรุ่นของเครื่องมือ",
+      "example": "hello.py ต้องใช้ Python; hello.js ต้องใช้ JavaScript runtime เช่น Node.js; การเปิดไฟล์ใน editor อย่างเดียวไม่ใช่การรัน",
+      "predict": "ถ้า shell หา python ไม่พบ แปลว่าเครื่องไม่เคยติดตั้ง Python แน่นอนหรือไม่?",
+      "guided": [
+        "เปิด shell เดิม ตรวจ CWD และความปลอดภัย F04.03; ห้ามรันคำสั่งจาก path ที่ไม่รู้ที่มา",
+        "PowerShell: รัน Get-Command python,py,node -CommandType Application -ErrorAction SilentlyContinue | Select-Object Name,Source; ตรวจ Source ในเครื่องเท่านั้น. ถ้าเจอ WindowsApps/app execution alias ที่อาจเปิด Store หรือไม่แน่ใจว่าเป็น runtime ที่ได้รับอนุญาต ให้หยุด ไม่เรียก launcher ที่ไม่รู้ที่มา",
+        "Bash: รัน command -v python3 และ command -v node แยกทีละคำสั่ง; ดูผลและ exit status. หาก shell แสดง alias/function ให้ตรวจ executable ที่ไว้ใจได้ก่อนรัน ไม่แก้ PATH",
+        "เมื่อยืนยัน executable แล้ว รัน python --version หรือ py -3 --version (เฉพาะ launcher ที่ตรวจแล้วว่ามี Python 3 อยู่จริง); Bash ใช้ python3 --version; Node ใช้ node --version. ใช้ชื่อที่ตรวจได้เท่านั้น ไม่รันทั้งหมดโดยอัตโนมัติ",
+        "เพิ่มตาราง runtime / resolution / version / status ใน brief เดิม; ตัด path ส่วนตัวและชื่อผู้ใช้ก่อนส่ง. ถ้าคำสั่งไม่พบ ให้ระบุ NOT_RESOLVED ไม่สรุปว่าไม่มีการติดตั้ง; ตรวจ app list/ตำแหน่งที่เจ้าของอนุญาต หรือ BLOCKED",
+        "ทดลองค้นชื่อสมมติ btd_nonexistent_runtime_003 ด้วย Get-Command หรือ command -v เท่านั้นหลังตรวจว่าไม่ใช่ชื่อเครื่องมือจริง; ไม่พยายามรัน executable สมมติ"
+      ],
+      "negative": "อย่าติดตั้ง Python/Node หรือแก้ PATH ด้วยคำสั่ง AI เพียงเพราะ command not found. แยก not resolved / exists but launch failed / version observed",
+      "ai": "ให้ AI วิเคราะห์ผลแบบตัด path ส่วนตัว แล้วตรวจข้อสรุป 'not installed' กับหลักฐานจริง",
+      "independent": "ตรวจ runtime อีกชนิดที่มีหรือค้นชื่อสมมติใหม่ด้วยวิธีอ่านอย่างเดียว อธิบายสถานะจากผลจริง",
+      "artifact": "brief.txt หัวข้อ Runtime inventory ระบุ executable ที่ตรวจแล้ว (redacted) และ version/สถานะ",
+      "accept": [
+        "ตรวจ resolution และ version จริงสำหรับ runtime ที่มี",
+        "แยก command not found จากข้อสรุปติดตั้งไม่ได้",
+        "เลือก runtime ที่อนุญาตสำหรับบทถัดไปหรือ BLOCKED ไม่ติดตั้งเอง"
+      ],
+      "source": [
+        "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+        "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command",
+        "https://www.gnu.org/software/bash/manual/bash.html"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts; additional official reference links, exact platform/versions not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F03.04",
+      "pre": [
+        "F03.03"
+      ],
+      "title": "เขียนและรันโปรแกรมแรกของ Quote Lab",
+      "mode": "EXTERNAL REAL — Python หรือ Node.js ที่ตรวจแล้ว",
+      "goal": "สร้างโปรแกรมสั้นใน workspace และแก้ข้อความเพื่อพิสูจน์ว่าไฟล์ที่แก้คือไฟล์ที่รันจริง",
+      "terms": "Source code คือคำสั่งที่เราเขียน; print/console.log แสดง output; string คือข้อความ; syntax คือรูปแบบที่ภาษายอมรับ; exit status บอกสถานะการจบโปรแกรม",
+      "example": "ข้อความ Quote Lab ready เป็นผลจากโปรแกรมจริง ไม่ใช่ผลคำนวณราคาและยังไม่ใช่ HTTP server",
+      "predict": "ถ้าข้อความใน source เปลี่ยน แต่ไม่บันทึกก่อนรัน ผลจะเปลี่ยนหรือไม่?",
+      "guided": [
+        "เลือกเพียง runtime ที่ตรวจผ่าน F03.03; ตรวจ CWD และไม่มีชื่อไฟล์ซ้ำใน workspace. ถ้าไม่มี Python หรือ Node ที่อนุญาตให้ระบุ BLOCKED; ไม่ใช้ simulated terminal",
+        "Python: สร้าง hello.py ด้วย editor บันทึก UTF-8 และพิมพ์เอง `print(\"Quote Lab ready\")`; รัน `python ./hello.py` หรือ `python3 ./hello.py` ตามชื่อที่ตรวจจริง (Windows launcher ที่ยืนยันแล้วใช้ `py -3 ./hello.py`)",
+        "Node.js: สร้าง hello.js ใน workspace ฝึกและพิมพ์ `console.log(\"Quote Lab ready\");`; รัน `node ./hello.js`. ไม่ต้องใช้ npm/install. หากเลือก Python ไม่บังคับ Node และกลับกัน",
+        "อ่าน output และ exit status ทันที; คาด Quote Lab ready. เปลี่ยนข้อความเป็น Quote Lab version 2 บันทึกไฟล์ แล้วรันคำสั่งเดิม; ตรวจ output ที่เปลี่ยนจริง",
+        "ทดสอบ missing file ด้วยชื่อที่ยืนยันว่าไม่มีอยู่ เช่น missing-hello.py หรือ missing-hello.js; รัน runtime เดิมกับไฟล์ที่ไม่มีและบันทึก error/สถานะก่อนกลับมารันไฟล์ถูกต้อง; ไม่ลบไฟล์เดิมเพื่อทำให้เกิด error",
+        "ถ้ามี Python และยังขาดหลักฐาน process ของ F03.02: ตรวจ fixture process_demo.py จากโฟลเดอร์ fixtures ก่อนคัดลอกชื่อใหม่เข้า workspace; รัน python -u ./process_demo.py (หรือ executable ที่ตรวจแล้ว), สังเกต process ใน Task Manager/monitor, กด Enter ที่ terminal เดิมเพื่อจบตามปกติ และตรวจว่า process ที่ระบุจบแล้ว. ห้ามปิด process อื่น; หาก Python ไม่มีให้บันทึก NOT_RUN สำหรับ fixture นี้"
+      ],
+      "negative": "ถ้า output ยังเป็นข้อความเดิม ให้ตรวจบันทึกไฟล์, CWD และชื่อไฟล์; ถ้าเกิด error ให้เก็บผลจริงและแก้จุดเดียว ไม่ติดตั้งหรือรีเซ็ตเครื่อง",
+      "ai": "ให้ AI อธิบายความต่าง source/runtime/output หลังผู้เรียนทำนายเอง; ไม่ให้ AI สร้างไฟล์แทนทั้งหมด",
+      "independent": "แก้ข้อความเป็นชื่อฟีเจอร์ใหม่ของ Quote Lab ที่ผู้เรียนตั้งเอง รัน และอธิบายว่าบรรทัดใดทำให้ output เปลี่ยน",
+      "artifact": "hello.py หรือ hello.js + actual run trace ก่อน/หลัง/error และคำอธิบายสั้นใน brief; process_demo.py เฉพาะที่ใช้จริง",
+      "accept": [
+        "ไฟล์ที่ผู้เรียนสร้างรันจริงและ output เปลี่ยนตามข้อความ",
+        "มี failure/readback จริงจากชื่อผิด ไม่แต่ง log",
+        "ผู้เรียนเปลี่ยนข้อความเองและอธิบาย source→runtime→output"
+      ],
+      "source": [
+        "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+        "https://docs.python.org/3/tutorial/interpreter.html"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts; additional official reference links, exact platform/versions not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    },
+    {
+      "id": "F03.05",
+      "pre": [
+        "F03.04"
+      ],
+      "title": "เข้าใจ Dependencies, npm, pip และ venv โดยยังไม่ติดตั้ง",
+      "mode": "EXTERNAL REAL — editor + runtime ที่ตรวจแล้ว; package manager optional",
+      "goal": "อ่าน manifest และจัดทำบัญชีเครื่องมือ/Library ที่ Quote Lab ต้องใช้จริง โดยแยกสิ่งที่ประกาศจากสิ่งที่ติดตั้งแล้ว",
+      "terms": "Dependency คือส่วนประกอบที่โปรแกรมต้องพึ่งพา; manifest คือไฟล์ประกาศข้อมูล/ข้อกำหนดของโครงการ; npm จัดการ package ใน Node.js ecosystem; pip จัดการ Python packages; venv สร้าง Python virtual environment แยกจาก environment อื่น; version range ไม่เท่ากับ version ที่ติดตั้งจริง",
+      "example": "hello.py ใช้ print ในภาษา ไม่ต้องมี third-party package; hello.js ใช้ console.log โดยตรง ไม่ต้องลง npm dependency. fixtures/package.json ประกาศ dependencies/devDependencies ว่างและ script hello; requirements.txt มี comment เท่านั้น",
+      "predict": "ถ้า dependencies ใน package.json ว่าง โปรแกรมต้องมี Node.js หรือไม่? การเห็น requirements.txt หมายความว่า package ทุกตัวติดตั้งแล้วหรือยัง?",
+      "guided": [
+        "เปิดไฟล์ hello ที่ผู้เรียนสร้างและ fixture package.json/requirements.txt ด้วย editor เท่านั้น; อ่านก่อน copy; ห้ามเปิดไฟล์จากแหล่งไม่ทราบที่มา. เลือก manifest ตาม runtime ที่ใช้จริง และอ่านอีกแบบเพื่อเปรียบเทียบ",
+        "Node: ถ้า hello.js และ Node มีจริง ให้สร้าง package.json ใหม่เฉพาะเมื่อยังไม่มีใน workspace โดยใช้ fixture ที่ตรวจแล้ว; private:true กัน npm publish โดยไม่ตั้งใจ ไม่ใช่ความเป็นส่วนตัวของไฟล์. scripts.hello เรียก node hello.js; dependencies/devDependencies ว่าง; ถ้ามี package.json อยู่แล้วให้ไม่ทับและทำสำเนาฝึก",
+        "Python: สร้าง requirements.txt ใหม่เมื่อยังไม่มี ใช้ comment ว่า Hello ไม่ต้อง third-party package; pip และ venv เป็นเครื่องมือจัดการ environment ไม่ใช่ dependency ที่ Hello ต้อง import; ไม่สร้าง venv และไม่ลง package ในบทนี้",
+        "ตรวจ version แบบอ่านอย่างเดียว: Node ใช้ node --version; ถ้ามี npm ที่ตรวจ executable แล้ว ใช้ npm --version; PowerShell อาจมี execution policy/alias ให้หยุดหากไม่อนุญาต ไม่แก้ policy. Python ใช้ python -m pip --version หรือ python3 -m pip --version ตาม interpreter ที่ตรวจจริง; หาก pip ไม่มี ให้บันทึก UNKNOWN/BLOCKED สำหรับ pip ไม่ลงเพิ่ม",
+        "ถ้าจะทดลอง npm run hello ให้ตรวจ package.json ทุก script รวม prehello/posthello และยืนยันเป็น fixture ที่มีเพียง script hello ไม่มี lifecycle อื่น ไม่ใช้ manifest ของ repo จริงหรือ package ไม่รู้ที่มา; หาก npm ไม่พร้อมให้รัน node ./hello.js โดยตรงและบันทึก npm NOT_RUN. ไม่มีคำสั่ง install, network หรือ publish ในบทนี้",
+        "เพิ่ม Dependency inventory ใน brief: runtime/version ที่เห็น, package manager/version หรือ NOT_RESOLVED, manifest ที่ใช้, declared dependencies, actual installed state (unknown หากไม่ได้ตรวจ), เหตุผลที่ยังไม่ต้องเพิ่ม library"
+      ],
+      "negative": "ถ้า AI แนะนำ npm install หรือ pip install ทั้งที่ Hello ทำงานได้แล้ว ให้ถามว่าขาดความสามารถใดและตรวจ manifest/สิทธิ์ก่อน; package.json มี dependency range ไม่พิสูจน์ installed version",
+      "ai": "ให้ AI อ่าน manifest ที่เป็นข้อมูลสมมติแล้วจำแนก runtime/library/package manager; ตรวจคำตอบกับไฟล์และผลรันจริง",
+      "independent": "เปรียบเทียบ manifest ตัวอย่างทั้งสองแล้วอธิบายว่า Hello ของตนใช้สิ่งใดจริงและสิ่งใดยังไม่จำเป็น; ถ้ามี runtime ที่สอง ให้ตรวจ version โดยไม่ติดตั้ง",
+      "artifact": "package.json หรือ requirements.txt ตาม runtime + Dependency inventory ใน brief เดิม + ผลอ่าน/รันจริงที่มี",
+      "accept": [
+        "แยก runtime/npm/pip/venv/library ได้",
+        "ระบุ declared dependency กับ observed version/unknown ไม่ปะปน",
+        "ไม่มีการติดตั้งหรือรัน script ที่ไม่รู้ที่มา; อธิบายเหตุผลการไม่เพิ่ม dependency"
+      ],
+      "source": [
+        "https://docs.npmjs.com/cli/configuring-npm/package-json/",
+        "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/",
+        "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/"
+      ],
+      "source_checked_date": "2026-11-30",
+      "source_scope": "selected official search excerpts; additional official reference links, exact platform/versions not verified",
+      "submission_required": true,
+      "learner_mastery": "NOT_ASSESSED",
+      "formal_exam": false
+    }
+  ]
+}

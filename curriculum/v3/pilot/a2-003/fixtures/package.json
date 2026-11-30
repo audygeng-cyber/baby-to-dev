@@ -1,0 +1,8 @@
+{
+  "name": "quote-lab-practice",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {"hello": "node hello.js"},
+  "dependencies": {},
+  "devDependencies": {}
+}
