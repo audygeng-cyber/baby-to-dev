@@ -1,3 +1,8 @@
+# Active handoff — R4-03C music revision (2026-11-30)
+
+Previous dual-format silent video source 85239e2 verified by actual local/live CI 46460827611 and Pages 46460825600. Original quiet instrumental music now muxed into separate WebM/MP4 and referenced by current R4; exact local binary hashes verified against Git blobs, local full decode verified, new CI pending. See tickets/CURRENT.md. Next verify new commit browser/live jobs, exact video hashes and actual playback/pause. Subjective sound/device review and real learner evidence pending. No expansion or G01 pass. Free Tier.
+
+## Prior handoff
 # Active handoff — R4-03C dual-format video fix (2026-11-30)
 
 Current authority tickets/CURRENT.md. Source d6fd8d2 failed actual video playback in both browser jobs despite Pages and live byte checks passing. Added WebM VP9 with original MP4 retained; isolated local playback passed, new source CI pending. Verify actual new push and deployment jobs/logs, do not rerun older passed checks unless relevant to regression. Owner/learner acceptance, actual external tasks and IP01 still pending. No expansion or G01 pass. Free Tier; no Thai Legal changes.
