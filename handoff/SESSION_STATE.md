@@ -1,3 +1,8 @@
+# Active handoff — BTD-R4-03C (2026-11-30)
+
+Use tickets/CURRENT.md as current work authority; earlier V2/V3 entries below are retained history, not the next task. Current tested source 87882635bd11bd4528eb1f00412b1f0841832d71. R4 integrated media technical verification complete: push browser/live run 46456995856 and Pages deployment 46456994314 SUCCESS, actual logs include R4_LIVE_BYTES_MATCH=1 and R4_MEDIA_INTEGRATION_PASS / R4_LEARNER_FLOW_PASS at 390/1280. Seven lessons, five images (two explicitly simulated, three actual R4 browser captures). No further identical technical retesting on unchanged source. Owner/learner acceptance pending, Thai videos unreviewed, external AI/PC evidence and IP01 not submitted; no R4-04, expansion or G01 pass. Continue according to current ticket. Free Tier; no Thai Legal changes.
+
+## Earlier session history
 # Session state — BTD-V2-004
 Baseline 3158a2d6269b0bb116a8072b2bbec5b34ddcc874 Auth real local 19/19, browser/lab/live 46, 24 live files exact, Pages success; DB fixture 38 previous. Added account-scoped formative answers/note, debounced save/readback/revision conflict, consent-only import blank local practice answers, immutable submission through RPC. Legacy keys unchanged; no official grading or real user migration; config disabled. New Auth/API 28 designed cases and browser/live tests pending. Next inspect actual CI logs/fix issues, then V2-005 private formal marking and V2-006 reviewer UI. Real hosted project/physical devices/1000 load/G01 not verified; no D008, no Thai Legal, no paid service.
 
