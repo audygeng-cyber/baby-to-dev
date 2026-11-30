@@ -20,3 +20,6 @@ Commit 557f462348a87e986884612806cd87cd7178030c: run 46362783567 job 14166149309
 
 ## CURRENT PHASE — Knowledge Collection & Deep Analysis
 Owner requests source collection/analysis before system-wide redesign; explicitly requested GitHub backup. Frozen V2.2 baseline 557f462348a87e986884612806cd87cd7178030c; see handoff/V2_2_BASELINE_20261130.md and curriculum/KNOWLEDGE_COLLECTION_V3_PROTOCOL.md. No V3.0 approved, no source code changes, no new implementation until approval. V2-006 paused. Next incoming sources: verify, analyze and classify only; later synthesize and propose master plan. Preserve prior sources and constraints.
+
+## Current owner decision: V3 single learning route
+See v3-preview/RELEASE_SCOPE.md; canonical root V3, 30 authored lessons. Legacy source pinned 8033f825b988c0c62a453ce9c3ff66411cb2110c; no automatic G01 pass or deletion of learner storage. Verify Pages and active V3 local/live CI for this change before claim. Continue design branch A2-007 after feedback.

@@ -1,2 +1,5 @@
 # BTD-KC-001 — Knowledge Collection & Deep Analysis (ACTIVE)
 V2.2 implementation frozen at 557f462348a87e986884612806cd87cd7178030c; 52 WebApp groups, 38 PostgreSQL fixture tests, 42 real local Supabase Auth/API tests, 26 exact live files, Pages SUCCESS. Details in handoff/V2_2_BASELINE_20261130.md. V2-006 reviewer dashboard paused, not started. Owner direction: collect and analyze GitHub/other knowledge before consolidated V3.0 redesign, propose plan, wait for approval before implementation. Read curriculum/KNOWLEDGE_COLLECTION_V3_PROTOCOL.md. Preserve original 84/571, prior sources, data, Free Tier. Cloud disabled; official assessment bank, real G01, capacity and production not verified. No D008, installations, paid services or Thai Legal edits.
+
+## Current publication workset: V3 single learning route
+Owner requested removal of dual-version learner display. See v3-preview/RELEASE_SCOPE.md; verify active V3 Pages/local/live tests; preserve archive and G01 obligations. Then resume A2-007 on design branch.
