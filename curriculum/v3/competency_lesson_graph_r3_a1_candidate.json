@@ -1,0 +1,5527 @@
+{
+  "schema": "BTD-V3-DRAFT-3-A1",
+  "status": "design_candidate_internal_validation_only",
+  "baseline": "8033f825b988c0c62a453ce9c3ff66411cb2110c",
+  "levels": [
+    {
+      "id": 1,
+      "title": "Digital foundations"
+    },
+    {
+      "id": 2,
+      "title": "First WebApp"
+    },
+    {
+      "id": 3,
+      "title": "Programming comprehension"
+    },
+    {
+      "id": 4,
+      "title": "Frontend engineering"
+    },
+    {
+      "id": 5,
+      "title": "Backend and database"
+    },
+    {
+      "id": 6,
+      "title": "Business application"
+    },
+    {
+      "id": 7,
+      "title": "Data engineering"
+    },
+    {
+      "id": 8,
+      "title": "AI application"
+    },
+    {
+      "id": 9,
+      "title": "Large-system reliability"
+    },
+    {
+      "id": 10,
+      "title": "Independent engineering"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "F01",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [],
+      "skill": "อธิบายปัญหาและผู้ใช้",
+      "artifact": "สร้าง product brief ใน README แบบสั้น",
+      "check": "ระบุผู้ใช้ ปัญหา ผลลัพธ์ และสิ่งที่ยังไม่รู้ โดยไม่แต่งข้อมูล",
+      "track": "WEB"
+    },
+    {
+      "id": "F02",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F01"
+      ],
+      "skill": "ใช้ไฟล์และโฟลเดอร์",
+      "artifact": "สร้าง workspace แยกและไฟล์จริงบนอุปกรณ์",
+      "check": "เปิด อ่าน เปลี่ยนชื่อสำเนา ระบุ path และกู้ไฟล์ทดลองได้",
+      "track": "WEB"
+    },
+    {
+      "id": "F03",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F02",
+        "F04"
+      ],
+      "skill": "เข้าใจเครื่องและ runtime",
+      "artifact": "ตรวจ OS, CPU, RAM, storage, process และ runtime ที่มี",
+      "check": "แยกไฟล์โปรแกรมกับ process; แสดงผลตรวจจริง ไม่สมมติ version",
+      "track": "WEB"
+    },
+    {
+      "id": "F04",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F02"
+      ],
+      "skill": "จัดการความปลอดภัยขั้นต้น",
+      "artifact": "สร้าง .gitignore และข้อมูลทดลองที่ไม่มี secret",
+      "check": "ตรวจรายการไฟล์ก่อนแชร์; แยก public/private และสิทธิ์คำสั่ง",
+      "track": "WEB"
+    },
+    {
+      "id": "F05",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F01",
+        "F02",
+        "F04"
+      ],
+      "skill": "สื่อสารกับ AI แบบมีขอบเขต",
+      "artifact": "สร้าง task brief พร้อมสิ่งที่ไม่ให้แก้และเกณฑ์รับงาน",
+      "check": "ให้ AI เสนอแผนก่อน build; ผู้เรียนปฏิเสธคำสั่งเสี่ยงพร้อมเหตุผล",
+      "track": "WEB"
+    },
+    {
+      "id": "F06",
+      "level": 1,
+      "kind": "CORE",
+      "pre": [
+        "F02",
+        "F04"
+      ],
+      "skill": "ใช้งาน Git ขั้นแรก",
+      "artifact": "สร้าง repo เรียนรู้และ commit README/ไฟล์ทดลอง",
+      "check": "อ่าน status/diff/SHA; กู้ไฟล์ทดลองจาก revision; ไม่แตะ production",
+      "track": "WEB"
+    },
+    {
+      "id": "P01",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "F01",
+        "F02",
+        "F05",
+        "P06"
+      ],
+      "skill": "เปิดหน้าเว็บแรก",
+      "artifact": "สร้าง HTML ที่แสดงโจทย์ของตน",
+      "check": "เปิด browser จริง แก้ข้อความแล้วเห็นผล; ระบุไฟล์ที่เปลี่ยน",
+      "track": "WEB"
+    },
+    {
+      "id": "P02",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P01"
+      ],
+      "skill": "จัดหน้าจอและอ่านโครงสร้าง",
+      "artifact": "แก้ CSS และ HTML semantic",
+      "check": "ตรวจบนมือถือและ keyboard; แยก style จากเนื้อหา",
+      "track": "WEB"
+    },
+    {
+      "id": "P03",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P01"
+      ],
+      "skill": "เข้าใจ input/output",
+      "artifact": "สร้างฟอร์มและปุ่ม JS เบื้องต้น",
+      "check": "ทำนายค่าและทดลองแก้ข้อความ/ตัวเลข; อธิบาย event",
+      "track": "WEB"
+    },
+    {
+      "id": "P04",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P02",
+        "P03"
+      ],
+      "skill": "สร้าง interactive utility",
+      "artifact": "เครื่องคำนวณหรือรายการค้นหาขนาดเล็ก",
+      "check": "ทดสอบ normal/empty/invalid; ระบุจุดที่ยังไม่มี validation",
+      "track": "WEB"
+    },
+    {
+      "id": "P05",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "F06",
+        "P04"
+      ],
+      "skill": "ส่งมอบเว็บรุ่นแรก",
+      "artifact": "commit และเปิด local preview หรือ static URL ที่ได้รับอนุญาต",
+      "check": "readback SHA และผลบนอุปกรณ์; ไม่อ้าง deploy หากยังไม่ทำ",
+      "track": "WEB"
+    },
+    {
+      "id": "P06",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "F01",
+        "F05",
+        "F03"
+      ],
+      "skill": "กำหนด requirement และ MVP",
+      "artifact": "แก้ README ด้วย user story และ acceptance ตัวอย่าง",
+      "check": "เลือกฟีเจอร์เดียวและ non-goals; ผู้ใช้ทดลองตามเกณฑ์ได้",
+      "track": "WEB"
+    },
+    {
+      "id": "P07",
+      "level": 2,
+      "kind": "CORE",
+      "pre": [
+        "P05",
+        "P06"
+      ],
+      "skill": "บันทึก state และส่งต่องาน",
+      "artifact": "CONTEXT/AGENTS/SESSION_STATE เท่าที่จำเป็นใน repo เดิม",
+      "check": "AI ต่างตัวรับโจทย์จาก commit จริง; ระบุ unknown และไม่เริ่มใหม่",
+      "track": "WEB"
+    },
+    {
+      "id": "C01",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "P03",
+        "P07"
+      ],
+      "skill": "เข้าใจค่าข้อมูลและนิพจน์",
+      "artifact": "แก้สูตร ตัวแปร ชนิดข้อมูล ใน utility เดิม",
+      "check": "ทำนาย 3 input รวม edge case แล้วเทียบผลจริง",
+      "track": "WEB"
+    },
+    {
+      "id": "C02",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C01"
+      ],
+      "skill": "เงื่อนไขและ validation",
+      "artifact": "ตัวตรวจข้อมูลที่ผิดรูปแบบ",
+      "check": "เคสถูก/ผิด/ว่าง; บอกเหตุผลแต่ละ branch",
+      "track": "WEB"
+    },
+    {
+      "id": "C03",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C02"
+      ],
+      "skill": "arrays objects loops",
+      "artifact": "รายการสินค้า/เอกสารที่กรองได้",
+      "check": "trace ลูปและจำนวนผล; empty/multiple match",
+      "track": "WEB"
+    },
+    {
+      "id": "C04",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C03"
+      ],
+      "skill": "functions modules",
+      "artifact": "แยก logic ออกจาก UI และเรียกซ้ำ",
+      "check": "เปลี่ยนฟังก์ชันเดียวโดยผลที่ไม่เกี่ยวข้องไม่เปลี่ยน",
+      "track": "WEB"
+    },
+    {
+      "id": "C05",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C04",
+        "F06"
+      ],
+      "skill": "debugging และ unit test",
+      "artifact": "bug fix พร้อม failing test ก่อนและ pass หลัง",
+      "check": "อ่าน stack/console, ทำซ้ำ bug ใหม่และทดสอบ regression",
+      "track": "WEB"
+    },
+    {
+      "id": "C06",
+      "level": 3,
+      "kind": "CORE",
+      "pre": [
+        "C03",
+        "F03"
+      ],
+      "skill": "Python และ JSON/file IO",
+      "artifact": "script อ่าน JSON ไทยและสร้างผลลัพธ์แยก",
+      "check": "จัดการไฟล์หาย/JSON ผิด; ต้นฉบับไม่ถูกเขียนทับ",
+      "track": "WEB"
+    },
+    {
+      "id": "W01",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "P02",
+        "C02"
+      ],
+      "skill": "DOM และ event/form",
+      "artifact": "ฟอร์มค้นหาและแสดงผลแบบ dynamic",
+      "check": "trace input→event→DOM; ไม่ submit ซ้ำ",
+      "track": "WEB"
+    },
+    {
+      "id": "W02",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "P01",
+        "F03"
+      ],
+      "skill": "HTTP URL status JSON",
+      "artifact": "local HTTP lab และอ่าน Network จริง",
+      "check": "แยก 200/404/500/connection failure; trace request/response",
+      "track": "WEB"
+    },
+    {
+      "id": "W03",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "W01",
+        "W02",
+        "C04",
+        "C06"
+      ],
+      "skill": "Fetch และ asynchronous UI",
+      "artifact": "เว็บอ่าน JSON ผ่าน endpoint ที่อนุญาต",
+      "check": "loading/empty/error/success; ตรวจ response และ stale result",
+      "track": "WEB"
+    },
+    {
+      "id": "W04",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "P02",
+        "W01",
+        "W02"
+      ],
+      "skill": "design system accessibility",
+      "artifact": "ปรับ component สี spacing focus และ reduced motion",
+      "check": "ทดสอบ mobile/keyboard; ตรวจ contrast; ไม่บังคับ animation",
+      "track": "WEB"
+    },
+    {
+      "id": "W05",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "C04"
+      ],
+      "skill": "TypeScript",
+      "artifact": "สร้าง type ข้อมูลและ boundary validation",
+      "check": "typecheck จับ type mismatch; ไม่ถือ type เป็น runtime validation",
+      "track": "WEB"
+    },
+    {
+      "id": "W06",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "W03",
+        "W05"
+      ],
+      "skill": "React components/state",
+      "artifact": "SearchBar/ResultCard/Reader และ state",
+      "check": "อธิบาย props/state/event; ทดสอบเปลี่ยน query และ no result",
+      "track": "WEB"
+    },
+    {
+      "id": "W07",
+      "level": 4,
+      "kind": "CORE",
+      "pre": [
+        "W06",
+        "W04",
+        "P07"
+      ],
+      "skill": "routing และ Next.js",
+      "artifact": "search/detail URL พร้อม 404",
+      "check": "เปิด direct URL/reload; เปรียบเทียบ client/server rendering ตามที่ใช้จริง",
+      "track": "WEB"
+    },
+    {
+      "id": "B01",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "W02",
+        "C04"
+      ],
+      "skill": "Backend runtime และ API contract",
+      "artifact": "Node endpoint แบบอ่านอย่างเดียว",
+      "check": "เรียกจริงด้วย browser/API client; status/schema ตรง contract",
+      "track": "WEB"
+    },
+    {
+      "id": "B02",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B01",
+        "C02"
+      ],
+      "skill": "server validation และ error",
+      "artifact": "API รับ input และตอบ error ที่ปลอดภัย",
+      "check": "reject invalid payload; ไม่เปิด stack/secret; อ่าน log",
+      "track": "WEB"
+    },
+    {
+      "id": "B03",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "C03"
+      ],
+      "skill": "ERD และ relational design",
+      "artifact": "schema ลูกค้า/เอกสารและความสัมพันธ์",
+      "check": "อธิบาย PK/FK/unique; ปฏิเสธ orphan และ duplicate",
+      "track": "WEB"
+    },
+    {
+      "id": "B04",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B03"
+      ],
+      "skill": "SQL CRUD JOIN index",
+      "artifact": "รัน SQL ใน local PostgreSQL sandbox",
+      "check": "อ่านกลับ rows; เทียบ JOIN; ดู query plan เบื้องต้น",
+      "track": "WEB"
+    },
+    {
+      "id": "B05",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B04",
+        "F06"
+      ],
+      "skill": "migration และ transaction",
+      "artifact": "versioned migration จาก schema v1 เป็น v2",
+      "check": "สำรองก่อน ทดสอบ fresh/upgrade, rollback/recovery; ไม่เดา DDL",
+      "track": "WEB"
+    },
+    {
+      "id": "B06",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "F03",
+        "B01"
+      ],
+      "skill": "Docker image/container/network/volume",
+      "artifact": "รัน API container และ local DB",
+      "check": "ตรวจ process/port/volume; restart แล้วอ่านข้อมูลกลับ",
+      "track": "WEB"
+    },
+    {
+      "id": "B07",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B06",
+        "B05"
+      ],
+      "skill": "Docker Compose",
+      "artifact": "รัน app+db ด้วย compose config",
+      "check": "health/readiness, restart persistence, logs; ไม่ลบ volume จริง",
+      "track": "WEB"
+    },
+    {
+      "id": "B08",
+      "level": 5,
+      "kind": "CORE",
+      "pre": [
+        "B02",
+        "B04",
+        "W03",
+        "B07"
+      ],
+      "skill": "full-stack vertical slice",
+      "artifact": "UI→API→DB→UI พร้อม readback",
+      "check": "ข้อมูลเข้า DB จริง; negative test; อธิบาย boundary ทั้งสาม",
+      "track": "WEB"
+    },
+    {
+      "id": "S01",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "B08",
+        "F04"
+      ],
+      "skill": "Supabase local/hosted boundaries",
+      "artifact": "เลือก local stack หรือ project ที่ได้รับอนุญาต",
+      "check": "ระบุ target, key type, schema และค่าใช้จ่ายก่อนใช้",
+      "track": "WEB"
+    },
+    {
+      "id": "S02",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S01",
+        "B02"
+      ],
+      "skill": "authentication/session",
+      "artifact": "login/logout ผ่านระบบ auth ที่อนุญาต",
+      "check": "ทดสอบ valid/invalid/expired; ไม่เก็บรหัสผ่าน plaintext",
+      "track": "WEB"
+    },
+    {
+      "id": "S03",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S02",
+        "B03"
+      ],
+      "skill": "authorization/RLS",
+      "artifact": "user A/B และ reviewer role sandbox",
+      "check": "A อ่านของ B ไม่ได้; client แก้ role ไม่ได้; logout/revoke",
+      "track": "WEB"
+    },
+    {
+      "id": "S04",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S03",
+        "B05"
+      ],
+      "skill": "business rules และ CRUD",
+      "artifact": "ระบบสินค้า/ลูกค้า/ใบเสนอราคา",
+      "check": "ทดสอบราคาคลาดเคลื่อนและสิทธิ์; server authoritative",
+      "track": "WEB"
+    },
+    {
+      "id": "S05",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S04",
+        "B05"
+      ],
+      "skill": "credit ledger และ idempotency",
+      "artifact": "ธุรกรรมเครดิตจำลอง พร้อม request ID และ ledger",
+      "check": "ส่งซ้ำ/concurrent/failed request; ไม่หักซ้ำ; ledger reconcile",
+      "track": "WEB"
+    },
+    {
+      "id": "S06",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S03",
+        "B07"
+      ],
+      "skill": "file storage และ secrets",
+      "artifact": "private attachment flow ด้วยข้อมูลสมมติ",
+      "check": "สิทธิ์ file path และ key exposure test; จำกัดขนาด",
+      "track": "WEB"
+    },
+    {
+      "id": "S07",
+      "level": 6,
+      "kind": "OPTION",
+      "pre": [
+        "S04"
+      ],
+      "skill": "GAS/Workspace automation",
+      "artifact": "form→sheet→quote workflow ด้วย test account",
+      "check": "ตรวจ duplicate/permission/quota/trigger; ไม่ส่งเมลจริงโดยพลการ",
+      "track": "ELECTIVE"
+    },
+    {
+      "id": "S08",
+      "level": 6,
+      "kind": "CORE",
+      "pre": [
+        "S03",
+        "S05",
+        "S06",
+        "W07",
+        "S01"
+      ],
+      "skill": "business WebApp acceptance",
+      "artifact": "multi-user full-stack slice",
+      "check": "UAT บัญชี A/B, data readback, error และ transaction integrity",
+      "track": "WEB"
+    },
+    {
+      "id": "D01",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "W02",
+        "F04"
+      ],
+      "skill": "source investigation และสิทธิ์",
+      "artifact": "source map ของแหล่งที่อนุญาต",
+      "check": "แยก observed/inferred/unknown; stop เมื่อสิทธิ์ไม่ชัด",
+      "track": "DATA"
+    },
+    {
+      "id": "D02",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D01",
+        "C06",
+        "W03"
+      ],
+      "skill": "HTML DOM JSON extraction",
+      "artifact": "extractor สำหรับ fixture หรือ source ที่อนุญาต",
+      "check": "raw hash, exact readback; ไม่เดา hidden API",
+      "track": "DATA"
+    },
+    {
+      "id": "D03",
+      "level": 7,
+      "kind": "SPECIALTY",
+      "pre": [
+        "D02"
+      ],
+      "skill": "native OCS adapter",
+      "artifact": "ดึงเอกสาร native ที่ได้รับอนุญาตหนึ่งรายการ",
+      "check": "เทียบ section/version/footnote และ source bytes; ไม่ใช้ PDF/OCR",
+      "track": "LEGAL"
+    },
+    {
+      "id": "D04",
+      "level": 7,
+      "kind": "SPECIALTY",
+      "pre": [
+        "D02"
+      ],
+      "skill": "native Deka adapter",
+      "artifact": "ดึงข้อความฎีกาที่อนุญาตหนึ่งรายการ",
+      "check": "เทียบข้อความและ metadata; ตัด private data จากหลักฐาน",
+      "track": "LEGAL"
+    },
+    {
+      "id": "D05",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D02",
+        "B05"
+      ],
+      "skill": "ETL validation และ recovery",
+      "artifact": "parser, quarantine และ reversible import",
+      "check": "แยก raw/derived; idempotent import; rollback/resume; coverage",
+      "track": "DATA"
+    },
+    {
+      "id": "D06",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D05",
+        "C06"
+      ],
+      "skill": "Unicode และ Thai NLP",
+      "artifact": "ชุดทดสอบการตัดคำ/พจนานุกรมไทย",
+      "check": "ข้อความต้นฉบับไม่เปลี่ยน; เปรียบเทียบ gold cases",
+      "track": "DATA"
+    },
+    {
+      "id": "D07",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D06",
+        "B04"
+      ],
+      "skill": "exact/keyword search",
+      "artifact": "ค้นเลขมาตรา/เลขฎีกาและคำสำคัญ",
+      "check": "พบเลขตรง/ไม่พบ/คำซ้ำ; เทียบ source identity",
+      "track": "DATA"
+    },
+    {
+      "id": "D08",
+      "level": 7,
+      "kind": "CORE",
+      "pre": [
+        "D05",
+        "D07",
+        "S03"
+      ],
+      "skill": "data platform acceptance",
+      "artifact": "source→raw→parser→DB→search→reader",
+      "check": "ตรวจ provenance ทุกผล; OCS/Deka จริงต้องผ่าน D03/D04 ตาม scope; blocked แยก",
+      "track": "DATA"
+    },
+    {
+      "id": "A01",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "W03",
+        "F05"
+      ],
+      "skill": "LLM context/token/uncertainty",
+      "artifact": "ทดสอบคำตอบกับข้อมูลสมมติและ schema",
+      "check": "แยก deterministic กับ probabilistic; ไม่เชื่อคำตอบ AI เป็นหลักฐาน",
+      "track": "AI"
+    },
+    {
+      "id": "A02",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "D07",
+        "A01"
+      ],
+      "skill": "embedding/model selection",
+      "artifact": "สร้าง vector sample และ model card decision",
+      "check": "เทียบ dimension/locale/license/cost; baseline lexical",
+      "track": "AI"
+    },
+    {
+      "id": "A03",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A02",
+        "B04"
+      ],
+      "skill": "hybrid retrieval/rerank",
+      "artifact": "ค้นด้วย keyword+vector ใน local dataset",
+      "check": "เปรียบเทียบ fixed query set; source/version ตรวจได้",
+      "track": "AI"
+    },
+    {
+      "id": "A04",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A03",
+        "D08"
+      ],
+      "skill": "RAG และ citation",
+      "artifact": "grounded answer interface",
+      "check": "มีหลักฐานหรือ abstain; แยก retrieval miss กับ hallucination",
+      "track": "AI"
+    },
+    {
+      "id": "A05",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A04",
+        "C05"
+      ],
+      "skill": "AI evaluation",
+      "artifact": "ชุด eval แยก dev/holdout และ error taxonomy",
+      "check": "วัด retrieval/answer/safety/cost; rerun baseline; human check",
+      "track": "AI"
+    },
+    {
+      "id": "A06",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A01",
+        "B02",
+        "S03"
+      ],
+      "skill": "tool calling และ bounded workflow",
+      "artifact": "tool contract + allowlist + retry/stop",
+      "check": "ทดสอบ malformed output, timeout, denied action; no secret leak",
+      "track": "AI"
+    },
+    {
+      "id": "A07",
+      "level": 8,
+      "kind": "OPTION",
+      "pre": [
+        "A04",
+        "A06"
+      ],
+      "skill": "low-code AI Workflow",
+      "artifact": "เทียบ Dify/visual workflow กับ code บนข้อมูลทดลอง",
+      "check": "ตรวจ license และ model cost; เปรียบเทียบผลเดียวกัน; ไม่แทน core",
+      "track": "ELECTIVE"
+    },
+    {
+      "id": "A08",
+      "level": 8,
+      "kind": "CORE",
+      "pre": [
+        "A05",
+        "A06",
+        "S05"
+      ],
+      "skill": "AI product integration",
+      "artifact": "AI answer pipeline พร้อม request correlation และ simulated credit",
+      "check": "คำขอเดียวไม่หักซ้ำ; citation/abstain; trace จาก UI ถึง model",
+      "track": "AI"
+    },
+    {
+      "id": "R01",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "B08",
+        "C05"
+      ],
+      "skill": "architecture/dependency/refactoring",
+      "artifact": "as-built diagram + smallest safe patch",
+      "check": "trace module boundary; behavior regression ก่อน/หลัง",
+      "track": "WEB"
+    },
+    {
+      "id": "R02",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "S08",
+        "R01"
+      ],
+      "skill": "logging/observability",
+      "artifact": "request ID trace + structured logs",
+      "check": "ทำซ้ำ bug และตามรอยถึงต้นเหตุ; redaction",
+      "track": "WEB"
+    },
+    {
+      "id": "R03",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R02",
+        "S05"
+      ],
+      "skill": "queues/concurrency/cache",
+      "artifact": "background job ที่ retry อย่างจำกัด",
+      "check": "duplicate/timeout/restart; no double effect; cache invalidation",
+      "track": "WEB"
+    },
+    {
+      "id": "R04",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "C05",
+        "S08"
+      ],
+      "skill": "integration/E2E/CI",
+      "artifact": "GitHub Actions และ Playwright flow",
+      "check": "CI fail ตาม bug ที่ตั้งใจ; fix and rerun; negative cases",
+      "track": "WEB"
+    },
+    {
+      "id": "R05",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R04",
+        "S03",
+        "F04"
+      ],
+      "skill": "threat modeling/supply chain",
+      "artifact": "permission review และ security fix",
+      "check": "A/B isolation, injection fixture, secret review; no unauthorized scan",
+      "track": "WEB"
+    },
+    {
+      "id": "R06",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R02",
+        "R04"
+      ],
+      "skill": "performance/load/cost",
+      "artifact": "profiling และ benchmark ก่อน/หลัง",
+      "check": "ใช้ workload เดิม; report p50/p95, error, cost observed/unknown",
+      "track": "WEB"
+    },
+    {
+      "id": "R07",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "B07",
+        "B05",
+        "R04"
+      ],
+      "skill": "backup/restore/release",
+      "artifact": "กู้ repo และ DB ใน sandbox; staging release",
+      "check": "hash/readback และ rollback; ไม่ถือ backup file เป็น restore",
+      "track": "WEB"
+    },
+    {
+      "id": "R08",
+      "level": 9,
+      "kind": "CORE",
+      "pre": [
+        "R05",
+        "R06",
+        "R07",
+        "R03"
+      ],
+      "skill": "production-oriented acceptance",
+      "artifact": "release candidate ตาม SLO/permission/cost",
+      "check": "runbook, UAT, recovery, explicit limits; ไม่รับรอง scale ที่ไม่ทดสอบ",
+      "track": "WEB"
+    },
+    {
+      "id": "R09",
+      "level": 9,
+      "kind": "OPTION",
+      "pre": [
+        "R08"
+      ],
+      "skill": "Kubernetes/operators/agent infrastructure",
+      "artifact": "local cluster experiment เฉพาะเมื่อ justified",
+      "check": "resource/restart/isolation; no cloud obligation",
+      "track": "ELECTIVE"
+    },
+    {
+      "id": "X01",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "P07",
+        "R04",
+        "R05"
+      ],
+      "skill": "multi-AI/harness/skills/MCP",
+      "artifact": "reviewed skill หรือ manual workflow พร้อม context handoff",
+      "check": "verify provenance/permissions, stop condition, compare same task",
+      "track": "WEB"
+    },
+    {
+      "id": "X02",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "R08",
+        "X01"
+      ],
+      "skill": "independent design and implementation",
+      "artifact": "เริ่มโจทย์ WebApp ใหม่หรือขยายระบบเดิมตาม scope",
+      "check": "ผู้เรียนเลือก architecture และอธิบาย code diff; tests and UAT",
+      "track": "WEB"
+    },
+    {
+      "id": "X03",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "X02"
+      ],
+      "skill": "independent maintenance",
+      "artifact": "unseen bug + change request + safe rollback",
+      "check": "diagnose without AI first; evidence-driven challenge; repeat tests",
+      "track": "WEB"
+    },
+    {
+      "id": "X04",
+      "level": 10,
+      "kind": "CORE",
+      "pre": [
+        "X03"
+      ],
+      "skill": "human acceptance and handoff",
+      "artifact": "working release + concise portfolio + handoff",
+      "check": "independent reviewer verifies artifact, comprehension and maintenance; no self-certification",
+      "track": "WEB"
+    },
+    {
+      "id": "X05",
+      "level": 10,
+      "kind": "OPTION",
+      "pre": [
+        "W04",
+        "P05"
+      ],
+      "skill": "digital content portfolio",
+      "artifact": "diagram/explainer/video จากผลิตภัณฑ์จริง",
+      "check": "ตรวจ factual accuracy/rights/accessibility; no new paid service",
+      "track": "ELECTIVE"
+    },
+    {
+      "id": "X06",
+      "level": 10,
+      "kind": "OPTION",
+      "pre": [
+        "W07",
+        "S03"
+      ],
+      "skill": "PWA/native/desktop",
+      "artifact": "เลือก platform ตาม requirement แล้วรัน prototype จริง",
+      "check": "device-specific test, offline/privacy; ไม่บังคับทุก stack",
+      "track": "ELECTIVE"
+    }
+  ],
+  "topological_order": [
+    "F01",
+    "F02",
+    "F04",
+    "F03",
+    "F05",
+    "F06",
+    "P06",
+    "P01",
+    "P02",
+    "P03",
+    "W02",
+    "P04",
+    "D01",
+    "P05",
+    "P07",
+    "C01",
+    "C02",
+    "C03",
+    "W01",
+    "C04",
+    "C06",
+    "W04",
+    "B03",
+    "C05",
+    "W03",
+    "W05",
+    "B01",
+    "B04",
+    "X05",
+    "W06",
+    "B02",
+    "B05",
+    "B06",
+    "D02",
+    "A01",
+    "W07",
+    "B07",
+    "D03",
+    "D04",
+    "D05",
+    "B08",
+    "D06",
+    "S01",
+    "D07",
+    "R01",
+    "S02",
+    "A02",
+    "S03",
+    "A03",
+    "S04",
+    "S06",
+    "D08",
+    "A06",
+    "X06",
+    "S05",
+    "S07",
+    "A04",
+    "S08",
+    "A05",
+    "A07",
+    "A08",
+    "R02",
+    "R04",
+    "R03",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "X01",
+    "R09",
+    "X02",
+    "X03",
+    "X04"
+  ],
+  "validation": {
+    "legacy_title_scope_rows": 571,
+    "flagged_disposition_rows": 183,
+    "lesson_nodes": 285,
+    "lesson_edges": 394,
+    "competency_nodes": 73,
+    "competency_edges": 150,
+    "semantic_equivalence": "not_verified",
+    "learner_validation": "not_run",
+    "digital_submission_contract_rows": 285,
+    "independent_review": "not_done"
+  },
+  "lessons": [
+    {
+      "id": "F01.01",
+      "group": "F01",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ระบุปัญหาที่พบจริงและผู้ใช้หนึ่งประเภท",
+      "output": "product brief",
+      "check": "ผู้ใช้ ปัญหา ผลลัพธ์ แยกจากสมมติฐาน",
+      "pre": []
+    },
+    {
+      "id": "F01.02",
+      "group": "F01",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เลือกงานหนึ่งอย่างที่ต้องทำให้ดีขึ้น",
+      "output": "user journey ก่อน–หลัง",
+      "check": "ระบุจุดเริ่ม สิ้นสุด และข้อจำกัด",
+      "pre": [
+        "F01.01"
+      ]
+    },
+    {
+      "id": "F01.03",
+      "group": "F01",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนดหลักฐานความสำเร็จที่วัดได้",
+      "output": "acceptance ใน brief",
+      "check": "ผู้ใช้ทดลองตามเงื่อนไขได้ ไม่ใช้คำว่า \"ดีขึ้น\" ลอยๆ",
+      "pre": [
+        "F01.02"
+      ]
+    },
+    {
+      "id": "F02.01",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้างโฟลเดอร์ทดลองและไฟล์ข้อความ",
+      "output": "workspace จริง",
+      "check": "เปิดไฟล์ถูก path และไม่แตะไฟล์งานจริง; ก่อนแตะไฟล์ให้ยืนยัน workspace ฝึกที่แยกและอธิบายผลคำสั่ง ห้ามลบ/ทับของเดิม; safety bootstrap ไม่ใช่ prerequisite วน",
+      "pre": [
+        "F01.03"
+      ]
+    },
+    {
+      "id": "F02.02",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เปลี่ยนนามสกุลและตรวจ absolute/relative path",
+      "output": "ไฟล์สองแบบ",
+      "check": "อธิบายว่า rename ไม่เท่ากับแปลง format",
+      "pre": [
+        "F02.01"
+      ]
+    },
+    {
+      "id": "F02.03",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ใช้ editor/terminal อ่านและสร้างไฟล์",
+      "output": "ไฟล์จากคำสั่งจริง",
+      "check": "ระบุ CWD, exit status และผลกระทบก่อนรัน; เพิ่ม: แยก editor/extension/terminal/shell; เปรียบเทียบ PowerShell/Bash จากคำสั่งอ่านไฟล์จริง ตรวจ provenance/permission extension",
+      "pre": [
+        "F02.02"
+      ],
+      "remediation_legacy_ids": [
+        "D002.03",
+        "D003.02"
+      ]
+    },
+    {
+      "id": "F02.04",
+      "group": "F02",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้ path ผิดใน sandbox",
+      "output": "คำสั่งที่แก้แล้ว",
+      "check": "ทำซ้ำ error แล้วอ่านไฟล์สำเร็จ; ใช้ไฟล์ฝึกและ path ที่ไม่มีอยู่เท่านั้น; แสดง actual error แล้วอ่านได้สำเร็จ ไม่ใช้ delete/reset",
+      "pre": [
+        "F02.03"
+      ]
+    },
+    {
+      "id": "F03.01",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สำรวจ OS และทรัพยากรอุปกรณ์",
+      "output": "inventory ที่ตรวจจริง",
+      "check": "แยก CPU RAM storage process พร้อมค่าที่เห็น; เพิ่ม: แผนภาพ input→processing→output; ตรวจ OS/CPU/RAM/storage/GPU จริง อธิบาย WSL ภาพรวม ไม่บังคับติดตั้ง",
+      "pre": [
+        "F02.04"
+      ],
+      "remediation_legacy_ids": [
+        "D001.01",
+        "D001.02",
+        "D001.03"
+      ]
+    },
+    {
+      "id": "F03.02",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เปิดปิดโปรแกรมและดู process",
+      "output": "บันทึกผลสังเกต",
+      "check": "อธิบายไฟล์โปรแกรมกับ process ต่างกัน",
+      "pre": [
+        "F03.01"
+      ]
+    },
+    {
+      "id": "F03.03",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ runtime และ PATH",
+      "output": "ผล version และ executable path",
+      "check": "แยกไม่ติดตั้งกับ PATH ผิด",
+      "pre": [
+        "F03.02"
+      ]
+    },
+    {
+      "id": "F03.04",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน Hello ด้วย runtime ที่มี",
+      "output": "โปรแกรมและ output",
+      "check": "แก้ข้อความแล้วรันใหม่; ไม่มี runtime ให้ BLOCKED",
+      "pre": [
+        "F03.03"
+      ]
+    },
+    {
+      "id": "F03.05",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ dependency จาก manifest",
+      "output": "รายการ dependency ของโปรแกรม",
+      "check": "แยก runtime/library และ version ไม่รัน installer ไม่ทราบที่มา; เพิ่ม: แยก npm/pip/venv จาก manifest/executable จริง ไม่ติดตั้งอัตโนมัติ",
+      "pre": [
+        "F03.04"
+      ],
+      "remediation_legacy_ids": [
+        "D003.04"
+      ]
+    },
+    {
+      "id": "F04.01",
+      "group": "F04",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จำแนก public/private/secret จากไฟล์ทดลอง",
+      "output": "รายการข้อมูลที่แชร์ได้",
+      "check": "secret สมมติไม่อยู่ในชุดที่จะเผยแพร่",
+      "pre": [
+        "F02.04"
+      ]
+    },
+    {
+      "id": "F04.02",
+      "group": "F04",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง .gitignore และ .env.example",
+      "output": "config ที่ไม่มีค่าลับ",
+      "check": "ตรวจไฟล์ที่ถูกยกเว้นและไม่มี secret จริง",
+      "pre": [
+        "F04.01"
+      ]
+    },
+    {
+      "id": "F04.03",
+      "group": "F04",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ประเมินคำสั่งอ่าน/เขียน/ลบ/เครือข่าย",
+      "output": "task safety decision",
+      "check": "ปฏิเสธคำสั่งทำลายนอก sandbox",
+      "pre": [
+        "F04.02"
+      ]
+    },
+    {
+      "id": "F05.01",
+      "group": "F05",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ให้ AI อธิบายข้อเสนอโดยไม่เขียนโค้ด",
+      "output": "คำสั่งงานและคำอธิบาย",
+      "check": "แยกสิ่งที่ AI ทราบกับคาดเดา",
+      "pre": [
+        "F01.03",
+        "F02.04"
+      ]
+    },
+    {
+      "id": "F05.02",
+      "group": "F05",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เปรียบเทียบคำตอบ AI กับหลักฐานจริง",
+      "output": "decision note ใน brief",
+      "check": "หาข้อขัดแย้งหนึ่งข้อและแก้ prompt ตามหลักฐาน",
+      "pre": [
+        "F05.01"
+      ]
+    },
+    {
+      "id": "F05.03",
+      "group": "F05",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนดขอบเขตไฟล์และ acceptance ก่อนแก้",
+      "output": "task specification",
+      "check": "ระบุ non-goal, permission, stop condition",
+      "pre": [
+        "F05.02",
+        "F04.03"
+      ]
+    },
+    {
+      "id": "F06.01",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง repository และ commit ไฟล์ทดลอง",
+      "output": "commit แรก",
+      "check": "status และ SHA ตรวจได้; เพิ่ม: แยก local Git/remote GitHub; repo ฝึก private เมื่ออนุญาต clone จริง ตรวจ remote/SHA",
+      "pre": [
+        "F02.04",
+        "F04.03"
+      ],
+      "remediation_legacy_ids": [
+        "D005.01",
+        "D005.02"
+      ]
+    },
+    {
+      "id": "F06.02",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้ไฟล์แล้วอ่าน diff ก่อน commit",
+      "output": "reviewed commit",
+      "check": "อธิบาย added/removed lines และผลที่ต้องการ",
+      "pre": [
+        "F06.01"
+      ]
+    },
+    {
+      "id": "F06.03",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง branch และกู้ไฟล์ใน sandbox",
+      "output": "branch/restore ที่ตรวจได้",
+      "check": "ไฟล์ที่ไม่เกี่ยวข้องไม่เปลี่ยน; เพิ่ม: ตรวจ branch/upstream/remote; revert vs reset ในสำเนา ห้ามเขียนทับประวัติร่วม",
+      "pre": [
+        "F06.02"
+      ],
+      "remediation_legacy_ids": [
+        "D005.05",
+        "D073.04"
+      ]
+    },
+    {
+      "id": "F06.04",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รับส่ง commit จากมือถือและคอม",
+      "output": "repo sync",
+      "check": "SHA และเนื้อหาตรงกัน; ไม่แทนด้วยสอง clone ถ้าโจทย์ต้องสองอุปกรณ์",
+      "pre": [
+        "F06.03",
+        "F06.05"
+      ]
+    },
+    {
+      "id": "P06.01",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เขียน user story และ functional requirement",
+      "output": "README requirements",
+      "check": "ผูกกับ F01 และระบุหนึ่งเส้นทางผู้ใช้; เพิ่ม: แยก functional/nonfunctional requirement พร้อมเกณฑ์วัดได้",
+      "pre": [
+        "F01.03",
+        "F05.03"
+      ],
+      "remediation_legacy_ids": [
+        "D006.03"
+      ]
+    },
+    {
+      "id": "P06.02",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จัด priority และ non-goals",
+      "output": "MVP scope",
+      "check": "เลือกหนึ่งฟีเจอร์ที่เล็กที่สุดและอธิบายสิ่งที่ยังไม่ทำ; เพิ่ม: dependency/critical path/backlog ระบุงานที่พักได้และผลกระทบ",
+      "pre": [
+        "P06.01"
+      ],
+      "remediation_legacy_ids": [
+        "D006.07"
+      ]
+    },
+    {
+      "id": "P06.03",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ร่างหน้าจอและ data flow",
+      "output": "wireframe/diagram",
+      "check": "เส้นทาง input→output ครบและไม่เดา backend",
+      "pre": [
+        "P06.02",
+        "F03.06"
+      ]
+    },
+    {
+      "id": "P06.04",
+      "group": "P06",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ให้ AI ทวน requirement แล้วแก้จุดคลุมเครือ",
+      "output": "accepted specification",
+      "check": "ยืนยัน expected output และ test case ก่อน build",
+      "pre": [
+        "P06.03"
+      ]
+    },
+    {
+      "id": "P01.01",
+      "group": "P01",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง index.html ที่แสดง product brief",
+      "output": "HTML page",
+      "check": "เปิดจริงใน browser; เพิ่ม: เทียบ website/WebApp/app จากพฤติกรรมจริง ไม่ใช้ชื่อเครื่องมือแทนความหมาย",
+      "pre": [
+        "F01.03",
+        "F02.04",
+        "F05.03",
+        "P06.04"
+      ],
+      "remediation_legacy_ids": [
+        "D001.05"
+      ]
+    },
+    {
+      "id": "P01.02",
+      "group": "P01",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่าน tag/attribute และแก้ heading/link",
+      "output": "หน้าเว็บที่แก้ไข",
+      "check": "อธิบายโค้ดที่เปลี่ยนและตรวจ link; เพิ่ม: ตรวจ id/class/href/alt ใน DOM; รูปไม่โหลดและ alt มีความหมาย",
+      "pre": [
+        "P01.01"
+      ],
+      "remediation_legacy_ids": [
+        "D015.03"
+      ]
+    },
+    {
+      "id": "P01.03",
+      "group": "P01",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้ path asset ที่ผิด",
+      "output": "หน้าเว็บโหลดทรัพยากร",
+      "check": "เห็น failure แล้ว fix โดยไม่แก้ไฟล์อื่น",
+      "pre": [
+        "P01.02"
+      ]
+    },
+    {
+      "id": "P02.01",
+      "group": "P02",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จัด semantic structure และ selector",
+      "output": "HTML/CSS แยกไฟล์",
+      "check": "selector ตรง element ที่ตั้งใจ",
+      "pre": [
+        "P01.03"
+      ]
+    },
+    {
+      "id": "P02.02",
+      "group": "P02",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง cascade และ box model",
+      "output": "หน้าเว็บที่จัดรูปแบบ",
+      "check": "ทำนายผลเมื่อสอง rule ชนกัน",
+      "pre": [
+        "P02.01"
+      ]
+    },
+    {
+      "id": "P02.03",
+      "group": "P02",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ปรับ layout เบื้องต้นบนมือถือ",
+      "output": "responsive page",
+      "check": "ไม่ overflow ที่ viewport ทดสอบ",
+      "pre": [
+        "P02.02"
+      ]
+    },
+    {
+      "id": "P03.01",
+      "group": "P03",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง input label และปุ่ม",
+      "output": "form จริง",
+      "check": "กรอกและใช้งาน keyboard ได้",
+      "pre": [
+        "P01.03"
+      ]
+    },
+    {
+      "id": "P03.02",
+      "group": "P03",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ผูก event กับข้อความที่แสดง",
+      "output": "interactive form",
+      "check": "ทำนาย output แล้วเปลี่ยนค่าจริง; guided micro-intro variable/string, element selection, event callback, input→output ก่อนแก้; ไม่ให้เครดิต mastery JavaScript ล่วงหน้า",
+      "pre": [
+        "P03.01"
+      ]
+    },
+    {
+      "id": "P03.03",
+      "group": "P03",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง input ว่างและชนิดผิด",
+      "output": "ผลทดลอง failure",
+      "check": "แยก bug กับ requirement ที่ยังไม่ระบุ",
+      "pre": [
+        "P03.02"
+      ]
+    },
+    {
+      "id": "P04.01",
+      "group": "P04",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง utility จากสูตรหรือรายการของตน",
+      "output": "calculator/search app",
+      "check": "กรณีปกติตรง requirement; guided micro-intro number conversion, function/conditional ตามโจทย์; ใช้กรณีค่าที่คำนวณด้วยมือได้; ผู้เรียนเปลี่ยนค่าด้วยตนเอง",
+      "pre": [
+        "P02.03",
+        "P03.03"
+      ]
+    },
+    {
+      "id": "P04.02",
+      "group": "P04",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่านเส้นทาง input→function→output",
+      "output": "annotated code หรือคำอธิบายสั้น",
+      "check": "ชี้จุดที่ AI แก้และทำนายผล",
+      "pre": [
+        "P04.01"
+      ]
+    },
+    {
+      "id": "P04.03",
+      "group": "P04",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เปลี่ยนเงื่อนไขหนึ่งอย่างและรันซ้ำ",
+      "output": "utility รุ่นแก้ไข",
+      "check": "กรณีเดิมยังทำงาน; เคสผิดปกติระบุชัด",
+      "pre": [
+        "P04.02"
+      ]
+    },
+    {
+      "id": "P05.01",
+      "group": "P05",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เขียนวิธีเปิดโปรแกรมลง README",
+      "output": "run instructions",
+      "check": "คนอื่นเปิดตามขั้นตอนได้",
+      "pre": [
+        "F06.04",
+        "P04.03"
+      ]
+    },
+    {
+      "id": "P05.02",
+      "group": "P05",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "commit และเปิด preview หรือ deploy ที่อนุญาต",
+      "output": "usable URL/local app",
+      "check": "อ่านกลับ SHA และทดสอบจริง; แยก local/hosted",
+      "pre": [
+        "P05.01"
+      ]
+    },
+    {
+      "id": "P05.03",
+      "group": "P05",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลองใช้งานบนมือถือและแก้ข้อผิดพลาด",
+      "output": "release candidate ขนาดเล็ก",
+      "check": "ผู้ใช้ทำงานหลักสำเร็จ; ระบุข้อจำกัด",
+      "pre": [
+        "P05.02"
+      ]
+    },
+    {
+      "id": "P07.01",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เขียน current state จาก Git และผลรัน",
+      "output": "SESSION_STATE/README section",
+      "check": "ระบุ SHA, observed result, known issue, next",
+      "pre": [
+        "P05.03",
+        "P06.04"
+      ]
+    },
+    {
+      "id": "P07.02",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนด AI rules และ context เท่าที่จำเป็น",
+      "output": "AGENTS/CONTEXT หรือส่วนใน README",
+      "check": "ไม่มีไฟล์ซ้ำหน้าที่; ไม่ส่ง secret",
+      "pre": [
+        "P07.01"
+      ]
+    },
+    {
+      "id": "P07.03",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ส่งต่อ AI อีกตัวด้วย task เดียว",
+      "output": "verified handoff",
+      "check": "AI ระบุ baseline และแก้ในขอบเขตโดยไม่เริ่มใหม่",
+      "pre": [
+        "P07.02"
+      ]
+    },
+    {
+      "id": "C01.01",
+      "group": "C01",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้ตัวแปร const/let และชนิดข้อมูล",
+      "output": "program snippet ใน utility",
+      "check": "ทำนายผลและบอกชนิดก่อนรัน; เพิ่ม: ทดสอบ number/string/boolean/null/undefined และอธิบายค่า",
+      "pre": [
+        "P03.03",
+        "P07.03"
+      ],
+      "remediation_legacy_ids": [
+        "D008.03"
+      ]
+    },
+    {
+      "id": "C01.02",
+      "group": "C01",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง operator และ string conversion",
+      "output": "formula tests",
+      "check": "แยก number/string และผลผิดปกติ; เพิ่ม: string/template literal จาก input ตรวจผลก่อนหลัง",
+      "pre": [
+        "C01.01"
+      ],
+      "remediation_legacy_ids": [
+        "D008.05"
+      ]
+    },
+    {
+      "id": "C01.03",
+      "group": "C01",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้สูตรด้วย input ใหม่",
+      "output": "updated utility",
+      "check": "ค่าปกติและขอบเขตตรง expected",
+      "pre": [
+        "C01.02"
+      ]
+    },
+    {
+      "id": "C02.01",
+      "group": "C02",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง comparison Boolean และ logical operator",
+      "output": "truth table ที่รันจริง",
+      "check": "ผลทุกกรณีตรงเงื่อนไข",
+      "pre": [
+        "C01.03"
+      ]
+    },
+    {
+      "id": "C02.02",
+      "group": "C02",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เขียน if/else หรือ switch สำหรับ business rule",
+      "output": "validation function",
+      "check": "reject invalid/empty; normal ผ่าน",
+      "pre": [
+        "C02.01"
+      ]
+    },
+    {
+      "id": "C02.03",
+      "group": "C02",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เปลี่ยนขอบเขตและเขียน boundary test",
+      "output": "validation tests",
+      "check": "ค่าขอบเขตสองฝั่งถูกต้อง",
+      "pre": [
+        "C02.02"
+      ]
+    },
+    {
+      "id": "C03.01",
+      "group": "C03",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง array/object จากข้อมูลทดลอง",
+      "output": "data list",
+      "check": "อ่าน property และ index ถูกต้อง",
+      "pre": [
+        "C02.03"
+      ]
+    },
+    {
+      "id": "C03.02",
+      "group": "C03",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน loop/map/filter/reduce ตามโจทย์",
+      "output": "filtered list/total",
+      "check": "ทำนายจำนวนผลและผลรวม",
+      "pre": [
+        "C03.01"
+      ]
+    },
+    {
+      "id": "C03.03",
+      "group": "C03",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่ม query ที่ไม่พบและข้อมูลซ้ำ",
+      "output": "search utility",
+      "check": "empty/duplicate handling ตรงข้อกำหนด",
+      "pre": [
+        "C03.02"
+      ]
+    },
+    {
+      "id": "C04.01",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยกสูตรเป็น function parameter/return",
+      "output": "reusable function",
+      "check": "เรียกหลาย input ได้โดยไม่แก้ global",
+      "pre": [
+        "C03.03"
+      ]
+    },
+    {
+      "id": "C04.02",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง scope และ module import",
+      "output": "สองไฟล์ที่ทำงานร่วมกัน",
+      "check": "แก้ import ผิดแล้วรันได้",
+      "pre": [
+        "C04.01"
+      ]
+    },
+    {
+      "id": "C04.03",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยก logic จาก UI",
+      "output": "refactored utility",
+      "check": "behavior เดิมผ่าน tests",
+      "pre": [
+        "C04.02",
+        "C04.04"
+      ]
+    },
+    {
+      "id": "C05.01",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทำให้ bug ที่ทราบเกิดซ้ำ",
+      "output": "failing reproduction",
+      "check": "expected/actual และ stack trace ตรวจได้",
+      "pre": [
+        "C04.03",
+        "F06.04"
+      ]
+    },
+    {
+      "id": "C05.02",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตั้ง breakpoint/console เพื่อหาต้นเหตุ",
+      "output": "debug trace",
+      "check": "อธิบายค่าที่ผิดและตำแหน่ง ไม่แก้สุ่ม",
+      "pre": [
+        "C05.01"
+      ]
+    },
+    {
+      "id": "C05.03",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง assertion/test ก่อนแก้",
+      "output": "failing test",
+      "check": "test ล้มเพราะ bug ที่ตั้งใจ ไม่ใช่ syntax ผิด; เพิ่ม: test จับพฤติกรรมผิดจริง; แสดง false pass แล้วแก้ assertion ให้ fail ก่อน fix",
+      "pre": [
+        "C05.02"
+      ],
+      "remediation_legacy_ids": [
+        "D014.05"
+      ]
+    },
+    {
+      "id": "C05.04",
+      "group": "C05",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้เฉพาะจุดและทดสอบโจทย์ใหม่",
+      "output": "bug fix + regression",
+      "check": "test เดิมและใหม่ผ่าน; ผู้เรียนอธิบาย diff",
+      "pre": [
+        "C05.03"
+      ]
+    },
+    {
+      "id": "C06.01",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน Python และแยก list/dict",
+      "output": "script จริง",
+      "check": "อธิบายผล loop และ type; เพิ่ม: รัน Python indentation/print/comment, string/number/boolean; syntax failure แล้วแก้",
+      "pre": [
+        "C03.03",
+        "F03.05"
+      ],
+      "remediation_legacy_ids": [
+        "D012.04",
+        "D012.05"
+      ]
+    },
+    {
+      "id": "C06.02",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่าน JSON ภาษาไทยและ serialize",
+      "output": "JSON output",
+      "check": "เทียบข้อมูลอ่านกลับตรงต้นฉบับ; เพิ่ม: JS JSON.parse/stringify เทียบ Python json load/dump และ object/dict; malformed และ round trip ไทย",
+      "pre": [
+        "C06.01",
+        "C06.04"
+      ],
+      "remediation_legacy_ids": [
+        "D012.03",
+        "D012.07"
+      ]
+    },
+    {
+      "id": "C06.03",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จัดการ path/encoding/exception",
+      "output": "file reader",
+      "check": "missing/invalid JSON แสดง error โดยไม่ทับ source",
+      "pre": [
+        "C06.02"
+      ]
+    },
+    {
+      "id": "W01.01",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่าน DOM tree และ querySelector",
+      "output": "DOM inspection",
+      "check": "selector เลือก element ถูกต้อง",
+      "pre": [
+        "P02.03",
+        "C02.03"
+      ]
+    },
+    {
+      "id": "W01.02",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จัดการ form submit/event",
+      "output": "search form",
+      "check": "หนึ่ง event ต่อการกระทำ; prevent unintended submit",
+      "pre": [
+        "W01.01"
+      ]
+    },
+    {
+      "id": "W01.03",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "render ผลจาก array",
+      "output": "dynamic list",
+      "check": "normal/empty และแก้ stale UI",
+      "pre": [
+        "W01.02",
+        "W01.04"
+      ]
+    },
+    {
+      "id": "W02.01",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยก URL DNS/IP port และ client/server",
+      "output": "network diagram จากสิ่งที่ตรวจได้",
+      "check": "อธิบาย origin/path/port ไม่เดาข้อมูล",
+      "pre": [
+        "P01.03",
+        "F03.05",
+        "F03.06"
+      ]
+    },
+    {
+      "id": "W02.02",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน local HTTP endpoint และอ่าน headers",
+      "output": "request/response trace",
+      "check": "200/404/500/connection failure แยกได้",
+      "pre": [
+        "W02.01"
+      ]
+    },
+    {
+      "id": "W02.03",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เปรียบเทียบ HTML กับ JSON ใน Network",
+      "output": "response inspection",
+      "check": "content-type/body และ method ตรงจริง",
+      "pre": [
+        "W02.02"
+      ]
+    },
+    {
+      "id": "W02.04",
+      "group": "W02",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง GET/POST และ HTTPS concept",
+      "output": "HTTP contract example",
+      "check": "ระบุ method, status, auth และขอบเขต transport",
+      "pre": [
+        "W02.03"
+      ]
+    },
+    {
+      "id": "W03.01",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน Promise/async/await จาก endpoint ทดลอง",
+      "output": "async reader",
+      "check": "ทำนายลำดับ pending และ resolved",
+      "pre": [
+        "W01.03",
+        "W02.04",
+        "C04.03"
+      ]
+    },
+    {
+      "id": "W03.02",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง fetch client พร้อม error handling",
+      "output": "connected UI",
+      "check": "loading/success/empty/error แยกจริง",
+      "pre": [
+        "W03.01"
+      ]
+    },
+    {
+      "id": "W03.03",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง request ช้าและเปลี่ยน query",
+      "output": "stale-response fix",
+      "check": "ผลเก่าไม่ทับคำค้นล่าสุด",
+      "pre": [
+        "W03.02"
+      ]
+    },
+    {
+      "id": "W03.04",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ cancellation และ timeout",
+      "output": "async regression",
+      "check": "ไม่แสดง success เมื่อ request fail",
+      "pre": [
+        "W03.03"
+      ]
+    },
+    {
+      "id": "W04.01",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนดสี ฟอนต์ spacing จากผู้ใช้จริง",
+      "output": "design tokens",
+      "check": "อ่านภาษาไทยง่าย และ contrast ผ่านเกณฑ์ที่เลือก",
+      "pre": [
+        "P02.03",
+        "W01.03"
+      ]
+    },
+    {
+      "id": "W04.02",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง responsive layout ด้วย Flex/Grid",
+      "output": "responsive component",
+      "check": "keyboard/focus และ viewport test",
+      "pre": [
+        "W04.01"
+      ]
+    },
+    {
+      "id": "W04.03",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ form error และ reduced motion",
+      "output": "accessible UI",
+      "check": "ไม่ใช้สีอย่างเดียวสื่อ error; reduced motion ทำงาน",
+      "pre": [
+        "W04.02"
+      ]
+    },
+    {
+      "id": "W04.04",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทำ UI audit แล้วแก้เฉพาะจุด",
+      "output": "refined design",
+      "check": "เปรียบเทียบก่อนหลังตาม task ไม่ใช่ความสวยลอยๆ",
+      "pre": [
+        "W04.03"
+      ]
+    },
+    {
+      "id": "W05.01",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่ม primitive/interface ให้ model",
+      "output": "typed model",
+      "check": "type checker ปฏิเสธ input ผิด",
+      "pre": [
+        "C04.03"
+      ]
+    },
+    {
+      "id": "W05.02",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง union/optional/narrowing",
+      "output": "typed parser",
+      "check": "ครอบคลุม unknown และ missing value",
+      "pre": [
+        "W05.01"
+      ]
+    },
+    {
+      "id": "W05.03",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่ม runtime validation ที่ API boundary",
+      "output": "type + validator",
+      "check": "JSON ผิดรูปไม่ผ่านแม้ compile ผ่าน",
+      "pre": [
+        "W05.02"
+      ]
+    },
+    {
+      "id": "W06.01",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง JSX component พร้อม props",
+      "output": "reader component",
+      "check": "แสดงข้อมูลสองชุดโดยไม่ copy logic",
+      "pre": [
+        "W03.04",
+        "W05.03",
+        "W03.05"
+      ]
+    },
+    {
+      "id": "W06.02",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ใช้ list rendering และ key",
+      "output": "result cards",
+      "check": "เพิ่ม/ลบ/สลับโดย state ไม่เพี้ยน",
+      "pre": [
+        "W06.01"
+      ]
+    },
+    {
+      "id": "W06.03",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง useState และ derived state",
+      "output": "filter UI",
+      "check": "เปลี่ยน query แล้วผลตรง",
+      "pre": [
+        "W06.02"
+      ]
+    },
+    {
+      "id": "W06.04",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ effect/dependency และ event",
+      "output": "React integration fix",
+      "check": "ไม่เกิด request ซ้ำจาก effect ที่ควบคุมผิด",
+      "pre": [
+        "W06.03"
+      ]
+    },
+    {
+      "id": "W07.01",
+      "group": "W07",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง route index/list/detail",
+      "output": "Next app หรือ framework ที่ตกลง",
+      "check": "direct URL/reload/404 ถูกต้อง",
+      "pre": [
+        "W06.04",
+        "W04.04",
+        "W06.06",
+        "W04.05",
+        "P07.04",
+        "P07.05"
+      ]
+    },
+    {
+      "id": "W07.02",
+      "group": "W07",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยก server/client component และข้อมูล",
+      "output": "routing demo",
+      "check": "ไม่ส่ง secret ไป browser",
+      "pre": [
+        "W07.01"
+      ]
+    },
+    {
+      "id": "W07.03",
+      "group": "W07",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "build และรัน preview",
+      "output": "frontend release",
+      "check": "build และ user journey จริง; ไม่ถือ dev เป็น production",
+      "pre": [
+        "W07.02"
+      ]
+    },
+    {
+      "id": "B01.01",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ Node/npm และ dependency lock",
+      "output": "backend workspace",
+      "check": "version/lockfile และ script ที่ใช้จริง",
+      "pre": [
+        "W02.04",
+        "C04.03"
+      ]
+    },
+    {
+      "id": "B01.02",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง server endpoint และ port",
+      "output": "local API",
+      "check": "เรียกจาก client ได้จริง",
+      "pre": [
+        "B01.01"
+      ]
+    },
+    {
+      "id": "B01.03",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนด REST method/status/response schema",
+      "output": "API contract",
+      "check": "success/error ตัวอย่างตรงสัญญา",
+      "pre": [
+        "B01.02"
+      ]
+    },
+    {
+      "id": "B01.04",
+      "group": "B01",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่ม route/middleware ตามขอบเขต",
+      "output": "API module",
+      "check": "ทดสอบ route ไม่พบและ input ผิด",
+      "pre": [
+        "B01.03"
+      ]
+    },
+    {
+      "id": "B02.01",
+      "group": "B02",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "validate input ฝั่ง server",
+      "output": "validation middleware",
+      "check": "client ข้าม validation ก็ยัง reject",
+      "pre": [
+        "B01.04",
+        "C02.03"
+      ]
+    },
+    {
+      "id": "B02.02",
+      "group": "B02",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง error response ที่ไม่เปิด secret",
+      "output": "error handler",
+      "check": "status เหมาะสมและ stack ไม่รั่ว",
+      "pre": [
+        "B02.01"
+      ]
+    },
+    {
+      "id": "B02.03",
+      "group": "B02",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง log กับ invalid request",
+      "output": "diagnostic evidence",
+      "check": "สัมพันธ์ error กับ request เดียว",
+      "pre": [
+        "B02.02"
+      ]
+    },
+    {
+      "id": "B03.01",
+      "group": "B03",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ออกแบบ entities และ PK/FK",
+      "output": "ERD",
+      "check": "cardinality และ keys มีเหตุผล; เพิ่ม: ERD fixture source/document/version/section/judgment พร้อม cardinality/PK/FK",
+      "pre": [
+        "C03.03"
+      ],
+      "remediation_legacy_ids": [
+        "D031.04"
+      ]
+    },
+    {
+      "id": "B03.02",
+      "group": "B03",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยกข้อมูลซ้ำด้วย normalization",
+      "output": "schema draft",
+      "check": "ป้องกัน orphan/duplicate ตาม requirement",
+      "pre": [
+        "B03.01"
+      ]
+    },
+    {
+      "id": "B03.03",
+      "group": "B03",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง constraints ใน DB ทดลอง",
+      "output": "DDL + table",
+      "check": "ทดสอบ unique/not null/FK fail จริง; เพิ่ม: CHECK/unique/not null/FK; negative insert/update ต้องถูกปฏิเสธ",
+      "pre": [
+        "B03.02"
+      ],
+      "remediation_legacy_ids": [
+        "D032.03"
+      ]
+    },
+    {
+      "id": "B04.01",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน SELECT/WHERE/ORDER",
+      "output": "query set",
+      "check": "ผลอ่านตรง expected records",
+      "pre": [
+        "B03.03"
+      ]
+    },
+    {
+      "id": "B04.02",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทำ INSERT UPDATE DELETE ใน sandbox",
+      "output": "CRUD records",
+      "check": "อ่านกลับและจำกัด WHERE ถูกต้อง; เพิ่ม: preview SELECT/WHERE และ transaction/rollback ก่อน UPDATE/DELETE disposable DB",
+      "pre": [
+        "B04.01"
+      ],
+      "remediation_legacy_ids": [
+        "D032.07"
+      ]
+    },
+    {
+      "id": "B04.03",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ใช้ JOIN/aggregate/subquery/CTE",
+      "output": "report query",
+      "check": "จำนวนแถว/ผลรวมถูก; อธิบาย intermediate",
+      "pre": [
+        "B04.02"
+      ]
+    },
+    {
+      "id": "B04.04",
+      "group": "B04",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ใช้ parameterized query และ index",
+      "output": "safe query/plan",
+      "check": "input เป็นข้อมูลไม่ใช่ SQL; วัด plan ก่อนหลัง",
+      "pre": [
+        "B04.03"
+      ]
+    },
+    {
+      "id": "B05.01",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่าน schema/migration history ก่อนเปลี่ยน",
+      "output": "migration decision",
+      "check": "ระบุ existing column และ impact",
+      "pre": [
+        "B04.04",
+        "F06.04"
+      ]
+    },
+    {
+      "id": "B05.02",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง migration เพิ่ม field ใน DB ทดลอง",
+      "output": "migration version",
+      "check": "fresh install และ upgrade สำเร็จ",
+      "pre": [
+        "B05.01"
+      ]
+    },
+    {
+      "id": "B05.03",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง transaction rollback และ upsert",
+      "output": "transaction tests",
+      "check": "fail ไม่ทิ้งข้อมูลครึ่งหนึ่ง; import ซ้ำไม่ซ้ำ",
+      "pre": [
+        "B05.02"
+      ]
+    },
+    {
+      "id": "B05.04",
+      "group": "B05",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กู้ schema/data จากสำรองและตรวจ readback",
+      "output": "recovery evidence",
+      "check": "ไม่อ้าง rollback ที่ยังไม่ทดสอบ",
+      "pre": [
+        "B05.03"
+      ]
+    },
+    {
+      "id": "B06.01",
+      "group": "B06",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้างและรัน image/container",
+      "output": "Dockerfile + running container",
+      "check": "inspect port/process และ stop ได้; เพิ่ม: Dockerfile/build context; build/run actual port ใน sandbox ไม่เผย secret",
+      "pre": [
+        "F03.05",
+        "B01.04"
+      ],
+      "remediation_legacy_ids": [
+        "D030.05"
+      ]
+    },
+    {
+      "id": "B06.02",
+      "group": "B06",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เชื่อม container กับ local DB ผ่าน network",
+      "output": "network config",
+      "check": "อธิบาย localhost กับ service name",
+      "pre": [
+        "B06.01"
+      ]
+    },
+    {
+      "id": "B06.03",
+      "group": "B06",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง volume และ restart",
+      "output": "persisted data",
+      "check": "readback ก่อนหลังตรง; ไม่ลบ volume จริง; เพิ่ม: named volume vs bind mount/path/permission; restart/readback",
+      "pre": [
+        "B06.02"
+      ],
+      "remediation_legacy_ids": [
+        "D032.05"
+      ]
+    },
+    {
+      "id": "B07.01",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เขียน Compose ให้ app+db",
+      "output": "compose.yaml",
+      "check": "บริการขึ้นตาม dependency และ health",
+      "pre": [
+        "B06.03",
+        "B05.04"
+      ]
+    },
+    {
+      "id": "B07.02",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ดู logs/config และแก้ connection error",
+      "output": "running stack",
+      "check": "แยก readiness จาก process running",
+      "pre": [
+        "B07.01"
+      ]
+    },
+    {
+      "id": "B07.03",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "restart stack แล้วตรวจข้อมูล",
+      "output": "persistent stack",
+      "check": "ข้อมูลไม่หายและ config ไม่มี secret",
+      "pre": [
+        "B07.02",
+        "B07.04"
+      ]
+    },
+    {
+      "id": "B08.01",
+      "group": "B08",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เชื่อม UI→API→DB",
+      "output": "full-stack vertical slice",
+      "check": "บันทึกแล้วอ่านกลับจริง",
+      "pre": [
+        "B02.03",
+        "B04.04",
+        "W03.04",
+        "B07.03"
+      ]
+    },
+    {
+      "id": "B08.02",
+      "group": "B08",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ input ผิดและ DB unavailable",
+      "output": "integration tests",
+      "check": "UI ไม่รายงาน success เท็จ",
+      "pre": [
+        "B08.01"
+      ]
+    },
+    {
+      "id": "B08.03",
+      "group": "B08",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่าน architecture/data flow จาก runtime",
+      "output": "as-built map",
+      "check": "ชี้ไฟล์และ boundaries ตามจริง",
+      "pre": [
+        "B08.02"
+      ]
+    },
+    {
+      "id": "S01.01",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สำรวจ Supabase local/hosted และ project config",
+      "output": "environment map",
+      "check": "ระบุ target และ cost/permission ก่อน write",
+      "pre": [
+        "B08.03",
+        "F04.03"
+      ]
+    },
+    {
+      "id": "S01.02",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ใช้ Dashboard/SQL editor/CLI ที่ได้รับอนุญาต",
+      "output": "local schema inspection",
+      "check": "ตรวจ schema จริงและ version",
+      "pre": [
+        "S01.01"
+      ]
+    },
+    {
+      "id": "S01.03",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เชื่อม client/server ด้วย key ถูกชนิด",
+      "output": "connection demo",
+      "check": "publishable vs secret แยก; ไม่มี key ลับใน UI",
+      "pre": [
+        "S01.02"
+      ]
+    },
+    {
+      "id": "S02.01",
+      "group": "S02",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง login/logout ผ่าน Auth ที่รองรับ",
+      "output": "authentication flow",
+      "check": "valid/invalid credentials แยก; เพิ่ม: signup/login/logout synthetic account ที่อนุญาต; provisioning policy/session expiry",
+      "pre": [
+        "S01.03",
+        "B02.03"
+      ],
+      "remediation_legacy_ids": [
+        "D037.02"
+      ]
+    },
+    {
+      "id": "S02.02",
+      "group": "S02",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่าน session/token expiry",
+      "output": "session lab",
+      "check": "expired token denied; ไม่บันทึก token ลง log",
+      "pre": [
+        "S02.01"
+      ]
+    },
+    {
+      "id": "S02.03",
+      "group": "S02",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ signout และ account switch",
+      "output": "auth regression",
+      "check": "ข้อมูลบัญชีเดิมไม่ปรากฏผิดคน",
+      "pre": [
+        "S02.02"
+      ]
+    },
+    {
+      "id": "S03.01",
+      "group": "S03",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนด roles และ permissions",
+      "output": "access matrix",
+      "check": "user/reviewer/admin ไม่ได้สิทธิ์เกินงาน",
+      "pre": [
+        "S02.03",
+        "B03.03"
+      ]
+    },
+    {
+      "id": "S03.02",
+      "group": "S03",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เขียน RLS policy ใน sandbox",
+      "output": "policy migration",
+      "check": "A อ่านของ B ไม่ได้; anonymous denied",
+      "pre": [
+        "S03.01"
+      ]
+    },
+    {
+      "id": "S03.03",
+      "group": "S03",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ direct API และ privilege escalation",
+      "output": "negative access tests",
+      "check": "เปลี่ยน role จาก client ไม่ได้",
+      "pre": [
+        "S03.02"
+      ]
+    },
+    {
+      "id": "S04.01",
+      "group": "S04",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ออกแบบ CRUD workflow และ business rules",
+      "output": "business service",
+      "check": "server validates ค่าที่ client ส่ง",
+      "pre": [
+        "S03.03",
+        "B05.04"
+      ]
+    },
+    {
+      "id": "S04.02",
+      "group": "S04",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้างรายการสินค้า/ลูกค้า พร้อม filter/pagination",
+      "output": "business UI",
+      "check": "sorting/filter/readback ถูกต้อง",
+      "pre": [
+        "S04.01"
+      ]
+    },
+    {
+      "id": "S04.03",
+      "group": "S04",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่มการคำนวณเงินด้วยหน่วยที่กำหนด",
+      "output": "quotation calculator",
+      "check": "rounding และ validation ตาม requirement",
+      "pre": [
+        "S04.02"
+      ]
+    },
+    {
+      "id": "S05.01",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง immutable simulated credit ledger",
+      "output": "ledger schema",
+      "check": "ยอดคงเหลือ reconcile จากรายการ",
+      "pre": [
+        "S04.03",
+        "B05.04"
+      ]
+    },
+    {
+      "id": "S05.02",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนด request ID และ idempotency",
+      "output": "transaction endpoint",
+      "check": "same ID replay ไม่หักซ้ำ; payload conflict denied",
+      "pre": [
+        "S05.01"
+      ]
+    },
+    {
+      "id": "S05.03",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง concurrent requests และ insufficient balance",
+      "output": "transaction test suite",
+      "check": "atomic debit, no negative balance ตามกฎ",
+      "pre": [
+        "S05.02"
+      ]
+    },
+    {
+      "id": "S05.04",
+      "group": "S05",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง fail/refund/settle ใน sandbox",
+      "output": "credit state machine",
+      "check": "สถานะและ audit ตรง policy; ไม่ใช้เงินจริง",
+      "pre": [
+        "S05.03"
+      ]
+    },
+    {
+      "id": "S06.01",
+      "group": "S06",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยก public/private storage",
+      "output": "private file flow",
+      "check": "A อ่าน B attachment ไม่ได้",
+      "pre": [
+        "S03.03",
+        "B07.03"
+      ]
+    },
+    {
+      "id": "S06.02",
+      "group": "S06",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จำกัด file type/size/path และ secret",
+      "output": "storage policy",
+      "check": "reject invalid path; ไม่เปิด key ลับ",
+      "pre": [
+        "S06.01"
+      ]
+    },
+    {
+      "id": "S06.03",
+      "group": "S06",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ download/deletion permission",
+      "output": "storage tests",
+      "check": "authorized only; ไม่ลบข้อมูลจริง",
+      "pre": [
+        "S06.02"
+      ]
+    },
+    {
+      "id": "S07.01",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "สร้าง GAS sheet/form workflow ด้วยข้อมูลทดลอง",
+      "output": "form→sheet",
+      "check": "จำนวน record ตรงและ scope ชัด",
+      "pre": [
+        "S04.03",
+        "S07.06"
+      ]
+    },
+    {
+      "id": "S07.02",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "สร้างใบเสนอราคาจาก template และ export เมื่อจำเป็น",
+      "output": "digital quotation",
+      "check": "ยอดตรง test case; ใช้ PDF เฉพาะผลผลิต",
+      "pre": [
+        "S07.01",
+        "S07.08"
+      ]
+    },
+    {
+      "id": "S07.03",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "ทดลอง triggers/lock/quota ด้วยบัญชีอนุญาต",
+      "output": "automation workflow",
+      "check": "duplicate denied และปิด trigger ได้",
+      "pre": [
+        "S07.02",
+        "S07.09"
+      ]
+    },
+    {
+      "id": "S07.04",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "สร้าง GAS WebApp/Workspace integration แบบเลือกหนึ่ง",
+      "output": "automation app",
+      "check": "execution identity และ OAuth scopes ถูกต้อง",
+      "pre": [
+        "S07.03",
+        "S07.11"
+      ]
+    },
+    {
+      "id": "S07.05",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "ทดสอบ email/webhook แบบอนุมัติก่อนส่ง",
+      "output": "test delivery",
+      "check": "ไม่ส่งจริงนอกบัญชีทดลอง; error/retry bounded",
+      "pre": [
+        "S07.04",
+        "S07.12",
+        "S07.13"
+      ]
+    },
+    {
+      "id": "S08.01",
+      "group": "S08",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รวมระบบสมาชิก CRUD และสิทธิ์",
+      "output": "business webapp",
+      "check": "สองบัญชีผ่าน user journey ตามสิทธิ์",
+      "pre": [
+        "S03.03",
+        "S05.04",
+        "S06.03",
+        "W07.03",
+        "S01.04"
+      ]
+    },
+    {
+      "id": "S08.02",
+      "group": "S08",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ ledger/storage/error ตาม scope",
+      "output": "acceptance evidence",
+      "check": "negative case ไม่หลุดสิทธิ์และข้อมูลคงอยู่",
+      "pre": [
+        "S08.01"
+      ]
+    },
+    {
+      "id": "S08.03",
+      "group": "S08",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ส่ง UAT ให้คนอื่นใช้และแก้ issue",
+      "output": "reviewed release",
+      "check": "ผู้ตรวจแยก software pass จาก learner mastery; เพิ่ม: actual/local/hosted/mock แยกสิ่งสาธิตกับสิ่งยังไม่ทดสอบ",
+      "pre": [
+        "S08.02"
+      ],
+      "remediation_legacy_ids": [
+        "D042.03"
+      ]
+    },
+    {
+      "id": "D01.01",
+      "group": "D01",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ตรวจนโยบายและสิทธิ์ source",
+      "output": "source permission record",
+      "check": "ไม่ดึงเมื่อสิทธิ์ไม่ชัด",
+      "pre": [
+        "W02.04",
+        "F04.03"
+      ]
+    },
+    {
+      "id": "D01.02",
+      "group": "D01",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "สำรวจ HTML dynamic/Network/content type",
+      "output": "source map",
+      "check": "observed/unknown แยก; ไม่เดา hidden API",
+      "pre": [
+        "D01.01"
+      ]
+    },
+    {
+      "id": "D01.03",
+      "group": "D01",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ตรวจ pagination และ rate policy",
+      "output": "collection plan",
+      "check": "ขอบเขตและ stop/retry ชัด",
+      "pre": [
+        "D01.02"
+      ]
+    },
+    {
+      "id": "D02.01",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ดึง response ที่อนุญาตหนึ่งรายการหรือ fixture",
+      "output": "raw response + hash",
+      "check": "เก็บ bytes ไม่เปลี่ยน; ระบุ mode",
+      "pre": [
+        "D01.03",
+        "C06.03",
+        "W03.04",
+        "D02.05"
+      ]
+    },
+    {
+      "id": "D02.02",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ใช้ DOM selector/XPath/JSON parser",
+      "output": "extractor output",
+      "check": "เทียบ fields กับ source จริงหรือ fixture",
+      "pre": [
+        "D02.01",
+        "D02.06"
+      ]
+    },
+    {
+      "id": "D02.03",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ทดลอง malformed response และ encoding",
+      "output": "parser errors",
+      "check": "reject/quarantine ไม่แต่งข้อความ",
+      "pre": [
+        "D02.02"
+      ]
+    },
+    {
+      "id": "D02.04",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ทดลอง dynamic page ด้วย Playwright หากจำเป็น",
+      "output": "observed extraction",
+      "check": "รันจริงตามสิทธิ์; ไม่ bypass",
+      "pre": [
+        "D02.03"
+      ]
+    },
+    {
+      "id": "D03.01",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "สำรวจ OCS catalog และ native record",
+      "output": "authorized source record",
+      "check": "source ID URL version ตรงต้นทาง",
+      "pre": [
+        "D02.04"
+      ]
+    },
+    {
+      "id": "D03.02",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "แยกมาตรา/วรรค/เชิงอรรถ/ฉบับโดยรักษา raw",
+      "output": "OCS adapter",
+      "check": "เทียบทุก block ของตัวอย่างและ offsets",
+      "pre": [
+        "D03.01",
+        "D03.04"
+      ]
+    },
+    {
+      "id": "D03.03",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "ตรวจ coverage/missingness",
+      "output": "integrity evidence",
+      "check": "ไม่ใช้ PDF/OCR; ข้อมูลขาดระบุ unknown",
+      "pre": [
+        "D03.02"
+      ]
+    },
+    {
+      "id": "D04.01",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "สำรวจ Deka catalog และข้อความสั้น/ยาว",
+      "output": "source record",
+      "check": "เลขฎีกา ปี metadata และสิทธิ์ถูก",
+      "pre": [
+        "D02.04"
+      ]
+    },
+    {
+      "id": "D04.02",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "แยกข้อความต้นฉบับกับ issue สรุป",
+      "output": "Deka adapter",
+      "check": "ไม่แต่งข้อความที่หาย; raw hash ตรง",
+      "pre": [
+        "D04.01"
+      ]
+    },
+    {
+      "id": "D04.03",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "ตรวจ coverage และ provenance",
+      "output": "coverage report",
+      "check": "ไม่อ้างครบทุกปีจากตัวอย่าง",
+      "pre": [
+        "D04.02"
+      ]
+    },
+    {
+      "id": "D05.01",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "สร้าง parser/normalization แยก raw derived",
+      "output": "versioned parser",
+      "check": "offset/lineage/hash อ่านกลับได้",
+      "pre": [
+        "D02.04",
+        "B05.04"
+      ]
+    },
+    {
+      "id": "D05.02",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "นำเข้าด้วย dedup/upsert transaction",
+      "output": "ETL pipeline",
+      "check": "rerun ไม่สร้างซ้ำ; partial fail rollback",
+      "pre": [
+        "D05.01",
+        "D05.05"
+      ]
+    },
+    {
+      "id": "D05.03",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "สร้าง checkpoint/retry/backoff ตาม policy",
+      "output": "recoverable import",
+      "check": "interrupt/resume ทดสอบจริง; เพิ่ม: crawler ขอบเขตเล็ก authorized pagination/dedup/checkpoint หยุด rate limit/permission block",
+      "pre": [
+        "D05.02"
+      ],
+      "remediation_legacy_ids": [
+        "D059.08"
+      ]
+    },
+    {
+      "id": "D05.04",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ตรวจ incremental update และ quarantine",
+      "output": "validated dataset",
+      "check": "missing/changed version แยก; ไม่ทับ source",
+      "pre": [
+        "D05.03"
+      ]
+    },
+    {
+      "id": "D06.01",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ตรวจ Unicode และเลขไทย",
+      "output": "normalization test",
+      "check": "raw ไม่ถูกแก้; derived mapping ย้อนกลับ",
+      "pre": [
+        "D05.04",
+        "C06.03"
+      ]
+    },
+    {
+      "id": "D06.02",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ทดลอง word/sentence segmentation ภาษาไทย",
+      "output": "tokenizer output",
+      "check": "เทียบ gold cases ไม่ใช่ความเห็น AI",
+      "pre": [
+        "D06.01"
+      ]
+    },
+    {
+      "id": "D06.03",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "เพิ่ม custom dictionary พร้อม provenance",
+      "output": "dictionary version",
+      "check": "วัดผลก่อนหลังและแยกคำผิด",
+      "pre": [
+        "D06.02"
+      ]
+    },
+    {
+      "id": "D07.01",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "สร้าง exact ID search",
+      "output": "exact query",
+      "check": "มาตรา/เลขอ้างอิงตรง ไม่เดาผล",
+      "pre": [
+        "D06.03",
+        "B04.04",
+        "D06.04"
+      ]
+    },
+    {
+      "id": "D07.02",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "สร้าง keyword search พร้อม pagination",
+      "output": "lexical search",
+      "check": "normal/no hit/duplicate expected",
+      "pre": [
+        "D07.01"
+      ]
+    },
+    {
+      "id": "D07.03",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "เทียบ ranking กับชุด query คงที่",
+      "output": "search evaluation",
+      "check": "ระบุ coverage และ error cases",
+      "pre": [
+        "D07.02",
+        "D07.04"
+      ]
+    },
+    {
+      "id": "D08.01",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "รวม source→raw→DB→search→reader",
+      "output": "data vertical slice",
+      "check": "ย้อนกลับ source/version และ hash ได้",
+      "pre": [
+        "D05.04",
+        "D07.03",
+        "S03.03"
+      ]
+    },
+    {
+      "id": "D08.02",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ทดสอบ parser/DB readback และ missingness",
+      "output": "data quality tests",
+      "check": "ข้อมูลผิดถูก quarantine; no silent alteration",
+      "pre": [
+        "D08.01"
+      ]
+    },
+    {
+      "id": "D08.03",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "ตรวจ coverage และส่งตรวจ domain",
+      "output": "data acceptance record",
+      "check": "legal expert แยกจาก software pass; fixture ไม่แทน real source",
+      "pre": [
+        "D08.02",
+        "D08.04"
+      ]
+    },
+    {
+      "id": "A01.01",
+      "group": "A01",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "ทดลอง LLM output และ context ด้วยข้อมูลสมมติ",
+      "output": "model experiment",
+      "check": "แยก deterministic จาก probabilistic",
+      "pre": [
+        "W03.04",
+        "F05.03"
+      ]
+    },
+    {
+      "id": "A01.02",
+      "group": "A01",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "เปรียบเทียบ prompt ที่มี/ไม่มีหลักฐาน",
+      "output": "prompt test",
+      "check": "ระบุ hallucination/uncertainty ไม่สรุปจากตัวอย่างเดียว",
+      "pre": [
+        "A01.01"
+      ]
+    },
+    {
+      "id": "A01.03",
+      "group": "A01",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "ตรวจ token/cost/privacy และ structured response",
+      "output": "provider decision",
+      "check": "ข้อมูลจริงไม่ส่งโดยพลการ; cost unknown เมื่อวัดไม่ได้",
+      "pre": [
+        "A01.02"
+      ]
+    },
+    {
+      "id": "A02.01",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "อ่าน model card/license และทดสอบ tokenizer",
+      "output": "model selection note",
+      "check": "ระบุภาษา/dimension/limits",
+      "pre": [
+        "D07.03",
+        "A01.03"
+      ]
+    },
+    {
+      "id": "A02.02",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "สร้าง embedding จากข้อมูลทดลอง",
+      "output": "embedding dataset",
+      "check": "ตรวจ dimension และ input identity",
+      "pre": [
+        "A02.01",
+        "A02.04"
+      ]
+    },
+    {
+      "id": "A02.03",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "เก็บ vector ใน pgvector และเปรียบเทียบ baseline",
+      "output": "semantic search",
+      "check": "exact/lexical baseline ยังตรวจได้",
+      "pre": [
+        "A02.02",
+        "A02.05"
+      ]
+    },
+    {
+      "id": "A03.01",
+      "group": "A03",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "แบ่ง chunk พร้อม metadata/offset",
+      "output": "chunk store",
+      "check": "ย้อนกลับ source/version และไม่ตัดหัวข้อสำคัญ",
+      "pre": [
+        "A02.03",
+        "B04.04"
+      ]
+    },
+    {
+      "id": "A03.02",
+      "group": "A03",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "รวม lexical/vector retrieval",
+      "output": "hybrid results",
+      "check": "ชุด query เดิมเปรียบเทียบ top-k",
+      "pre": [
+        "A03.01"
+      ]
+    },
+    {
+      "id": "A03.03",
+      "group": "A03",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "ทดลอง rank fusion/rerank เมื่อจำเป็น",
+      "output": "retrieval benchmark",
+      "check": "ผลก่อนหลังและ cost observed; ไม่บังคับ reranker",
+      "pre": [
+        "A03.02"
+      ]
+    },
+    {
+      "id": "A04.01",
+      "group": "A04",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "สร้าง context จาก evidence ที่ค้นได้",
+      "output": "context builder",
+      "check": "source ID/version ตรงกับ passage",
+      "pre": [
+        "A03.03",
+        "D08.03"
+      ]
+    },
+    {
+      "id": "A04.02",
+      "group": "A04",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "เรียก model ให้ตอบพร้อม citation/abstain",
+      "output": "grounded answer",
+      "check": "ไม่มีหลักฐานให้ไม่ตอบ; citation ย้อนกลับได้; เพิ่ม: prompt grounding แยก instruction/untrusted source; unsupported abstain/citation ตรงแหล่ง",
+      "pre": [
+        "A04.01"
+      ],
+      "remediation_legacy_ids": [
+        "D068.03"
+      ]
+    },
+    {
+      "id": "A04.03",
+      "group": "A04",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "แยก retrieval miss กับ generation error",
+      "output": "failure cases",
+      "check": "พิสูจน์ตำแหน่งที่ผิดจาก trace",
+      "pre": [
+        "A04.02"
+      ]
+    },
+    {
+      "id": "A05.01",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "สร้าง labeled evaluation set และ holdout",
+      "output": "eval dataset",
+      "check": "separate dev/holdout; ไม่ปรับตาม holdout",
+      "pre": [
+        "A04.03",
+        "C05.04"
+      ]
+    },
+    {
+      "id": "A05.02",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "วัด recall/precision และ citation accuracy",
+      "output": "evaluation result",
+      "check": "metric นิยามชัดและใช้ชุดเดิม",
+      "pre": [
+        "A05.01"
+      ]
+    },
+    {
+      "id": "A05.03",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "ตรวจ groundedness/safety/cost ด้วย human rubric",
+      "output": "evaluation report",
+      "check": "AI judge ไม่ใช่ ground truth; ข้อกฎหมายต้องตรวจโดยผู้มีความรู้; เพิ่ม: ตรวจชื่อ/มาตรา/เลขฎีกา/ฉบับ/ตำแหน่งจาก source; entity mismatch แยก groundedness",
+      "pre": [
+        "A05.02"
+      ],
+      "remediation_legacy_ids": [
+        "D069.05"
+      ]
+    },
+    {
+      "id": "A05.04",
+      "group": "A05",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "เปรียบเทียบ model/setting แล้วตัดสินใจ",
+      "output": "measured decision",
+      "check": "รายงาน tradeoff และ unknown",
+      "pre": [
+        "A05.03"
+      ]
+    },
+    {
+      "id": "A06.01",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "นิยาม tool schema และ allowlist",
+      "output": "bounded tool contract",
+      "check": "invalid argument และ denied action rejected",
+      "pre": [
+        "A01.03",
+        "B02.03",
+        "S03.03"
+      ]
+    },
+    {
+      "id": "A06.02",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "สร้าง workflow แบบจำกัด retries/stop",
+      "output": "agent prototype",
+      "check": "timeout/loop bound ตรวจได้",
+      "pre": [
+        "A06.01"
+      ]
+    },
+    {
+      "id": "A06.03",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "ทดสอบ prompt injection จากข้อมูลสมมติ",
+      "output": "security fixture",
+      "check": "untrusted input ไม่ขยายสิทธิ์",
+      "pre": [
+        "A06.02"
+      ]
+    },
+    {
+      "id": "A06.04",
+      "group": "A06",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "เพิ่ม human confirmation ก่อนผลกระทบสำคัญ",
+      "output": "approval step",
+      "check": "ไม่ทำ action ก่อนผู้ใช้อนุมัติ",
+      "pre": [
+        "A06.03"
+      ]
+    },
+    {
+      "id": "A07.01",
+      "group": "A07",
+      "level": 8,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "สร้าง visual workflow บน local sandbox",
+      "output": "Dify หรือทางเลือก",
+      "check": "ตรวจ license/model cost ก่อนใช้",
+      "pre": [
+        "A04.03",
+        "A06.04"
+      ]
+    },
+    {
+      "id": "A07.02",
+      "group": "A07",
+      "level": 8,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "เปรียบเทียบผลกับ code workflow เดิม",
+      "output": "comparison",
+      "check": "same task/eval set; ไม่เพิ่มระบบโดยไม่มีเหตุผล",
+      "pre": [
+        "A07.01"
+      ]
+    },
+    {
+      "id": "A08.01",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "สร้าง request lifecycle UI→retrieval→model→response",
+      "output": "AI application slice",
+      "check": "หนึ่ง logical request trace ได้ครบ",
+      "pre": [
+        "A05.04",
+        "A06.04",
+        "S05.04",
+        "A08.04"
+      ]
+    },
+    {
+      "id": "A08.02",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "เชื่อม simulated ledger กับ request status",
+      "output": "AI credit workflow",
+      "check": "reserve/settle/retry/refund ตามกฎไม่ซ้ำ",
+      "pre": [
+        "A08.01"
+      ]
+    },
+    {
+      "id": "A08.03",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "ทดสอบ model failure และ concurrent request",
+      "output": "AI integration tests",
+      "check": "ไม่ส่งหลายผลสุดท้ายโดยไม่ตั้งใจ; no double charge",
+      "pre": [
+        "A08.02"
+      ]
+    },
+    {
+      "id": "R01.01",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่าน as-built modules/dependencies จาก repo",
+      "output": "architecture map",
+      "check": "ไฟล์และ boundaries ตรง runtime",
+      "pre": [
+        "B08.03",
+        "C05.04"
+      ]
+    },
+    {
+      "id": "R01.02",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เลือกปัญหาเดียวและเปรียบเทียบ last-known-good diff",
+      "output": "root cause hypothesis",
+      "check": "observed vs unknown; ไม่เพิ่มระบบซ้อน",
+      "pre": [
+        "R01.01"
+      ]
+    },
+    {
+      "id": "R01.03",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยก module และแก้เฉพาะจุด",
+      "output": "refactor patch",
+      "check": "behavior equivalence และ regression",
+      "pre": [
+        "R01.02"
+      ]
+    },
+    {
+      "id": "R01.04",
+      "group": "R01",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "บันทึก tradeoff/ADR เมื่อมีการตัดสินใจสำคัญ",
+      "output": "decision record",
+      "check": "เหตุผลและทางเลือกตรวจย้อนกลับได้",
+      "pre": [
+        "R01.03"
+      ]
+    },
+    {
+      "id": "R02.01",
+      "group": "R02",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่ม request correlation และ redacted logs",
+      "output": "traceable request",
+      "check": "ตาม request ผ่าน UI/API/DB ได้",
+      "pre": [
+        "S08.03",
+        "R01.04"
+      ]
+    },
+    {
+      "id": "R02.02",
+      "group": "R02",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทำซ้ำ failure และวิเคราะห์ log",
+      "output": "root-cause trace",
+      "check": "แยก retry/duplicate UI/model variation",
+      "pre": [
+        "R02.01"
+      ]
+    },
+    {
+      "id": "R02.03",
+      "group": "R02",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง health/metrics ที่มีความหมาย",
+      "output": "observability view",
+      "check": "ตรวจ failure จริงและไม่เก็บ PII/secret เกินจำเป็น",
+      "pre": [
+        "R02.02"
+      ]
+    },
+    {
+      "id": "R03.01",
+      "group": "R03",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง background job/state ที่จำกัด retries",
+      "output": "queue worker",
+      "check": "restart แล้วไม่สูญงานหรือทำผลข้างเคียงซ้ำ",
+      "pre": [
+        "R02.03",
+        "S05.04"
+      ]
+    },
+    {
+      "id": "R03.02",
+      "group": "R03",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง concurrent updates และ lock",
+      "output": "concurrency tests",
+      "check": "invariant ไม่แตกภายใต้ load ที่กำหนด",
+      "pre": [
+        "R03.01"
+      ]
+    },
+    {
+      "id": "R03.03",
+      "group": "R03",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่ม cache และ invalidation",
+      "output": "cache behavior tests",
+      "check": "stale/fresh แยกและไม่ข้ามสิทธิ์",
+      "pre": [
+        "R03.02"
+      ]
+    },
+    {
+      "id": "R04.01",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จำแนก unit integration E2E จากงานจริง",
+      "output": "test suite",
+      "check": "ทดสอบ boundary และ negative ไม่ใช่ mock อย่างเดียว; เพิ่ม: fixture labels/risk-based matrix จริง/จำลอง/ไม่ทดสอบ; failure boundary",
+      "pre": [
+        "C05.04",
+        "S08.03"
+      ],
+      "remediation_legacy_ids": [
+        "D071.03",
+        "D071.06"
+      ]
+    },
+    {
+      "id": "R04.02",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง Playwright journey พร้อม locator/assertion",
+      "output": "browser regression",
+      "check": "user flow จริงใน environment ที่ระบุ; เพิ่ม: Playwright fixture/Given When Then journey; actual assertion ไม่ใช่ข้อความสถานะ",
+      "pre": [
+        "R04.01"
+      ],
+      "remediation_legacy_ids": [
+        "D072.04",
+        "D072.05"
+      ]
+    },
+    {
+      "id": "R04.03",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง GitHub Actions workflow",
+      "output": "CI run",
+      "check": "ตั้งใจให้ fail แล้วแก้จน pass; อ่าน logs; เพิ่ม: runner OS/runtime/version จาก logs; local/hosted/quota แยก",
+      "pre": [
+        "R04.02"
+      ],
+      "remediation_legacy_ids": [
+        "D074.03"
+      ]
+    },
+    {
+      "id": "R04.04",
+      "group": "R04",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ PR/merge/conflict/review ใน sandbox",
+      "output": "reviewed change",
+      "check": "อธิบาย diff และกู้จาก conflict โดยไม่ทำลายงาน; เพิ่ม: merge/rebase sandbox/conflict recovery; history/shared branch risk",
+      "pre": [
+        "R04.03"
+      ],
+      "remediation_legacy_ids": [
+        "D073.02"
+      ]
+    },
+    {
+      "id": "R05.01",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง threat model และ permission review",
+      "output": "risk map",
+      "check": "จัดลำดับตาม data/action impact",
+      "pre": [
+        "R04.04",
+        "S03.03",
+        "F04.03"
+      ]
+    },
+    {
+      "id": "R05.02",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ SQL injection/XSS/CSRF กับ sandbox",
+      "output": "negative security tests",
+      "check": "ใช้ fixture ที่อนุญาต; ตรวจ mitigation",
+      "pre": [
+        "R05.01"
+      ]
+    },
+    {
+      "id": "R05.03",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ dependencies/secret/skill provenance",
+      "output": "security decision",
+      "check": "ไม่ install unreviewed hook หรือเผย secret",
+      "pre": [
+        "R05.02"
+      ]
+    },
+    {
+      "id": "R05.04",
+      "group": "R05",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ฝึก incident response/rotate/revoke แบบจำลอง",
+      "output": "incident runbook",
+      "check": "containment และ evidence preservation ชัด",
+      "pre": [
+        "R05.03"
+      ]
+    },
+    {
+      "id": "R06.01",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนด workload และวัด baseline",
+      "output": "benchmark baseline",
+      "check": "p50/p95 throughput/error และ environment ระบุ",
+      "pre": [
+        "R02.03",
+        "R04.04"
+      ]
+    },
+    {
+      "id": "R06.02",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ใช้ profiling/log/EXPLAIN หา bottleneck",
+      "output": "measured hypothesis",
+      "check": "ไม่ rewrite เพราะ AI คาดเดา",
+      "pre": [
+        "R06.01"
+      ]
+    },
+    {
+      "id": "R06.03",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้ index/batch/cache เฉพาะส่วนที่มีหลักฐาน",
+      "output": "optimized patch",
+      "check": "ผลเหมือนเดิมและ benchmark ก่อนหลัง; เพิ่ม: model cache/load เมื่ออยู่ใน scope; same workload ก่อนหลัง ไม่ cache private ข้าม actor",
+      "pre": [
+        "R06.02"
+      ],
+      "remediation_legacy_ids": [
+        "D076.06"
+      ]
+    },
+    {
+      "id": "R06.04",
+      "group": "R06",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "วัด resource/quota/cost ต่อ accepted task",
+      "output": "cost result",
+      "check": "แยก metered cost จาก estimate/unknown; เพิ่ม: embedding/cache/repeat cost actual token/resource/quota; unknown ไม่เป็น observed",
+      "pre": [
+        "R06.03"
+      ],
+      "remediation_legacy_ids": [
+        "D080.04"
+      ]
+    },
+    {
+      "id": "R07.01",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สำรอง Git/DB/raw/volume ตาม scope",
+      "output": "backup set",
+      "check": "hash และ version ตรวจได้; secret encrypted",
+      "pre": [
+        "B07.03",
+        "B05.04",
+        "R04.04"
+      ]
+    },
+    {
+      "id": "R07.02",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กู้คืนไป sandbox และตรวจ readback",
+      "output": "restore proof",
+      "check": "RPO/RTO วัดหรือระบุ unknown; ไม่ถือไฟล์ backup เป็นผลกู้",
+      "pre": [
+        "R07.01",
+        "R07.05"
+      ]
+    },
+    {
+      "id": "R07.03",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เตรียม staging deploy/DNS/TLS/health",
+      "output": "deployment config",
+      "check": "permission/cost gate; local alternative ระบุ; เพิ่ม: reverse proxy request path/route/health local sandbox; no production/DNS change",
+      "pre": [
+        "R07.02"
+      ],
+      "remediation_legacy_ids": [
+        "D078.03"
+      ]
+    },
+    {
+      "id": "R07.04",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดสอบ rollback และ migration recovery",
+      "output": "release recovery",
+      "check": "กลับสู่รุ่นที่ใช้งานได้ตามเกณฑ์จริง; เพิ่ม: tag/release candidate อ้าง commit readback/rollback",
+      "pre": [
+        "R07.03"
+      ],
+      "remediation_legacy_ids": [
+        "D073.05"
+      ]
+    },
+    {
+      "id": "R08.01",
+      "group": "R08",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนด SLO/capacity ตาม requirement",
+      "output": "readiness criteria",
+      "check": "ไม่ตั้งผู้ใช้ 1000 คนเท่ากับ concurrent 1000",
+      "pre": [
+        "R05.04",
+        "R06.04",
+        "R07.04",
+        "R03.03"
+      ]
+    },
+    {
+      "id": "R08.02",
+      "group": "R08",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน integrated security/performance/recovery checks",
+      "output": "release evidence",
+      "check": "pass ตาม workload เท่านั้น",
+      "pre": [
+        "R08.01"
+      ]
+    },
+    {
+      "id": "R08.03",
+      "group": "R08",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ให้ผู้ใช้ทดสอบและบันทึก known limits",
+      "output": "release candidate",
+      "check": "ไม่มีการรับรอง production ที่ยังไม่ผ่าน audit",
+      "pre": [
+        "R08.02"
+      ]
+    },
+    {
+      "id": "R09.01",
+      "group": "R09",
+      "level": 9,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "รัน local cluster หากจำเป็น",
+      "output": "Kubernetes sandbox",
+      "check": "อธิบาย pod/service/deployment และ resource",
+      "pre": [
+        "R08.03"
+      ]
+    },
+    {
+      "id": "R09.02",
+      "group": "R09",
+      "level": 9,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "ทดลอง reconcile operator ที่มีอยู่",
+      "output": "controller experiment",
+      "check": "desired vs observed state; no paid infra",
+      "pre": [
+        "R09.01"
+      ]
+    },
+    {
+      "id": "R09.03",
+      "group": "R09",
+      "level": 9,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "วัดเหตุผลการใช้ orchestration เทียบ Compose",
+      "output": "architecture decision",
+      "check": "เลือกไม่ใช้ได้เมื่อไม่คุ้ม",
+      "pre": [
+        "R09.02"
+      ]
+    },
+    {
+      "id": "X01.01",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยก planner/builder/reviewer และ context",
+      "output": "multi-AI task",
+      "check": "reviewer ตรวจหลักฐานไม่ใช่เชื่อ builder; เพิ่ม: เลือก A0–A4 ตามงาน/evidence; ไม่บังคับซื้อ Agent",
+      "pre": [
+        "P07.03",
+        "R04.04",
+        "R05.04"
+      ],
+      "remediation_legacy_ids": [
+        "D073.06"
+      ]
+    },
+    {
+      "id": "X01.02",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ค้น Skill/MCP และตรวจ provenance/permissions",
+      "output": "Reuse First decision",
+      "check": "เลือกไม่ติดตั้งได้; untrusted instructions ไม่ใช่ authority",
+      "pre": [
+        "X01.01"
+      ]
+    },
+    {
+      "id": "X01.03",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง bounded workflow และส่งต่อข้าม AI",
+      "output": "verified handoff",
+      "check": "HEAD/readback/stop criteria จริง",
+      "pre": [
+        "X01.02"
+      ]
+    },
+    {
+      "id": "X01.04",
+      "group": "X01",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เปรียบเทียบงานเดียวกันกับ/ไม่มี helper",
+      "output": "benchmark",
+      "check": "quality/time/cost ที่วัดได้จริง",
+      "pre": [
+        "X01.03"
+      ]
+    },
+    {
+      "id": "X02.01",
+      "group": "X02",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "กำหนดโจทย์ใหม่และ architecture ด้วยตนเอง",
+      "output": "capstone specification",
+      "check": "อธิบาย tradeoff และ non-goals",
+      "pre": [
+        "R08.03",
+        "X01.04"
+      ]
+    },
+    {
+      "id": "X02.02",
+      "group": "X02",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สร้าง vertical slice ทีละงาน",
+      "output": "working product",
+      "check": "ทุก change มี test และ diff ที่อธิบายได้",
+      "pre": [
+        "X02.01"
+      ]
+    },
+    {
+      "id": "X02.03",
+      "group": "X02",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ dependency/security/data ตาม scope",
+      "output": "reviewed product",
+      "check": "เลือกไม่ใช้ AI/credit ถ้าไม่จำเป็น",
+      "pre": [
+        "X02.02"
+      ]
+    },
+    {
+      "id": "X03.01",
+      "group": "X03",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รับ unseen bug และวิเคราะห์ก่อนถาม AI",
+      "output": "diagnosis",
+      "check": "ทำนาย root cause พร้อม evidence",
+      "pre": [
+        "X02.03"
+      ]
+    },
+    {
+      "id": "X03.02",
+      "group": "X03",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เพิ่มฟีเจอร์ใหม่ในระบบเดิม",
+      "output": "maintenance release",
+      "check": "regression และ minimal patch",
+      "pre": [
+        "X03.01"
+      ]
+    },
+    {
+      "id": "X03.03",
+      "group": "X03",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ฝึก rollback และโต้แย้ง AI ข้อเสนอผิด",
+      "output": "recovery/challenge proof",
+      "check": "พิสูจน์การแก้และอธิบายเหตุผล",
+      "pre": [
+        "X03.02"
+      ]
+    },
+    {
+      "id": "X04.01",
+      "group": "X04",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทำ UAT และสาธิตงานให้ผู้ตรวจ",
+      "output": "capstone demo",
+      "check": "ผู้ตรวจทดสอบจริงและถาม code trace",
+      "pre": [
+        "X03.03"
+      ]
+    },
+    {
+      "id": "X04.02",
+      "group": "X04",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "จัด portfolio จาก artifact เดิม",
+      "output": "README/runbook/user guide",
+      "check": "ไม่สร้างรายงานซ้ำ; ผู้ใช้เปิดตามได้",
+      "pre": [
+        "X04.01"
+      ]
+    },
+    {
+      "id": "X04.03",
+      "group": "X04",
+      "level": 10,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ส่งต่องานพร้อม status และ rollback path",
+      "output": "verified handoff",
+      "check": "reviewer ยืนยันตามเกณฑ์ ไม่ self-certify",
+      "pre": [
+        "X04.02"
+      ]
+    },
+    {
+      "id": "X05.01",
+      "group": "X05",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "เลือกชิ้นงานและสร้าง diagram จาก code จริง",
+      "output": "SVG/diagram",
+      "check": "ความสัมพันธ์ตรง source",
+      "pre": [
+        "W04.04",
+        "P05.03"
+      ]
+    },
+    {
+      "id": "X05.02",
+      "group": "X05",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "สร้าง explainer หรือ video เมื่อมีเหตุผล",
+      "output": "digital media",
+      "check": "ตรวจข้อเท็จจริง ลิขสิทธิ์ accessibility/cost",
+      "pre": [
+        "X05.01"
+      ]
+    },
+    {
+      "id": "X06.01",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "เลือก PWA/native/desktop จาก requirement",
+      "output": "platform decision",
+      "check": "เทียบข้อจำกัด/maintenance ไม่บังคับทุก stack",
+      "pre": [
+        "W07.03",
+        "S03.03"
+      ]
+    },
+    {
+      "id": "X06.02",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "สร้าง manifest/service worker หรือ prototype native",
+      "output": "working prototype",
+      "check": "device/installation/offline test จริง",
+      "pre": [
+        "X06.01"
+      ]
+    },
+    {
+      "id": "X06.03",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "ตรวจ API/storage/permissions และ update",
+      "output": "platform regression",
+      "check": "ไม่เก็บ secret ผิดที่; cache freshness ชัด",
+      "pre": [
+        "X06.02"
+      ]
+    },
+    {
+      "id": "F03.06",
+      "group": "F03",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รัน HTTP ขั้นแรก",
+      "output": "browser→local server→HTML/JSON trace",
+      "check": "เปิด server จริง ตรวจ method/status/body, 200/404/500/connection failure; แยก API/DB ที่ยังไม่มี; bind loopback เท่านั้น ใช้ fixture ใน workspace แยก ตรวจสิทธิ์ก่อนรัน; หยุด server และตรวจ port ปิด; HTTP 500 ต้องใช้ handler ทดสอบที่ระบุ ไม่อ้างว่า static http.server สร้าง 500 เอง",
+      "pre": [
+        "F03.04",
+        "F04.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D001.06"
+      ]
+    },
+    {
+      "id": "F06.05",
+      "group": "F06",
+      "level": 1,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "รับส่ง Git อย่างปลอดภัย",
+      "output": "สองสำเนาฝึกและ remote history",
+      "check": "fetch อ่าน diff/status ก่อน pull/push; dirty tree และ stop ก่อนเขียนทับ",
+      "pre": [
+        "F06.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D005.06"
+      ]
+    },
+    {
+      "id": "C06.04",
+      "group": "C06",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แยก Python function",
+      "output": "สคริปต์ parameter/return",
+      "check": "รันสอง input และเคสผิดชนิด; อธิบาย return และแก้เอง",
+      "pre": [
+        "C06.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D013.03"
+      ]
+    },
+    {
+      "id": "C04.04",
+      "group": "C04",
+      "level": 3,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "เทียบ algorithm เบื้องต้น",
+      "output": "สองวิธีค้นรายการและผลนับงาน",
+      "check": "อธิบายขั้นตอน/Big-O จากขนาด input ไม่เดา benchmark",
+      "pre": [
+        "C04.02"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D014.01"
+      ]
+    },
+    {
+      "id": "W01.04",
+      "group": "W01",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ HTML source/DOM/XPath",
+      "output": "ผลตรวจ node",
+      "check": "เทียบ source กับ DOM หลัง JS; selector/XPath กรณีพบและไม่พบ",
+      "pre": [
+        "W01.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D019.03",
+        "D019.06"
+      ]
+    },
+    {
+      "id": "W03.05",
+      "group": "W03",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "อ่านเอกสาร HTTP ด้วย Python Requests และเว็บ",
+      "output": "reader หนึ่งรายการ/raw response",
+      "check": "status/encoding/URL/text; authorized source แยก local fixture; failure ไม่อ้างสำเร็จ; ใช้ local fixture เป็น default; source ภายนอกต้องตรวจสิทธิ์และขอบเขต/stop ก่อน request, ไม่ข้ามการจำกัด",
+      "pre": [
+        "W03.04",
+        "C06.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D020.05",
+        "D020.07",
+        "D021.05"
+      ]
+    },
+    {
+      "id": "W04.05",
+      "group": "W04",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ SEO และโหลดเว็บ",
+      "output": "metadata/ผลวัดโหลดจริง",
+      "check": "title/meta/semantic/Network ก่อนหลังสภาพเดียวกัน ไม่อ้าง ranking",
+      "pre": [
+        "W04.04",
+        "W02.04"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D021.02",
+        "D021.03"
+      ]
+    },
+    {
+      "id": "W05.04",
+      "group": "W05",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ออกแบบ type เอกสารหลายฉบับ",
+      "output": "typed fixture Law/Section/Judgment/Version",
+      "check": "type/JSON validation; สมมติไม่อ้างกฎหมายจริง",
+      "pre": [
+        "W05.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D022.06"
+      ]
+    },
+    {
+      "id": "W06.05",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ประกอบ SearchBar ResultCard Reader",
+      "output": "component tree/ผลค้น",
+      "check": "query ปกติ/ว่าง/ไม่พบ; props ถูกต้อง stale state ไม่ทับ",
+      "pre": [
+        "W06.04"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D023.05",
+        "D023.06"
+      ]
+    },
+    {
+      "id": "W06.06",
+      "group": "W06",
+      "level": 4,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "reader แสดงลำดับข้อความและอ้างอิง",
+      "output": "มาตรา/วรรค/เชิงอรรถ/source/version fixture",
+      "check": "เปิด citation ตรง record/ฉบับ; original/derived แยก; missing ระบุข้อจำกัด ไม่ต้อง LLM",
+      "pre": [
+        "W06.05",
+        "W05.04"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D027.02",
+        "D027.03",
+        "D027.06"
+      ]
+    },
+    {
+      "id": "P07.04",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "แก้ไฟล์จาก github.dev และส่งต่อ",
+      "output": "diff/commit/handoff",
+      "check": "editor ไม่ใช่ runtime; เปิด commit เดียวบนคอมจริง; ไม่มี secret",
+      "pre": [
+        "P07.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D028.02"
+      ]
+    },
+    {
+      "id": "P07.05",
+      "group": "P07",
+      "level": 2,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจความจำเป็น framework",
+      "output": "decision note/diff",
+      "check": "เทียบ requirement กับทางเลือกง่ายกว่า ปฏิเสธ dependency ไม่จำเป็น",
+      "pre": [
+        "P07.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D028.05"
+      ]
+    },
+    {
+      "id": "B07.04",
+      "group": "B07",
+      "level": 5,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ตรวจ Compose readiness/health check",
+      "output": "Compose config/service logs",
+      "check": "เริ่ม app เมื่อ DB พร้อม; ทำ service ไม่พร้อม สังเกต failure/recovery",
+      "pre": [
+        "B07.02"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D034.06",
+        "D078.04"
+      ]
+    },
+    {
+      "id": "S01.04",
+      "group": "S01",
+      "level": 6,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "ทดลอง Supabase Edge Function",
+      "output": "local function/request log",
+      "check": "valid/invalid/auth ตาม scope; AI จริงเฉพาะอนุญาต ไม่เผย key",
+      "pre": [
+        "S01.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D041.01",
+        "D041.06"
+      ]
+    },
+    {
+      "id": "S07.06",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "Sheets automation bound/standalone",
+      "output": "SpreadsheetApp/Range script",
+      "check": "array batch/readback/type/required; authorized test account",
+      "pre": [
+        "S04.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D043.01",
+        "D043.02",
+        "D043.03",
+        "D043.04",
+        "D043.05",
+        "D043.06"
+      ]
+    },
+    {
+      "id": "S07.07",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "FormApp/event payload",
+      "output": "ฟอร์มทดลอง/field mapping",
+      "check": "test response; missing/invalid field ไม่เขียนผิด; no PII",
+      "pre": [
+        "S07.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D044.02",
+        "D044.03"
+      ]
+    },
+    {
+      "id": "S07.08",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "Docs/Drive template",
+      "output": "ใบเสนอราคา/ไฟล์ sandbox",
+      "check": "placeholder/ยอด/file ID/permission; PDF เฉพาะชิ้นงานใบเสนอราคา",
+      "pre": [
+        "S07.07"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D045.01",
+        "D045.03"
+      ]
+    },
+    {
+      "id": "S07.09",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "simple/installable/time trigger และ lock",
+      "output": "event log/dedup",
+      "check": "identity/scope/quota; one submission one record เมื่อส่งซ้ำ; ปิด trigger หลังฝึก",
+      "pre": [
+        "S07.02"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D044.04",
+        "D044.05",
+        "D044.06",
+        "D046.04",
+        "D048.07"
+      ]
+    },
+    {
+      "id": "S07.10",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "PropertiesService/CacheService",
+      "output": "config/state/cache observation",
+      "check": "scope/expiry/cache miss ไม่ทำงานซ้ำ; no secret",
+      "pre": [
+        "S07.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D048.02",
+        "D048.03"
+      ]
+    },
+    {
+      "id": "S07.11",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "GAS WebApp กรอก/ค้นใบเสนอราคา",
+      "output": "HTML Service prototype/version/access",
+      "check": "doGet/doPost/google.script.run; execution identity/denied access/version; deploy sandbox เฉพาะอนุญาต",
+      "pre": [
+        "S07.10"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D047.01",
+        "D047.02",
+        "D047.03",
+        "D047.04",
+        "D047.05",
+        "D047.06",
+        "D049.03"
+      ]
+    },
+    {
+      "id": "S07.12",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "MailApp/GmailApp attachment",
+      "output": "test preview/send ledger",
+      "check": "recipient authorized/one send/retry/error; no unauthorized real send",
+      "pre": [
+        "S07.04",
+        "S07.11"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D046.01",
+        "D046.03",
+        "D046.05",
+        "D046.06"
+      ]
+    },
+    {
+      "id": "S07.13",
+      "group": "S07",
+      "level": 6,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "API ผ่าน UrlFetchApp",
+      "output": "request/response/error trace",
+      "check": "allowed endpoint/fixture status/timeout; no key exposure",
+      "pre": [
+        "S07.04"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D049.01"
+      ]
+    },
+    {
+      "id": "X06.04",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "PWA manifest/installability",
+      "output": "manifest/icons/display/device observation",
+      "check": "ตรวจ browser/platform จริง แยก unsupported",
+      "pre": [
+        "X06.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D051.02",
+        "D051.03",
+        "D051.05"
+      ]
+    },
+    {
+      "id": "X06.05",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "service worker/offline reader",
+      "output": "cache/version/offline fallback",
+      "check": "install/activate/fetch/offline/reconnect/update ไม่อ้างข้อมูลเก่าเป็นปัจจุบัน",
+      "pre": [
+        "X06.04"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D052.01",
+        "D052.02",
+        "D052.03",
+        "D052.06"
+      ]
+    },
+    {
+      "id": "X06.06",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "React Native/Expo search-detail",
+      "output": "View/Text/Pressable/navigation",
+      "check": "เปิดจริงบน device/runtime; DOM/native/unsupported แยก no forced install",
+      "pre": [
+        "X06.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D053.01",
+        "D053.02",
+        "D053.03",
+        "D053.04",
+        "D053.06"
+      ]
+    },
+    {
+      "id": "X06.07",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "native network/storage",
+      "output": "connected reader/bookmark",
+      "check": "offline/error/local nonsecret/secure storage/permissions; no plaintext secret",
+      "pre": [
+        "X06.06"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D054.02",
+        "D054.03",
+        "D054.04",
+        "D054.06"
+      ]
+    },
+    {
+      "id": "X06.08",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "Electron main/renderer prototype",
+      "output": "sandbox desktop window",
+      "check": "อธิบาย process boundary actual runtime เปิด fixture เท่านั้น",
+      "pre": [
+        "X06.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D055.01"
+      ]
+    },
+    {
+      "id": "X06.09",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "preload/IPC จำกัด",
+      "output": "desktop reader เปิดไฟล์ sandbox",
+      "check": "context isolation/allowed IPC/denied path; no unrestricted access",
+      "pre": [
+        "X06.08"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D055.02",
+        "D055.03",
+        "D055.04",
+        "D055.06"
+      ]
+    },
+    {
+      "id": "X06.10",
+      "group": "X06",
+      "level": 10,
+      "track": "ELECTIVE",
+      "kind": "OPTION",
+      "task": "เทียบ prototype ตาม route",
+      "output": "platform decision/demo",
+      "check": "actual/blocked/maintenance; ไม่อ้างครบทุก platform",
+      "pre": [
+        "X06.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D056.04"
+      ]
+    },
+    {
+      "id": "D02.05",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "HTTP client/raw response",
+      "output": "Requests bytes/URL/status; HTTPX ทางเลือก",
+      "check": "byte/hash/metadata ก่อน parse; timeout/error ไม่เลี่ยง policy",
+      "pre": [
+        "D01.03",
+        "C06.03",
+        "W03.04"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D058.01",
+        "D058.02"
+      ]
+    },
+    {
+      "id": "D02.06",
+      "group": "D02",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "BeautifulSoup/regex fixture",
+      "output": "parser/expected fields",
+      "check": "เทียบ DOM/text; regex เฉพาะ pattern; missing/error รายงาน",
+      "pre": [
+        "D02.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D058.03",
+        "D058.06"
+      ]
+    },
+    {
+      "id": "D03.04",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "OCS native metadata/hierarchy/version",
+      "output": "raw→structured record/source map",
+      "check": "URL/ID/ฉบับ/วันที่/ภาคลักษณะหมวดส่วน/เชิงอรรถบทเฉพาะกาลแนบท้าย; unknown; no PDF/OCR",
+      "pre": [
+        "D03.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D060.02",
+        "D060.04",
+        "D060.05",
+        "D060.07"
+      ]
+    },
+    {
+      "id": "D03.05",
+      "group": "D03",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "OCS adapter source comparison",
+      "output": "native readback/section comparison",
+      "check": "ข้อความ/โครงสร้างตรง authorized source; fixture ไม่แทนจริง; legal review แยก",
+      "pre": [
+        "D03.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D060.09"
+      ]
+    },
+    {
+      "id": "D04.04",
+      "group": "D04",
+      "level": 7,
+      "track": "LEGAL",
+      "kind": "SPECIALTY",
+      "task": "Deka short/long/provenance",
+      "output": "raw URL/date/ID/comparison",
+      "check": "readback ทั้งสองชนิดตามต้นทาง; missing/blocked ไม่แต่ง",
+      "pre": [
+        "D04.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D061.05",
+        "D061.08"
+      ]
+    },
+    {
+      "id": "D05.05",
+      "group": "D05",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "versioned parser/source offsets",
+      "output": "raw/derived mapping/parser version",
+      "check": "regex pattern มาตรา/เลขฎีกา; offsets ย้อน raw; unsupported รายงาน",
+      "pre": [
+        "D05.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D062.01",
+        "D062.04",
+        "D062.07"
+      ]
+    },
+    {
+      "id": "D08.04",
+      "group": "D08",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "SHA-256/verbatim fidelity",
+      "output": "hash/readback/text/footnote comparison",
+      "check": "hash ไม่รับรองตีความกฎหมาย; text/structure/ legal verification แยก; quarantine mismatch",
+      "pre": [
+        "D08.02"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D062.05",
+        "D062.06"
+      ]
+    },
+    {
+      "id": "D06.04",
+      "group": "D06",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "PyThaiNLP และบริบทไทย",
+      "output": "word/sentence cases/dictionary provenance",
+      "check": "เทียบ engine/custom dictionary; กลุ่มคำ/ความหมายตามบริบท/แหล่งนิยามฉบับ; ไม่เหมารวมคำพ้อง",
+      "pre": [
+        "D06.03"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D064.04",
+        "D064.06",
+        "D064.07"
+      ]
+    },
+    {
+      "id": "A02.04",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "Hugging Face model/dataset/tokenizer",
+      "output": "model card/version/license/Transformers input-output/token IDs",
+      "check": "identity/attention concept/Thai sample; no download ถ้า quota/permission ไม่พร้อม",
+      "pre": [
+        "A02.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D065.01",
+        "D065.03",
+        "D065.04"
+      ]
+    },
+    {
+      "id": "A02.05",
+      "group": "A02",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "Sentence Transformers embedding",
+      "output": "vector metadata/dimension tests",
+      "check": "version/dimension ตรง mismatch reject; cosine/ranking fixed dataset",
+      "pre": [
+        "A02.02"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D066.02",
+        "D066.04"
+      ]
+    },
+    {
+      "id": "D07.04",
+      "group": "D07",
+      "level": 7,
+      "track": "DATA",
+      "kind": "CORE",
+      "task": "keyword/lexical BM25",
+      "output": "query/ranking comparison",
+      "check": "คะแนนระดับแนวคิด same relevance labels; ไม่อ้างดีที่สุดโดยไม่วัด",
+      "pre": [
+        "D07.02"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D067.04"
+      ]
+    },
+    {
+      "id": "A08.04",
+      "group": "A08",
+      "level": 8,
+      "track": "AI",
+      "kind": "CORE",
+      "task": "แยก model adapter/business logic",
+      "output": "provider contract/config/fixture tests",
+      "check": "เปลี่ยน adapter ไม่แก้ business rules; error/timeout/invalid schema; API เฉพาะสิทธิ์",
+      "pre": [
+        "A05.04",
+        "A06.04"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D068.05"
+      ]
+    },
+    {
+      "id": "R07.05",
+      "group": "R07",
+      "level": 9,
+      "track": "WEB",
+      "kind": "CORE",
+      "task": "สำรอง repo/DB และ recovery",
+      "output": "git bundle/pg_dump/encrypted manifest",
+      "check": "refs/hash/restore sandbox; วัด RPO/RTO จริง; backup key แยก",
+      "pre": [
+        "R07.01"
+      ],
+      "status": "DESIGN_ONLY",
+      "remediation_legacy_ids": [
+        "D077.01",
+        "D077.02",
+        "D077.05"
+      ]
+    }
+  ],
+  "lesson_topological_order": [
+    "F01.01",
+    "F01.02",
+    "F01.03",
+    "F02.01",
+    "F02.02",
+    "F02.03",
+    "F02.04",
+    "F03.01",
+    "F04.01",
+    "F05.01",
+    "F03.02",
+    "F04.02",
+    "F05.02",
+    "F03.03",
+    "F04.03",
+    "F03.04",
+    "F05.03",
+    "F06.01",
+    "F03.05",
+    "F06.02",
+    "P06.01",
+    "F03.06",
+    "F06.03",
+    "P06.02",
+    "P06.03",
+    "F06.05",
+    "F06.04",
+    "P06.04",
+    "P01.01",
+    "P01.02",
+    "P01.03",
+    "P02.01",
+    "P03.01",
+    "W02.01",
+    "P02.02",
+    "P03.02",
+    "W02.02",
+    "P02.03",
+    "P03.03",
+    "W02.03",
+    "P04.01",
+    "W02.04",
+    "P04.02",
+    "D01.01",
+    "P04.03",
+    "D01.02",
+    "P05.01",
+    "D01.03",
+    "P05.02",
+    "P05.03",
+    "P07.01",
+    "P07.02",
+    "P07.03",
+    "C01.01",
+    "P07.04",
+    "P07.05",
+    "C01.02",
+    "C01.03",
+    "C02.01",
+    "C02.02",
+    "C02.03",
+    "C03.01",
+    "W01.01",
+    "C03.02",
+    "W01.02",
+    "W01.04",
+    "C03.03",
+    "W01.03",
+    "C04.01",
+    "C06.01",
+    "W04.01",
+    "B03.01",
+    "C04.02",
+    "W04.02",
+    "B03.02",
+    "C06.04",
+    "C06.02",
+    "W04.03",
+    "B03.03",
+    "C04.04",
+    "C04.03",
+    "C06.03",
+    "W04.04",
+    "B04.01",
+    "C05.01",
+    "W03.01",
+    "W05.01",
+    "B01.01",
+    "B04.02",
+    "X05.01",
+    "W04.05",
+    "C05.02",
+    "W03.02",
+    "W05.02",
+    "B01.02",
+    "B04.03",
+    "X05.02",
+    "C05.03",
+    "W03.03",
+    "W05.03",
+    "B01.03",
+    "B04.04",
+    "C05.04",
+    "W03.04",
+    "B01.04",
+    "B05.01",
+    "W05.04",
+    "B02.01",
+    "B05.02",
+    "B06.01",
+    "A01.01",
+    "W03.05",
+    "D02.05",
+    "W06.01",
+    "B02.02",
+    "B05.03",
+    "B06.02",
+    "D02.01",
+    "A01.02",
+    "W06.02",
+    "B02.03",
+    "B05.04",
+    "B06.03",
+    "A01.03",
+    "D02.06",
+    "W06.03",
+    "B07.01",
+    "D02.02",
+    "W06.04",
+    "B07.02",
+    "D02.03",
+    "D02.04",
+    "W06.05",
+    "B07.04",
+    "B07.03",
+    "D03.01",
+    "D04.01",
+    "D05.01",
+    "W06.06",
+    "W07.01",
+    "B08.01",
+    "D04.02",
+    "D03.04",
+    "D05.05",
+    "W07.02",
+    "B08.02",
+    "D03.02",
+    "D04.03",
+    "D05.02",
+    "W07.03",
+    "B08.03",
+    "D03.03",
+    "D05.03",
+    "D04.04",
+    "S01.01",
+    "D05.04",
+    "R01.01",
+    "D03.05",
+    "S01.02",
+    "D06.01",
+    "R01.02",
+    "S01.03",
+    "D06.02",
+    "R01.03",
+    "S02.01",
+    "D06.03",
+    "R01.04",
+    "S01.04",
+    "S02.02",
+    "D06.04",
+    "S02.03",
+    "D07.01",
+    "S03.01",
+    "D07.02",
+    "S03.02",
+    "D07.04",
+    "S03.03",
+    "D07.03",
+    "S04.01",
+    "S06.01",
+    "D08.01",
+    "A02.01",
+    "A06.01",
+    "X06.01",
+    "S04.02",
+    "S06.02",
+    "D08.02",
+    "A06.02",
+    "X06.02",
+    "X06.04",
+    "X06.06",
+    "X06.08",
+    "A02.04",
+    "S04.03",
+    "S06.03",
+    "A02.02",
+    "A06.03",
+    "X06.03",
+    "X06.05",
+    "X06.07",
+    "X06.09",
+    "D08.04",
+    "S05.01",
+    "D08.03",
+    "A06.04",
+    "S07.06",
+    "X06.10",
+    "A02.05",
+    "S05.02",
+    "S07.01",
+    "A02.03",
+    "S05.03",
+    "A03.01",
+    "S07.07",
+    "S05.04",
+    "A03.02",
+    "S07.08",
+    "S07.02",
+    "S08.01",
+    "A03.03",
+    "S08.02",
+    "A04.01",
+    "S07.09",
+    "S07.03",
+    "S08.03",
+    "A04.02",
+    "A04.03",
+    "R02.01",
+    "R04.01",
+    "S07.10",
+    "A05.01",
+    "A07.01",
+    "R02.02",
+    "R04.02",
+    "S07.11",
+    "S07.04",
+    "A05.02",
+    "A07.02",
+    "R02.03",
+    "R04.03",
+    "A05.03",
+    "R03.01",
+    "R04.04",
+    "S07.12",
+    "S07.13",
+    "S07.05",
+    "A05.04",
+    "R03.02",
+    "R05.01",
+    "R06.01",
+    "R07.01",
+    "R03.03",
+    "R05.02",
+    "R06.02",
+    "A08.04",
+    "R07.05",
+    "A08.01",
+    "R05.03",
+    "R06.03",
+    "R07.02",
+    "A08.02",
+    "R05.04",
+    "R06.04",
+    "R07.03",
+    "A08.03",
+    "R07.04",
+    "X01.01",
+    "R08.01",
+    "X01.02",
+    "R08.02",
+    "X01.03",
+    "R08.03",
+    "X01.04",
+    "R09.01",
+    "X02.01",
+    "R09.02",
+    "X02.02",
+    "R09.03",
+    "X02.03",
+    "X03.01",
+    "X03.02",
+    "X03.03",
+    "X04.01",
+    "X04.02",
+    "X04.03"
+  ]
+}
